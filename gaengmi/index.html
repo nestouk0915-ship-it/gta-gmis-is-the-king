@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="갱미">
+<meta name="theme-color" content="#0a0f1d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#07090e">
+<title>G.T.A : 갱미</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0a12;--pn:rgba(16,14,24,.95);--ln:rgba(255,255,255,.09);--tx:#f1eee8;--sub:#a59f95;--acc:#f3c75a;--good:#3fd08f;--bad:#ff6170;--warn:#ffb84d;--gold:#f3c75a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050409;color:var(--tx);font:13px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;word-break:keep-all}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#app{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,37%);grid-template-rows:46px minmax(0,1fr) 38px;background:var(--bg)}
+#top{grid-column:1/3;display:flex;gap:4px;padding:4px 6px;border-bottom:1px solid var(--ln);background:linear-gradient(#17131f,#0b0a12)}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:rgba(255,255,255,.04);line-height:1.12;padding:0 2px;overflow:hidden}
+.st b{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.st i{font-style:normal;font-size:9.5px;color:var(--sub);white-space:nowrap}
+.st.bad b{color:var(--bad)}.st.good b{color:var(--good)}
+.st.fl{animation:fl .9s}@keyframes fl{0%{background:rgba(243,199,90,.5)}100%{background:rgba(255,255,255,.04)}}
+.rb{width:86%;height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:3px;overflow:hidden}.rb div{height:100%;background:linear-gradient(90deg,#ffb84d,#ff4d5e)}
+#sw{position:relative;overflow:hidden;background:#000}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+#loc{position:absolute;left:8px;top:7px;font-size:10.5px;color:#fff;background:rgba(5,8,16,.45);padding:4px 9px;border-radius:9px;line-height:1.35;text-shadow:0 1px 2px #000;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+#loc b{font-size:12px}
+#panel{background:var(--pn);border-left:1px solid var(--ln);padding:9px 12px 12px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#bot{grid-column:1/3;display:flex;align-items:center;gap:6px;padding:0 8px;border-top:1px solid var(--ln);background:#0b0a12}
+#prog{flex:1;display:flex;align-items:center}
+.nd{flex:1;display:flex;align-items:center;gap:4px;font-size:9.5px;color:#6a6478;white-space:nowrap}
+.nd::before{content:"";width:8px;height:8px;border-radius:50%;background:#2e2a3a;flex:none}
+.nd::after{content:"";flex:1;height:1px;background:#2e2a3a;margin-right:4px}.nd:last-child::after{display:none}
+.nd.done{color:#e7cf8f}.nd.done::before,.nd.done::after{background:var(--gold)}
+.nd.cur{color:#fff;font-weight:700}.nd.cur::before{background:var(--gold);box-shadow:0 0 0 3px rgba(243,199,90,.25)}
+.bb{height:28px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,.07);font-size:11.5px;font-weight:600;white-space:nowrap}
+.full #top,.full #panel,.full #bot{display:none}.full #sw{grid-column:1/3;grid-row:1/4}.full #loc{display:none}
+.ctop{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(243,199,90,.16);color:#f3d78f;white-space:nowrap}
+.tag.boss{background:var(--gold);color:#16120a}.tag.ev{background:rgba(255,97,112,.16);color:#ff9aa4}
+.who{font-size:11px;color:var(--sub);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aib{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:20px;background:rgba(63,208,143,.12);color:#7fe3b4;white-space:nowrap}.aib.off{background:rgba(255,255,255,.06);color:var(--sub)}
+#panel h2{font-size:16px;line-height:1.3;margin:2px 0 5px}
+.txt{color:#ddd6ca;font-size:13pt;line-height:1.55}
+.ai{display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(63,208,143,.08);border:1px solid rgba(63,208,143,.25);font-size:12px;color:#c6f1dc;line-height:1.5}.ai.on{display:block}.ai b{color:#7fe3b4}
+.chs{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ch{text-align:left;padding:10px 11px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid var(--ln);font-size:13px;font-weight:600;line-height:1.35}
+.ch:active{background:rgba(243,199,90,.22)}.ch small{display:block;font-weight:500;font-size:10.5px;color:#7fe3b4;margin-top:3px}
+.res h3{font-size:12px;color:var(--sub);font-weight:600;margin-bottom:4px}.res .big{font-size:13pt;line-height:1.5;font-weight:600;margin-bottom:8px}.res .bad-r{color:#ffb0b8}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 12px}
+.chips span,.cp{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:rgba(63,208,143,.15);color:#7fe3b4}.chips span.n{background:rgba(255,97,112,.15);color:#ff9aa4}.chips span.x,.cp{background:rgba(243,199,90,.15);color:var(--gold)}
+.nx{width:100%;height:42px;border-radius:12px;background:var(--acc);color:#16120a;font-weight:800;font-size:14px}
+#ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(3,2,8,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 12px)}
+#ov.show{display:flex}
+#mb{width:100%;max-width:640px;max-height:100%;overflow-y:auto;background:#151221;border:1px solid var(--ln);border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#mb h1{font-size:22px;line-height:1.15;margin-bottom:6px}#mb h4{font-size:12px;color:var(--sub);font-weight:600;margin:10px 0 5px}#mb p{color:#d8d1c4;line-height:1.55}
+.eyb{font-size:11px;color:var(--gold);font-weight:700;margin-bottom:3px;letter-spacing:.05em}
+.mis{margin-top:10px;padding:9px 11px;border-radius:11px;background:rgba(243,199,90,.09);border:1px solid rgba(243,199,90,.25);font-weight:600}
+.mbt{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.btn{height:40px;padding:0 16px;border-radius:11px;background:rgba(255,255,255,.08);font-weight:700}.btn.p{background:var(--acc);color:#16120a}
+.zg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.zc{text-align:left;padding:10px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid var(--ln);display:flex;flex-direction:column;gap:3px}
+.zc b{font-size:13.5px}.zc .zt{font-size:10.5px;color:var(--gold);font-weight:700}.zc .zd{font-size:11px;color:var(--sub);line-height:1.4}
+.zc canvas{width:48px;height:48px;border-radius:8px;image-rendering:pixelated}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 52px);transform:translateX(-50%);z-index:40;background:var(--gold);color:#16120a;font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:tt 2.6s forwards;pointer-events:none}
+@keyframes tt{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+#rot{display:none}
+@media (orientation:portrait) and (max-width:820px){#rot{display:flex;position:fixed;inset:0;z-index:50;background:#0b0a12;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:30px;font-size:15px}#rot b{font-size:40px;animation:rr 1.6s infinite}@keyframes rr{50%{transform:rotate(90deg)}}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#map{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 10px);background:linear-gradient(rgba(5,4,12,.3),rgba(5,4,12,.6))}
+#map.show{display:flex}
+.mtabs{display:flex;gap:5px}
+.mt{flex:1;height:34px;border-radius:10px;background:rgba(10,8,20,.75);border:1px solid var(--ln);font-weight:700;font-size:12px;white-space:nowrap}
+.mt.on{background:var(--gold);color:#16120a}.mt.lk{opacity:.5}
+.mhd{display:flex;align-items:baseline;gap:8px;margin:6px 2px 0;text-shadow:0 1px 3px #000}.mhd b{font-size:18px}.mhd span{font-size:11.5px;color:#eee6d8}
+.marea{position:relative;flex:1;margin:4px 0}
+.mpath{position:absolute;inset:0;width:100%;height:100%}.mpath polyline{fill:none;stroke:rgba(255,255,255,.55);stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.nd2{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#2a2638;border:2px solid rgba(255,255,255,.3);font-weight:800;font-size:14px;color:#9a93a8;display:grid;place-items:center}
+.nd2.cl{background:#f3c75a;color:#16120a;border-color:#fff3c8}.nd2.cu{background:#fff;color:#16120a;animation:pu 1.6s infinite}.nd2.bs{width:48px;height:48px;font-size:20px}
+@keyframes pu{0%,100%{box-shadow:0 0 0 3px rgba(243,199,90,.6)}50%{box-shadow:0 0 0 9px rgba(243,199,90,.15)}}
+.nd2 em{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:9px;white-space:nowrap;color:#ffd24a;text-shadow:0 1px 2px #000}
+.mft{display:flex;gap:8px;align-items:center}.mft span{flex:1;text-align:center;line-height:1.35}
+#tut{position:fixed;inset:0;z-index:16;display:none;align-items:flex-end;padding:0 calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 14px);background:linear-gradient(rgba(0,0,0,0) 40%,rgba(0,0,0,.55))}
+#tut.show{display:flex}
+.tbx{position:relative;width:100%;min-height:96px;background:rgba(14,12,24,.93);border:2px solid rgba(243,199,90,.55);border-radius:14px;padding:22px 16px 14px}
+.tnm{position:absolute;top:-14px;left:14px;background:#151221;border:2px solid rgba(243,199,90,.55);border-radius:9px;padding:2px 10px;font-weight:800;font-size:12.5px}
+.ttx{font-size:15.5px;line-height:1.55;min-height:48px}.ttx.nar{color:#d8d1c4;font-style:italic}
+.tnx{position:absolute;right:14px;bottom:6px;color:var(--gold);font-size:11px;animation:bl 1.1s infinite}@keyframes bl{50%{opacity:.25}}
+.tsk{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 12px);height:32px;padding:0 12px;border-radius:9px;background:rgba(0,0,0,.55);font-weight:700;font-size:12px}
+.tti{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:calc(env(safe-area-inset-left) + 14px);font-size:13px;font-weight:800;color:var(--gold);background:rgba(0,0,0,.5);padding:5px 10px;border-radius:9px}
+
+/* ===== v2 골드 HUD ===== */
+:root{--bg:#0b0f17;--gold:#c8a24a;--gold2:#f0d27e;--gl:rgba(200,162,74,.45);--ink:#e9e3d3;--sub:#9a9483}
+html,body{background:#07090e}
+#app{grid-template-columns:1fr 1fr;grid-template-rows:44px minmax(0,1fr) 36px;gap:7px;padding:calc(env(safe-area-inset-top) + 4px) calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 4px) calc(env(safe-area-inset-left) + 8px);background:radial-gradient(120% 90% at 50% 0%,#131a27,#07090e)}
+#hdr{grid-column:1/3;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--gl);padding-bottom:3px}
+.brand{display:flex;align-items:center;gap:6px;flex:none}.brand .logo{width:26px;height:26px;color:var(--gold);filter:drop-shadow(0 0 4px rgba(200,162,74,.5))}
+.brand b{display:block;font-size:14px;color:var(--gold2);letter-spacing:-.01em}.brand i{display:block;font-style:normal;font-size:9.5px;color:var(--sub)}
+.pill{display:flex;align-items:center;gap:3px;height:24px;padding:0 9px;border:1px solid var(--gl);border-radius:20px;background:rgba(200,162,74,.08);color:var(--gold2);font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;max-width:150px;flex:none}.pill span{overflow:hidden;text-overflow:ellipsis}
+.pill .ic{width:12px;height:12px;flex:none}
+#top{flex:1;display:flex;gap:3px;justify-content:flex-end;padding:0;border:0;background:none;min-width:0}
+#top .st{flex:0 1 66px;flex-direction:row;gap:3px;background:none;border-radius:0;padding:0;align-items:center;overflow:visible}
+#top .st .ic{width:15px;height:15px;color:var(--gold);flex:none}
+#top .st i{display:block;font-size:8.5px;color:var(--sub);line-height:1}#top .st b{display:block;font-size:11.5px;color:var(--ink);line-height:1.15}
+#top .rb{width:42px;height:2.5px;margin-top:2px;background:rgba(255,255,255,.1)}#top .rb div{background:linear-gradient(90deg,#a3802f,#f0d27e)}#top .hz .rb div{background:linear-gradient(90deg,#ff9a4d,#ff4d5e)}
+.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pnl{position:relative;border:1px solid var(--gl);border-radius:10px;background:linear-gradient(180deg,rgba(20,26,38,.92),rgba(10,13,20,.95));box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 0 18px rgba(200,162,74,.06);min-height:0}
+.cn{position:absolute;width:14px;height:14px;border:2px solid var(--gold);pointer-events:none;z-index:3}.c1{left:-3px;top:-3px;border-right:0;border-bottom:0}.c2{right:-3px;top:-3px;border-left:0;border-bottom:0}.c3{left:-3px;bottom:-3px;border-right:0;border-top:0}.c4{right:-3px;bottom:-3px;border-left:0;border-top:0}
+.lp{display:flex;flex-direction:column;padding:16px 8px 8px}
+.ptag{position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;height:22px;padding:0 14px;background:#121826;border:1px solid var(--gl);color:var(--gold2);font-weight:800;font-size:11.5px;white-space:nowrap;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);z-index:4;max-width:90%;overflow:hidden}.ptag .ic{width:14px;height:14px;flex:none}.ptag span{overflow:hidden;text-overflow:ellipsis}
+#sw{flex:1;border:1px solid rgba(200,162,74,.25);border-radius:4px}
+.gbtn{margin:7px auto 0;height:30px;min-width:120px;padding:0 18px;border-radius:7px;border:1px solid #f0d27e;background:linear-gradient(180deg,#e9c76d,#b08a32);color:#1b1408;font-weight:800;font-size:12.5px;box-shadow:0 0 12px rgba(240,210,126,.35)}
+.gbtn:disabled{opacity:.35;box-shadow:none}
+.rp{padding:10px 12px}
+#panel{background:none;border:0;padding:0;height:100%;overflow-y:auto}
+.ehd{display:flex;gap:9px;align-items:center;padding-bottom:7px;border-bottom:1px solid rgba(200,162,74,.25);margin-bottom:6px}
+.eic{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--gl);border-radius:6px;background:rgba(200,162,74,.08);color:var(--gold2)}.eic .ic{width:22px;height:22px}
+#panel h2{font-size:16px;color:var(--gold2);margin:0;line-height:1.2}.esub{font-size:9.5px;letter-spacing:.06em;color:var(--sub);margin-top:2px}
+#panel .who{font-size:10.5px;color:var(--sub);margin-bottom:2px}
+#panel .txt{color:var(--ink)}
+.warn{margin:8px 0 2px;padding:6px 10px;border:1px solid rgba(200,162,74,.4);border-radius:6px;background:rgba(200,130,40,.13);color:#f0c46a;font-size:11.5px;font-weight:700}
+.chs{gap:6px;margin-top:8px}
+#panel .ch{text-align:center;border:1px solid rgba(200,162,74,.45);border-radius:7px;background:linear-gradient(180deg,rgba(24,30,44,.95),rgba(14,18,28,.95));color:var(--ink);font-size:12.5px;padding:9px 10px}
+#panel .ch span{color:var(--sub);font-weight:600}
+#panel .ch.sel{border-color:var(--gold2);background:linear-gradient(180deg,rgba(80,64,28,.9),rgba(44,36,18,.9));box-shadow:0 0 10px rgba(240,210,126,.35)}
+#panel .ch.xt{border-color:rgba(255,97,112,.45)}#panel .ch.xt span{color:#ff9aa4}
+.alt{margin-bottom:6px;padding:6px 9px;border-radius:6px;background:rgba(255,184,77,.14);border:1px solid rgba(255,184,77,.4);color:#ffd08a;font-size:11.5px;font-weight:700;line-height:1.4}
+.res h3{color:var(--sub)}.res .big{color:var(--ink)}
+.nx{background:linear-gradient(180deg,#e9c76d,#b08a32);color:#1b1408;border:1px solid #f0d27e;height:38px}
+#bot{grid-column:1/3;border-top:1px solid var(--gl);background:none;padding:0;gap:8px}
+#prog{display:flex;align-items:center;gap:3px;flex:1;min-width:0;overflow:hidden}
+.pg{height:24px;padding:0 8px;border:1px solid rgba(200,162,74,.3);border-radius:5px;font-size:10.5px;font-weight:700;color:#7d7766;white-space:nowrap;background:rgba(255,255,255,.02)}
+.pg.dn{color:var(--gold2);border-color:var(--gl)}.pg.cu{color:#1b1408;background:linear-gradient(180deg,#e9c76d,#b08a32);border-color:#f0d27e;box-shadow:0 0 8px rgba(240,210,126,.4)}
+.ar{color:var(--gold);font-size:11px}
+.fb{display:flex;gap:5px;flex:none}
+#bot .bb{display:flex;align-items:center;gap:3px;height:26px;padding:0 9px;border:1px solid var(--gl);border-radius:6px;background:rgba(200,162,74,.06);color:var(--ink);font-size:11px}#bot .bb .ic{width:14px;height:14px;color:var(--gold2)}
+.full #hdr,.full .rp,.full #bot,.full .ptag,.full #cfm,.full .cn{display:none}
+.full .lp{grid-column:1/3;grid-row:1/4;border:0;border-radius:0;padding:0;background:none;box-shadow:none;margin:calc(-4px - env(safe-area-inset-top)) calc(-8px - env(safe-area-inset-right)) calc(-4px - env(safe-area-inset-bottom)) calc(-8px - env(safe-area-inset-left))}
+.full #sw{border:0;border-radius:0}
+#mb{background:linear-gradient(180deg,#151b28,#0c1018);border:1px solid var(--gl);border-radius:12px}
+#mb h1{color:var(--gold2)}.btn.p{background:linear-gradient(180deg,#e9c76d,#b08a32);color:#1b1408}.btn{border:1px solid rgba(200,162,74,.3)}
+.mt.on{background:linear-gradient(180deg,#e9c76d,#b08a32)}
+#bMap{display:none!important}
+.npl{position:absolute;top:13px;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:11.5px;color:#fff;background:rgba(10,10,14,.75);padding:2px 10px 4px;border-radius:5px;white-space:nowrap;pointer-events:none}.npl i{display:block;width:100%;height:3px;background:rgba(255,255,255,.15)}.npl i b{display:block;height:100%;background:#f0d27e}
+.full .npl{display:none}
+.lp{padding-top:34px}
+.fsb{flex:none;width:30px;height:28px;border:1px solid var(--gl);border-radius:7px;color:var(--gold2);background:rgba(200,162,74,.08);font-size:15px}
+#top .st{flex:0 1 92px}#top .rb{width:60px}#top .st b{font-size:13px}
+#loc.pill{position:static;left:auto;top:auto;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:none;line-height:1;background:rgba(200,162,74,.08);pointer-events:auto}
+#loc b{font-size:inherit}
+</style>
+</head>
+<body>
+<div id="app" class="full">
+ <header id="hdr"><div class="brand"><svg class="logo" viewBox="0 0 32 32"><path d="M16 2l12 5v9c0 7-5 12-12 14C9 28 4 23 4 16V7z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20l2-8 3 4 2-6 2 6 3-4 2 8z" fill="currentColor"/></svg><div><b>G.T.A : 갱미</b><i id="hsub"></i></div></div><div class="pill" id="loc"></div><div id="top"></div><button class="fsb" id="fsb" aria-label="전체화면">⛶</button></header>
+ <section class="pnl lp"><span class="cn c1"></span><span class="cn c2"></span><span class="cn c3"></span><span class="cn c4"></span><div class="ptag" id="ptag"></div><div class="npl" id="npl"></div><div id="sw"><canvas id="scene"></canvas></div><button class="gbtn" id="cfm" disabled>선택 확정</button></section>
+ <section class="pnl rp"><span class="cn c1"></span><span class="cn c2"></span><span class="cn c3"></span><span class="cn c4"></span><div id="panel"></div></section>
+ <footer id="bot"><div id="prog"></div><div class="fb"><button class="bb" id="bMap">맵</button><button class="bb" id="bCrew"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 010 6.5M18 14.5c2.4.6 4 2.4 4 5.5"/></svg>동료</button><button class="bb" id="bCar"><svg class="ic" viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4H3zM3 12h18M7 16v2M17 16v2"/></svg>차고</button><button class="bb" id="bDex"><svg class="ic" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 013 3v12a2.5 2.5 0 00-2.5-2.5H3zM21 5h-6a3 3 0 00-3 3v12a2.5 2.5 0 012.5-2.5H21z"/></svg>도감</button><button class="bb" id="bMenu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>메뉴</button></div></footer>
+</div>
+<div id="map"></div>
+<div id="tut"></div>
+<div id="ov"><div id="mb"></div></div>
+<div id="rot"><b>📱</b>휴대폰을 가로로 돌려주세요<br><span style="color:#a59f95;font-size:12px">G.T.A : 갱미는 가로 모드 게임이에요</span></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b)};
+let S=null,CUR=null,DONE=false;
+const SEEN=new Set(ls.get('kgm_seen',[])),ACH=new Set(ls.get('kgm_ach',[])),ENDS=new Set(ls.get('kgm_end',[]));
+
+/* ===== 스탯 ===== */
+const STAT=[['s','힘'],['i','두뇌'],['f','명성'],['l','의리'],['h','수배'],['m','자금']];
+const SN={s:'힘',i:'두뇌',f:'명성',l:'의리',h:'수배',m:'자금'};
+
+/* ===== 동료 ===== */
+const CREW={
+ tony:{n:'토니',full:'DJ 토니 칼리드 가브리엘 알까빠쓰빠레',img:'tony',d:'요르단 강에서 발견된 아이클레이 곰돌이. 갱미로이드로 최강의 조수가 됐다.',st:'s'},
+ gun:{n:'거나니머스',full:'거나니머스 (Gunonymous)',img:'gun',d:'PC방에서 스카웃한 지구 최고의 해커. 지하벙커에서 모든 네트워크를 관리한다.',st:'i'},
+ ym:{n:'앵미인썩',full:'YM-5574 (앵미인썩)',img:'ym',d:'574번 버스에서 이름을 딴 전설의 킬러이자 정보원. 띨빵한 위장이 특기.',st:'s'},
+ rich:{n:'리처드',full:'리처드 토니 가브리엘',img:'rich',d:'IQ 928의 바이오 학자. 토니를 만든 사람이자 갱미가 유일하게 두려워하는 천재.',st:'i'},
+ law:{n:'금융변호사',full:'JYGC 금융변호사',img:'law',d:'갱미로이드 커피로 28개 국어를 하게 된 무패 변호사. 수배를 한 번 막아준다.',st:'m'},
+ jc:{n:'JC',full:'JC (J · C)',img:'jygc',d:'부원중 같은 반 짝꿍 J와 C. 갱미가 무슨 일이 있어도 지키기로 한 친구들.',st:'l'},
+ boss:{n:'부대장',full:'부대장 (前 용병단 부대장)',img:null,d:'13살 민석이에게 무릎 꿇고 부원중 담임이 된 전직 용병단 부대장.',st:'s'},
+ white:{n:'화이트 민써크르',full:'화이트 민써크르',img:'white',d:'갱미의 배다른 형이자 라이벌. 지금은 마이바흐와 포르쉐를 모는 운전기사.',st:'m'},
+ kim:{n:'김갱미 사원',full:'김갱미 사원',img:'kim',d:'갱미를 사칭하던 보험설계사. 붙잡힌 뒤 시카고 저택에서 근신하며 대역을 맡는다.',st:'f'}
+};
+/* ===== 차고 ===== */
+const CARS={mtb:['MTB 자전거','부평공원~산곡동 폭주 시절의 애마'],phantom:['롤스로이스 팬텀','시카고 지하 차고지 보관'],ghost:['롤스로이스 고스트','토니에게 준 선물(?)'],bugatti:['부가티','한국에 오면 도촬당해서 시카고 보관'],porsche:['포르쉐 911 S터보','드라이브용으로 샀는데 퀵배달용'],horse:['말 (馬)','아프리카 대원 선발 원정용'],f15:['F-15 전투기','부대장에게서 인수'],genesis:['제네시스 G80·G90','훗날 유모차용'],ferrari:['페라리 488','현재의 애마'],avante:['아반떼 (ELANTRA)','서민 체험용'],grandeur:['그랜저','튜닝하다 반납'],maybach:['마이바흐 S600','재판 출석 전용'],bentley:['벤틀리 플라잉스퍼','리처드에게 선물'],stinger:['스팅어','앵미인썩에게 선물']};
+
+/* ===== 시대 ===== */
+const ERAS=[
+ {n:'민석이',y:'2002 ~ 2014 · 어린이집 → 시카고',img:'kid',goal:'힘 25 · 명성 12',chk:S=>S.s>=25&&S.f>=12,desc:'어린이집 왕게임의 절대강자. 아버지를 따라 시카고 빈민가로 떠난다.'},
+ {n:'부원중 민석',y:'2015 · 부원중학교',img:'school',goal:'의리 32 · 두뇌 22',chk:S=>S.l>=32&&S.i>=22,desc:'13살에 부대장을 굴복시키고 부원중에 입학. JC를 만난다.'},
+ {n:'민써크',y:'2016 · 전성기',img:'jordan',goal:'힘 45 · 동료 3명 이상',chk:S=>S.s>=45&&S.crew.length>=3,desc:'군 면제에 분노해 자퇴. 자신만의 부대를 만들고 요르단으로 향한다.'},
+ {n:'갱미인썩',y:'2017 ~ 2018 · 포마드 신사',img:'v',goal:'명성 50 · 자금 100억',chk:S=>S.f>=50&&S.m>=100,desc:'힘을 숨긴 깔끔한 신사. 게임을 만들고 갱미교를 키운다.'},
+ {n:'갱미',y:'2018 ~ 2024 · 침체기',img:'hair',goal:'의리 55 · 수배 75 미만',chk:S=>S.l>=55&&S.h<75,desc:'퇴물 래퍼 소리, 사칭범, 실종설. 진짜 동료가 누군지 드러나는 시기.'},
+ {n:'킹갱미',y:'2024 ~ · 지구의 왕',img:'crown',goal:'명성 70 · 힘 60 · 의리 60',chk:S=>S.f>=70&&S.s>=60&&S.l>=60,desc:'김갱미 사칭 사건 이후 새 이름 킹갱미. 대관식이 기다린다.'}
+];
+const MSC=[1,2,6,20,50,120]; /* 시대별 자금 단위(억) */
+const TURNS=8;
+
+/* ===== 손으로 쓴 사건 카드 =====
+ e: s,i,f,l,h,m(억, 시대배율 적용), crew, car, fl / p:'s'|'i'|'f'|'l' 확률판정 */
+const HC=[
+/* ---- 0 민석이 ---- */
+{a:0,id:'h0a',who:'어린이집 선생님',img:'kid',title:'"친구랑 손잡고 걸어요"',text:'산책 시간. 선생님이 짝꿍과 손을 잡으라고 해요. 민석이 눈엔 다들 부하로 보이는데요.',ch:[
+ {t:'왕게임으로 질서를 잡는다',e:{f:6,s:2},r:'왕게임 10연승. 어린이집 서열이 정리됐어요.'},
+ {t:'일단 따르면서 관찰한다',e:{i:5,l:2},r:'누가 누구 말을 듣는지 다 파악했어요.'},
+ {t:'원장실로 가서 담판',p:'s',ok:{e:{f:10,s:3},r:'원장 선생님이 "민석이는 앞장서서 걸어도 돼"라고 허락했어요.'},ng:{e:{h:6,l:-2},r:'엄마가 호출됐어요. 오늘 저녁은 반성문이에요.'}}]},
+{a:0,id:'h0b',who:'민석이',img:'kid',title:'낮잠 시간 작전',text:'모두 자는 낮잠 시간. 소리 없이 움직이는 "노이즈 캔슬링" 전략을 실험해 볼 기회예요.',ch:[
+ {t:'노이즈 캔슬링 훈련',e:{s:6,i:3},r:'아무도 깨지 않았어요. 발소리 0데시벨 달성.'},
+ {t:'친구들 깨워 비밀 결사',e:{l:6,f:3},r:'"민석이 클럽" 결성. 회원 7명.'},
+ {t:'진짜로 잔다',e:{s:2},r:'푹 잤어요. 성장기엔 잠이 보약.'}]},
+{a:0,id:'h0c',who:'갱미의 아버지',img:'kid',title:'시카고로 이사 간대',text:'다섯 살 어느 날, 아버지가 미국 시카고로 이민을 간다고 해요. 이유는 말해주지 않아요.',ch:[
+ {t:'아버지께 이유를 여쭤본다',e:{i:3,l:4},r:'"너는 몰라도 돼." 아버지 눈빛이 단단해요. 믿기로 했어요.'},
+ {t:'"오히려 좋아!"',e:{s:5,f:3},r:'새 동네, 새 친구. 민석이는 벌써 신났어요.'},
+ {t:'한국에 남겠다고 버틴다',e:{l:-3,s:2},r:'짐가방 위에서 버텼지만 결국 비행기에 탔어요.'}]},
+{a:0,id:'h0d',who:'빈민가 갱단',img:'kid',title:'갱단이 문을 두드렸다',text:'머신건을 든 갱단이 집집마다 돈을 걷고 있어요. 다음은 민석이네 차례예요.',ch:[
+ {t:'맨손으로 제압',p:'s',ok:{e:{s:8,f:8},r:'갱단 전원이 바닥에 누웠어요. 동네에 소문이 쫙.'},ng:{e:{s:-2,m:-1,h:3},r:'이번엔 밀렸어요. 더 강해져야 해요.'}},
+ {t:'후라이팬+콩알탄 수제 무기',e:{i:7,s:3,h:4},r:'바주카급 위력. 갱단이 무서워서 단짝 하자고 해요.'},
+ {t:'돈 주고 돌려보낸다',e:{m:-1,f:-3},r:'평화는 샀지만, 민석이답지 않았어요.'}]},
+{a:0,id:'h0e',who:'빈민가 주민',img:'kid',title:'빈민가의 보안관',text:'갱단이 민석이를 따르기 시작했어요. 이 힘으로 뭘 할까요?',ch:[
+ {t:'동네를 지키는 소년이 된다',e:{f:8,l:6},r:'아무도 돈을 뺏기지 않는 동네. 주민들이 민석이 이름을 불러요.'},
+ {t:'갱단의 우두머리가 된다',e:{m:3,s:4,h:9},r:'돈은 들어오는데 경찰 눈길도 따라와요.'},
+ {t:'힘을 숨기고 공부한다',e:{i:7},r:'도서관 출석 100일. 머리도 무기예요.'}]},
+{a:0,id:'h0f',who:'시카고 소년원',img:'kid',title:'"성인동으로 보내줘"',text:'사고뭉치가 된 13살 민석이. 소년원에 가게 됐는데, 자존심상 성인 수감동으로 가겠대요.',ch:[
+ {t:'성인동 우두머리와 정면승부',p:'s',ok:{e:{s:10,f:10,h:4},r:'130kg 우두머리가 항복. 운동장 전체가 민석이 말을 들어요.'},ng:{e:{s:-3,h:6},r:'한 판 졌어요. 하지만 다들 13살의 배짱엔 놀랐어요.'}},
+ {t:'소년동에서 조용히 지낸다',e:{i:4,h:-3},r:'모범수 판정. 일찍 나올 수 있겠어요.'},
+ {t:'운동장 헬스 루틴 개발',e:{s:7},r:'근육이 쉽게 붙는 체질이 빛을 발해요.'}]},
+{a:0,id:'h0g',who:'휴게실 TV',img:'kid',title:'TV에 나온 고향',text:'휴게실 TV에서 한국 시골 풍경 프로그램이 나와요. 갑자기 한국이 그리워져요.',ch:[
+ {t:'한국으로 돌아가기로 결심',e:{l:5,f:2},r:'"남자만 있는 학교에 가서 군대까지 장악하겠다." 목표가 생겼어요.'},
+ {t:'한국에 대해 공부한다',e:{i:8},r:'인터넷 백과사전으로 한국 공부 완료.'},
+ {t:'눈물 참고 운동',e:{s:6},r:'그리움을 팔굽혀펴기 500개로 바꿨어요.'}]},
+{a:0,id:'b0',boss:1,who:'최종 관문',img:'kid',title:'용병단 부대장의 습격',text:'용병단 부대장이 부하들을 이끌고 빈민가에 쳐들어왔어요. 민석이는 고작 13살.',ch:[
+ {t:'정면 돌파',p:'s',ok:{e:{s:6,f:10,crew:'boss',car:'f15'},r:'부하들이 모두 항복. 부대장의 피지컬이 마음에 든 민석이는 그를 데리고 전투기로 한국에 왔어요.'},ng:{e:{h:6,s:-3},r:'혼자서는 역부족이었어요.'}},
+ {t:'골목 매복 작전',p:'i',ok:{e:{i:6,f:8,crew:'boss',car:'f15'},r:'골목마다 함정. 부대장이 무릎을 꿇고 부하가 되겠대요. 전투기도 접수.'},ng:{e:{h:5},r:'작전이 들켰어요.'}},
+ {t:'빈민가 주민들과 함께 싸운다',p:'l',ok:{e:{l:8,f:8,crew:'boss',car:'f15'},r:'동네 전체가 막아섰어요. 부대장이 감동해서 충성을 맹세했어요.'},ng:{e:{l:-3,h:4},r:'주민들이 겁먹고 흩어졌어요.'}}]},
+/* ---- 1 부원중 ---- */
+{a:1,id:'h1a',who:'부대장 (담임)',img:'school',title:'입학식 발씻기 행사',text:'부원중 입학식. 부대장을 담임으로 앉힌 민석이는 그가 굴복했다는 인증샷을 남기고 싶어요.',ch:[
+ {t:'발씻기 행사 강행, 사진 촬영',e:{f:10,h:3},r:'부대장이 강당 위에서 무릎을 꿇었어요. 전설의 사진이 남았어요.'},
+ {t:'평범한 학생인 척 넘어간다',e:{i:4,l:3},r:'아무도 눈치채지 못했어요. 평범 연기 성공.'},
+ {t:'부대장에게 휴가를 준다',e:{l:4},r:'부대장이 감동했어요. 충성도 상승.'}]},
+{a:1,id:'h1b',who:'강당 뒤편',img:'school',title:'이마에 빨간 레이저',text:'부대장이 졌다는 걸 모르는 부하들이 강당 뒤에서 민석이 이마에 레이저를 조준했어요. 옆자리 학생들은 "햇빛이 그를 선택한 것 같다"며 신기해해요.',ch:[
+ {t:'눈 하나 깜짝 않고 정면 응시',p:'s',ok:{e:{f:10,s:3},r:'조준하던 부하가 먼저 총을 내렸어요. 완전 장악.'},ng:{e:{h:6},r:'소란이 났어요. 평범한 학생 연기는 실패.'}},
+ {t:'옆자리 친구들부터 보호',e:{l:8},r:'아무도 다치지 않았어요. JC가 그 모습을 기억했어요.'},
+ {t:'행사 끝나고 조용히 처리',e:{s:4,i:3,h:2},r:'방과 후, 부하들도 전원 접수.'}]},
+{a:1,id:'h1c',who:'반 배치표',img:'jygc',title:'JC의 탄생',text:'반 배치에 몰래 손을 쓸 수 있어요. J와 C을 앞뒤 번호로 붙여둘까요?',ch:[
+ {t:'두 사람을 짝꿍으로 배치',e:{l:10,crew:'jc'},r:'입학 첫날 짝이 된 J와 C. JC가 탄생했어요.'},
+ {t:'둘 다 내 옆자리로',e:{l:4,f:2},r:'든든하지만, 둘만의 우정은 아직이에요.'},
+ {t:'운명에 맡긴다',e:{i:2},r:'둘은 다른 반이 됐어요.'}]},
+{a:1,id:'h1d',who:'뒷자리 꿍앤섹시',img:'school',title:'임시반장 꿍앤섹시',text:'뒷자리 꿍앤섹시가 샤프로 쿡쿡 찌르더니 임시반장에 손을 들었어요. 반장 권력을 노리는 눈치예요.',ch:[
+ {t:'C이를 반장 후보로 민다',p:'l',ok:{e:{l:8,f:5},r:'예언대로 C이 압도적 표차로 반장 당선!'},ng:{e:{l:3},r:'아깝게 졌지만 C의 용기에 반 전체가 박수를 쳤어요.'}},
+ {t:'내가 직접 출마',e:{f:6,l:-2},r:'당선됐지만 평범한 학생 연기엔 금이 갔어요.'},
+ {t:'무시한다',e:{i:2},r:'꿍앤섹시는 오늘도 샤프로 찌르고 있어요.'}]},
+{a:1,id:'h1e',who:'과학 선생님',img:'school',title:'고무동력기 대회',text:'가장 멀리 날리는 사람이 이기는 대회. 그런데 민석이는 미래의 드론을 생각하고 있어요.',ch:[
+ {t:'"발각 시 즉시 추락" 설계',e:{i:10,f:-3},r:'던지자마자 추락. 선생님은 비웃었지만, 미래 드론의 핵심 기술을 얻었어요.'},
+ {t:'정석대로 멀리 날린다',e:{f:5},r:'2등. 무난해요.'},
+ {t:'대회 대신 운동장 훈련',e:{s:4},r:'그 시간에 턱걸이 100개.'}]},
+{a:1,id:'h1f',who:'동네 PC방',img:'gun',title:'PC방의 수리왕',text:'게임하다 컴퓨터 오류가 나면 직접 고쳐버리는 학생이 있어요. 이름은 거나니.',ch:[
+ {t:'스카웃한다',e:{i:5,h:2,crew:'gun'},r:'갱미로이드 소량 + 해킹 인강 1억 시간(배속 허용). 거나니머스가 탄생했어요.'},
+ {t:'친구로 지낸다',e:{l:6},r:'같이 게임하는 친구가 생겼어요.'},
+ {t:'그냥 지나친다',e:{},r:'오늘도 PC방은 평화로워요.'}]},
+{a:1,id:'h1g',who:'갱미의 아버지 (전화)',img:'school',title:'"너는 군대 못 간다"',text:'건강검진 후 카페에서 친구들과 놀던 중 아버지 전화. 군 면제래요. 군대를 장악할 계획이 물거품이 됐어요.',ch:[
+ {t:'분노. 자퇴하고 내 부대를 만든다',e:{s:6,f:4,l:-4,fl:'drop'},r:'민석이는 학교를 떠날 결심을 했어요.'},
+ {t:'아버지 뜻을 이해한다',e:{l:7,i:4},r:'"네 힘이 나라를 흔들까 봐 그랬다." 아버지가 처음 속마음을 말했어요.'},
+ {t:'병무청에 재검 요구',p:'f',ok:{e:{f:6},r:'재검 결과도 면제. 그래도 끝까지 해봤어요.'},ng:{e:{h:5},r:'민원이 반려됐어요.'}}]},
+{a:1,id:'h1h',who:'574번 버스',img:'ym',title:'마지막 574번 버스',text:'JC와 자주 타던 574번 버스. 몰래 따라온 부하 앵미가 눈물을 훔쳐요.',ch:[
+ {t:'앵미에게 코드네임 YM-5574를',e:{l:4,crew:'ym'},r:'앵미인썩, 아니 YM-5574. 전설의 킬러가 탄생했어요.'},
+ {t:'JC와 함께 마지막으로 탄다',e:{l:9},r:'창밖 풍경이 오래 기억에 남을 것 같아요.'},
+ {t:'혼자 조용히 탄다',e:{i:3},r:'종점까지 생각을 정리했어요.'}]},
+{a:1,id:'b1',boss:1,who:'최종 관문',img:'school',title:'교문 앞의 이별',text:'자퇴하는 날. 교문 앞에서 부대장이 진지한 얼굴로 포옹을 해달래요. 원래 감정 표현 안 하는 민석인데…',ch:[
+ {t:'포옹해 준다',p:'l',ok:{e:{l:8,f:4},r:'부대장이 울었어요. 학교엔 부대장과 앵미가 스파이로 남아요. 이제 이름은 "민써크".'},ng:{e:{l:-2},r:'어색한 포옹이었어요. 마음이 아직 정리되지 않았어요.'}},
+ {t:'악수만 하고 떠난다',p:'i',ok:{e:{i:6,f:4},r:'"학교를 부탁한다." 냉정한 인수인계. 민써크의 시대가 열려요.'},ng:{e:{h:3},r:'뭔가 빠뜨린 것 같아요.'}}]},
+/* ---- 2 민써크 ---- */
+{a:2,id:'h2a',who:'민써크',img:'jordan',title:'나만의 부대',text:'한국 군대에 실망한 민써크. 자신만의 부대를 만들기로 해요.',ch:[
+ {t:'대원 공개 모집',e:{f:8,m:-2},r:'지원자 수천 명. 선발 훈련 시작.'},
+ {t:'갱미교 창설',e:{f:12,h:6},r:'신도가 순식간에 늘어요. 하지만 당국이 주목하기 시작했어요.'},
+ {t:'소수 정예',e:{s:7},r:'정예 12명. 한 명 한 명이 군대급.'}]},
+{a:2,id:'h2b',who:'작전 지도',img:'jordan',title:'요르단 전쟁',text:'중동으로 영토를 넓히던 중 요르단에서 전쟁이 터졌어요. 조준 능력이 절정에 달한 시기예요.',ch:[
+ {t:'정면 전투',p:'s',ok:{e:{s:10,f:8,m:6},r:'압승. 전설이 된 전투예요.'},ng:{e:{h:8,s:-4},r:'후퇴했어요. 다음엔 준비를 더 해야 해요.'}},
+ {t:'보급로 차단 작전',e:{i:8,f:4},r:'싸우지 않고 이겼어요.'},
+ {t:'철수',e:{f:-5,h:-3},r:'명분은 지켰지만 명성은 잃었어요.'}]},
+{a:2,id:'h2c',who:'요르단 강가',img:'tony3',title:'강가의 검은 곰돌이',text:'전투를 쉬던 중 요르단 강가에서 작은 아이클레이 곰돌이를 발견했어요. 너무 귀여워요.',ch:[
+ {t:'갱미로이드를 주입한다',e:{s:4,crew:'tony'},r:'곰돌이가 사람이 됐어요. 눈빛에서 자비가 사라진 최강의 조수, 토니.'},
+ {t:'주머니에 넣어 데려간다',e:{l:5},r:'곰돌이는 부적처럼 늘 함께해요.'},
+ {t:'강물에 다시 띄워 보낸다',e:{},r:'곰돌이는 어디론가 흘러갔어요.'}]},
+{a:2,id:'h2d',who:'SNS',img:'jordan',title:'의문의 사진 "일요일 9:56"',text:'민써크가 SNS에 시계 사진을 올리려 해요. 오전인지 오후인지도 모를 이 사진, 전문가들이 해독하려 덤빌 거예요.',ch:[
+ {t:'올린다',e:{f:10,h:7},r:'전 세계 전문가들이 밤새 해독 중. 아무도 못 풀었어요.'},
+ {t:'거나니만 아는 암호로',req:S=>has('gun'),e:{f:6,i:5},r:'거나니만 해독했어요. 완벽한 보안.'},
+ {t:'올리지 않는다',e:{h:-2},r:'조용한 하루.'}]},
+{a:2,id:'h2e',who:'갱미교 신도들',img:'v',title:'하야 요구',text:'민써크의 힘을 두려워한 사람들이 공식 하야를 요구해요.',ch:[
+ {t:'버티기 작전 (잠수)',e:{h:-10,f:-4},r:'모든 연락을 끊었어요. 세상이 조용해졌어요.'},
+ {t:'브이 셀카 남기고 잠수',e:{f:6,h:-5},r:'브이가 무슨 뜻이냐며 또 난리. 해석은 아무도 못 해요.'},
+ {t:'공개 해명',e:{f:-3,l:4},r:'진심이 조금은 전해졌어요.'}]},
+{a:2,id:'h2f',who:'국제 갱 훈련장',img:'white',title:'배다른 형, 화이트 민써크르',text:'훈련장에 라이벌이 나타났어요. 아버지는 같고 어머니가 다른 형. 사격 중 어깨를 다쳤대요.',ch:[
+ {t:'라이벌로 정면 대결',p:'s',ok:{e:{s:9},r:'사격 대결 승리. 형이 인정했어요.'},ng:{e:{f:-4},r:'형이 이겼어요. 자존심이 상해요.'}},
+ {t:'운전기사로 영입',e:{m:-1,crew:'white',car:'porsche'},r:'형이 운전대를 잡았어요. 포르쉐 911도 같이 들어왔어요.'},
+ {t:'어깨 치료비를 대준다',e:{m:-2,l:7},r:'"동생아…" 형의 눈빛이 달라졌어요.'}]},
+{a:2,id:'h2g',who:'설계팀',img:'jordan',title:'우주 군사훈련장',text:'지구에선 더 이상 상대가 없어요. 우주에 훈련장을 지을까요?',ch:[
+ {t:'우주 훈련장 건설',e:{m:-8,s:10,f:5},r:'무중력 훈련 시작. 토니와 함께라면 더 좋겠죠.'},
+ {t:'시카고 지하 훈련장',e:{m:-3,s:5},r:'롤스로이스 팬텀 옆에 훈련장을 지었어요.',e2:{car:'phantom'}},
+ {t:'보류',e:{i:2},r:'아직은 때가 아니에요.'}]},
+{a:2,id:'h2h',req:S=>has('tony'),who:'토니',img:'tony3',title:'토니를 만든 사람',text:'토니에게 최면을 걸자 그를 만든 사람의 정체가 나왔어요. 인도의 천재 바이오 학자, 리처드.',ch:[
+ {t:'정중하게 협업 제안',p:'i',ok:{e:{i:7,crew:'rich'},r:'"토니를 잘 돌봐주세요." 리처드가 제안을 받아들였어요.'},ng:{e:{i:2},r:'리처드가 고민해 보겠대요.'}},
+ {t:'토니를 앞세워 협상',e:{i:4,l:-3,crew:'rich'},r:'토니 때문에 승낙했지만 리처드는 아직 갱미를 경계해요.'},
+ {t:'모른 척한다',e:{},r:'토니만 아는 비밀로 남겨요.'}]},
+{a:2,id:'b2',boss:1,who:'최종 관문',img:'jordan',title:'세계 연합군의 포위',text:'모든 특수부대가 민써크 한 명을 막겠다고 모였어요. 여기서 증명해야 해요.',ch:[
+ {t:'동료들과 함께 돌파',p:'s',ok:{e:{s:6,f:10},r:'단 한 명도 민써크를 막지 못했어요. 이제 힘을 숨길 때. 이름은 "갱미인썩".'},ng:{e:{h:8},r:'포위망이 너무 두터워요.'}},
+ {t:'싸우지 않고 사라진다',p:'i',ok:{e:{i:6,f:6,h:-6},r:'연합군이 빈 들판만 포위했어요. 전설만 남기고 신사로 변신.'},ng:{e:{h:6},r:'퇴로가 막혔어요.'}}]},
+/* ---- 3 갱미인썩 ---- */
+{a:3,id:'h3a',who:'미용실',img:'v',title:'포마드 신사',text:'너무 강한 힘을 숨기려면 이미지부터 바꿔야 해요. 뽀글머리를 정리할까요?',ch:[
+ {t:'깔끔한 포마드 스타일',e:{f:8,m:-1},r:'깔끔한 멋쟁이 신사, 갱미인썩 등장.'},
+ {t:'반삭 전투 스타일',e:{s:4,f:3},r:'역시 이게 편해요.'},
+ {t:'그대로 간다',e:{l:2},r:'친구들은 이 머리가 좋대요.'}]},
+{a:3,id:'h3b',req:S=>has('gun'),who:'거나니머스',img:'lab',title:'GMIS GAMES 1 「인천」',text:'갱미의 인생을 비디오게임으로 만들자는 거나니. 전 세계 예약이 5억 장을 넘었어요.',ch:[
+ {t:'초고난도 리얼 버전',e:{f:10,m:20,h:6},r:'"너무 어렵다"는 평이 쏟아졌지만 판매는 대박.'},
+ {t:'난이도 조절 버전',e:{f:7,m:14},r:'모두가 즐기는 게임이 됐어요.'},
+ {t:'우리끼리만 한다',e:{i:4,l:4},r:'거나니와 밤새 플레이.'}]},
+{a:3,id:'h3c',who:'갱미교',img:'v',title:'범죄 조직 소탕 요청',text:'갱미교 신도들이 동네를 괴롭히는 범죄 조직을 정리해 달래요.',ch:[
+ {t:'직접 소탕',p:'s',ok:{e:{f:12,s:4,h:4},r:'조직 해체. 갱미교 신도가 폭발적으로 늘었어요.'},ng:{e:{h:8},r:'놓쳤어요. 신도들이 실망했어요.'}},
+ {t:'증거를 모아 경찰에 넘긴다',e:{f:6,h:-6,i:3},r:'깔끔하게 법으로 해결. 신사다운 방식.'},
+ {t:'신도들 스스로 하게 한다',e:{l:-2,f:-2},r:'아무 일도 일어나지 않았어요.'}]},
+{a:3,id:'h3d',req:S=>has('tony'),who:'앵미 (정보원)',img:'tony2',title:'토니가 매일 늦는 이유',text:'토니가 훈련장에 계속 지각해요. 앵미 첩보로는, 부원중 분리수거장에서 선생님에게 "가브리엘"이라 불리며 무급으로 일하고 있대요.',ch:[
+ {t:'선생님과 담판',e:{l:7,h:3},r:'토니의 무급 노동이 끝났어요. 토니가 처음으로 웃었어요.'},
+ {t:'졸업까지 참고 기다린다',e:{i:5,l:3},r:'졸업장은 받게 해줘야죠.'},
+ {t:'졸업 후 부원중 대개조 작전',e:{f:10,h:12,m:-5,fl:'remodel'},r:'여름방학, 교장실부터 교실까지 전부 갈아엎었어요. 분리수거장만은 토니가 말려서 그대로. 거나니가 "리모델링"으로 기록을 바꿔 놨어요.'}]},
+{a:3,id:'h3e',req:S=>has('jc'),who:'JC',img:'jygc',title:'노래방 흑소울',text:'JC가 노래방에 가재요. 갱미가 부르면 옆방 유튜버들이 몰려올까 봐 걱정이에요.',ch:[
+ {t:'마이크를 잡는다',e:{f:8,h:2},r:'전곡 100점. 옆방에서 몰래 영상을 찍었어요.'},
+ {t:'JC에게 마이크를 넘긴다',e:{l:9},r:'JC가 신나서 3시간 연장.'},
+ {t:'탬버린만 친다',e:{l:4},r:'탬버린도 100점.'}]},
+{a:3,id:'h3f',req:S=>has('jc'),who:'JC',img:'jygc',title:'GMIS GAMES 2 「ALLA & JC WORLD」',text:'JC가 민써크 시절을 게임으로 만들어 달래요. JC가 주인공이고, 위험할 땐 갱미와 토니가 지켜주는 게임.',ch:[
+ {t:'선물로 만들어 준다',e:{l:12,m:-3},r:'JC만을 위한 게임 완성. 롤스로이스로 드라이브도 가능.'},
+ {t:'정식 발매한다',e:{m:12,f:5,l:-3},r:'돈은 벌었지만 JC는 조금 서운해요.'},
+ {t:'바빠서 다음에',e:{l:-6},r:'JC가 섭섭해해요.'}]},
+{a:3,id:'h3g',req:S=>has('rich'),who:'리처드',img:'rich',title:'갱미로이드 2세대',text:'리처드와 1세대의 부작용을 고친 2세대를 개발해요. 어느 쪽에 집중할까요?',ch:[
+ {t:'지능형 모델',e:{i:10},r:'한 번 보면 평생 기억하는 약물 완성.'},
+ {t:'신체형 모델',e:{s:10,h:3},r:'1%만 닮아도 운동선수급.'},
+ {t:'안전성 검증부터',e:{i:4,l:3},r:'리처드가 고개를 끄덕여요. "현명하군."'}]},
+{a:3,id:'h3h',req:S=>has('tony'),who:'토니',img:'tony',title:'피자 먹방',text:'토니가 피자를 먹으며 이태리 장인처럼 평가해요. 다들 이름을 "가브리엘"로 하자는데, 토니에겐 분리수거장의 안 좋은 기억이에요.',ch:[
+ {t:'"토니 가브리엘"로 정리',e:{l:6,f:2},r:'좋은 이름은 지키고 나쁜 기억은 덮었어요.'},
+ {t:'"DJ 토니 칼리드"로',e:{f:5},r:'칼리드 닮은꼴로 화제가 됐어요.'},
+ {t:'본인에게 고르게 한다',e:{l:8},r:'토니가 감동했어요.'}]},
+{a:3,id:'h3i',req:S=>has('tony'),who:'토니 뮤직',img:'tony',title:'「PAIN AGAIN」 발매',text:'토니의 유튜브 채널로 갱미의 걸작을 디지털 싱글로 공개할 수 있어요.',ch:[
+ {t:'발매!',e:{f:14,m:25},r:'조회수가 폭발. 유튜브가 흔들릴 정도라 거나니가 채널을 정리해야 했어요.'},
+ {t:'조금 더 다듬는다',e:{i:4,f:4},r:'완성도 상승.'},
+ {t:'JC와 피처링',req:S=>has('jc'),e:{l:8,f:8,m:10},r:'JC가 참여한 버전이 더 인기.'}]},
+{a:3,id:'b3',boss:1,who:'최종 관문',img:'v',title:'갱미인썩 시대의 결산',text:'포마드 신사로 쌓아온 명성과 자금. 이제 "갱미"라는 이름으로 새로운 시대를 열 차례예요.',ch:[
+ {t:'대규모 갱미교 축제',p:'f',ok:{e:{f:8,m:10},r:'축제 대성공. 이제 사람들은 그를 "갱미"라고 불러요.'},ng:{e:{m:-5},r:'흥행 실패. 준비가 부족했어요.'}},
+ {t:'조용히 투자로 불린다',p:'i',ok:{e:{m:20,i:4},r:'자금이 탄탄해졌어요. "갱미"의 시대 개막.'},ng:{e:{m:-6},r:'투자 손실.'}}]},
+/* ---- 4 갱미 ---- */
+{a:4,id:'h4a',who:'힙합 커뮤니티',img:'hair',title:'"퇴물 래퍼"',text:'"PAIN AGAIN만 10년 우려먹는 퇴물"이라는 글이 올라왔어요. 저작권료도 줄고 있어요.',ch:[
+ {t:'신곡 작업',p:'f',ok:{e:{f:10,m:8},r:'신곡 반응 좋아요. 아직 살아있다!'},ng:{e:{m:-4,f:-3},r:'반응이 미지근해요.'}},
+ {t:'맞디스 발표',e:{f:6,h:3},r:'커뮤니티가 뒤집혔어요.'},
+ {t:'신경 끄고 해킹 공부',e:{i:7},r:'PC방에서 거나니에게 해킹을 배워요.'}]},
+{a:4,id:'h4b',who:'인스타그램',img:'hair',title:'팔로워 68명',text:'한때 1억이던 팔로워가 68명이 됐어요. 팔로잉은 1000명.',ch:[
+ {t:'재기 프로젝트',e:{f:8,m:-3},r:'팔로워가 조금씩 돌아와요.'},
+ {t:'부계정에 페라리 사진',e:{f:5,car:'ferrari'},r:'빨간 페라리 488과 한 컷. 반응 폭발.'},
+ {t:'조용히 산다',e:{h:-6,i:3},r:'조용한 게 나쁘지 않아요.'}]},
+{a:4,id:'h4c',who:'금융권 소식',img:'kim',title:'김갱미 사원의 등장',text:'2021년. 갱미와 똑 닮은 보험설계사가 "김갱미"로 개명하고 갱미 행세를 하며 대출을 받고 있어요. 갱미 신용등급이 떨어졌어요.',ch:[
+ {t:'거나니에게 추적 지시',req:S=>has('gun'),e:{i:4,fl:'kimfound'},r:'주소 확보. 이제 잡기만 하면 돼요.'},
+ {t:'금융변호사에게 법적 대응',req:S=>has('law'),e:{h:-4,m:5,fl:'kimfound'},r:'사칭 대출 전액 동결. 위치도 확인됐어요.'},
+ {t:'신경 안 쓴다',e:{f:-10,m:-10,fl:'kimfree'},r:'사람들이 진짜 갱미를 김갱미로 부르기 시작했어요…'}]},
+{a:4,id:'h4d',who:'재수생 친구',img:'law',title:'메가커피 사건',text:'재수하던 친구가 갱미로이드가 섞인 커피를 실수로 마셔 버렸어요. 갑자기 28개 국어를 하고 모든 법을 외웠대요.',ch:[
+ {t:'금융변호사로 영입',e:{m:-10,crew:'law',car:'maybach'},r:'서울대 로스쿨, 아이비리그 석권. JYGC 금융변호사 취임. 재판용 마이바흐 S600 준비 완료.'},
+ {t:'친구로 남는다',e:{l:7},r:'변호사가 되어도 친구는 친구.'},
+ {t:'해독제를 찾는다',e:{i:5},r:'리처드도 못 찾았어요. 그냥 천재로 살기로.'}]},
+{a:4,id:'h4e',req:S=>S.fl.kimfound&&has('tony'),who:'토니',img:'kim2',title:'김갱미 생포 작전',text:'김갱미의 위치가 확인됐어요. 무장한 토니를 보낼까요? 토니는 우상인 갱미를 닮은 얼굴에 흔들릴지도 몰라요.',ch:[
+ {t:'토니를 보낸다',p:'s',ok:{e:{f:8,crew:'kim',fl:'kimcaught'},r:'생포 성공. 김갱미는 시카고 저택에서 근신하며 대역을 맡기로 했어요.'},ng:{e:{h:5},r:'도망쳤어요. 다시 추적해야 해요.'}},
+ {t:'직접 간다',e:{s:4,h:4,crew:'kim',fl:'kimcaught'},r:'진짜를 보자마자 김갱미가 항복했어요.'},
+ {t:'자수를 권유',e:{l:3,h:-3,fl:'kimcaught'},r:'김갱미가 스스로 경찰서에 갔어요.'}]},
+{a:4,id:'h4f',req:S=>has('ym'),who:'앵미인썩',img:'shop',title:'앵미인샵 오픈',text:'앵미의 슬림한 몸매가 톰브라운과 잘 어울린대요. 토니가 고른 옷을 앵미가 입는 쇼핑몰을 열까요?',ch:[
+ {t:'오픈, 수익은 갱미 계좌로',e:{m:12,l:-5},r:'매출은 좋은데 앵미가 시무룩해요.'},
+ {t:'오픈, 수익은 앵미에게',e:{m:3,l:9},r:'앵미가 감동했어요. 충성도 MAX.'},
+ {t:'스팅어를 선물한다',e:{l:6,m:-2,car:'stinger'},r:'인스타에 올렸더니 댓글 문의가 폭주했어요.'}]},
+{a:4,id:'h4g',req:S=>has('gun'),who:'거나니머스',img:'lab',title:'JYGC 보호 드론',text:'JYGC 보디가드 인건비가 부담돼요. 거나니가 드론 개발을 제안해요.',ch:[
+ {t:'비둘기 드론',e:{l:10,m:-5,fl:'pigeon'},r:'JYGC가 가는 곳의 비둘기는 전부 갱미의 드론. 실시간 GPS 보호.'},
+ {t:'마이바흐 투톤 특별 드론',e:{l:12,m:-10},r:'야간투시 기능을 갖춘 최고급 드론.'},
+ {t:'고양이 드론',e:{i:6,f:3,fl:'cat'},r:'문학경기장~석남역 일대에 고양이 드론 배치.'}]},
+{a:4,id:'h4h',who:'뉴스',img:'hair',title:'갱미 실종설',text:'2023년 중반부터 갱미가 연락이 끊겼어요. 토니와의 협업도 뜸해졌어요.',ch:[
+ {t:'우주 훈련장에서 수련',e:{s:9,l:-5},r:'더 강해져서 돌아왔지만 친구들은 걱정했어요.'},
+ {t:'JC에게만 연락',e:{l:6,h:-3},r:'JC가 비밀을 지켜줬어요.'},
+ {t:'공개 복귀',e:{f:6},r:'"갱미 살아있다" 화제.'}]},
+{a:4,id:'h4i',req:S=>has('tony'),who:'익명의 제보',img:'tony3',title:'토니 납치 사건',text:'2024년 10월. 힘이 빠진 토니가 테러 조직에 붙잡혔어요. 토니는 갱미의 위치를 끝까지 말하지 않고 있어요.',ch:[
+ {t:'YM-5574 투입',req:S=>has('ym'),p:'l',ok:{e:{l:12,f:5},r:'띨빵한 모습으로 접근한 YM-5574가 토니를 구출하고 사라졌어요.'},ng:{e:{l:4,h:4},r:'구출은 했지만 위험했어요.'}},
+ {t:'직접 구출',e:{s:5,h:7,l:6},r:'아지트를 정면 돌파. 토니가 울었어요.'},
+ {t:'협상',e:{m:-12,l:3},r:'돈으로 해결. 토니는 무사해요.'}]},
+{a:4,id:'h4j',req:S=>has('ym'),who:'커뮤니티',img:'box',title:'월미도 복싱 영상',text:'월미도 놀이공원 복싱 기계를 치는 남자 영상에 "가드도 못 올리는 초보" 악플이 달렸어요. 사실 YM-5574의 훈련 장면이에요.',ch:[
+ {t:'정체를 숨긴다',e:{i:4,h:-3},r:'초보로 위장 성공. 완벽한 킬러의 조건.'},
+ {t:'진짜 실력을 공개',e:{f:7,h:3},r:'악플러들이 조용해졌어요.'},
+ {t:'앵미에게 휴가',e:{l:6},r:'앵미가 놀이공원을 제대로 즐겼어요.'}]},
+{a:4,id:'b4',boss:1,who:'최종 관문',img:'hair',title:'진짜 동료는 누구인가',text:'침체기를 버틴 갱미 곁에 누가 남았나요? 다음 시대로 가려면 의리와 깨끗한 기록이 필요해요.',ch:[
+ {t:'JYGC와 함께 재기 선언',p:'l',ok:{e:{l:8,f:8},r:'모두가 돌아왔어요. 이제 진짜 왕이 될 시간.'},ng:{e:{l:-4},r:'아직 마음이 모이지 않았어요.'}},
+ {t:'금융변호사와 기록 정리',req:S=>has('law'),p:'i',ok:{e:{h:-15,m:-5},r:'모든 혐의 없음. 깨끗한 출발.'},ng:{e:{m:-5},r:'서류가 부족했어요.'}}]},
+/* ---- 5 킹갱미 ---- */
+{a:5,id:'h5a',who:'거나니머스',img:'crown',title:'새 이름, 킹갱미',text:'사람들이 아직도 갱미를 김갱미로 불러요. 발음이 비슷한 "킹갱미"로 바꾸고 인터넷의 "김갱미"를 전부 치환할까요?',ch:[
+ {t:'개명 + 전 인터넷 치환',req:S=>has('gun'),e:{f:14,h:2},r:'하룻밤 사이에 전 세계가 "킹갱미"를 부르기 시작했어요.'},
+ {t:'개명만',e:{f:8},r:'천천히 퍼지고 있어요.'},
+ {t:'김갱미 대역을 활용',req:S=>has('kim'),e:{f:6,i:4},r:'김갱미가 "저는 가짜입니다" 인터뷰. 확실하게 정리됐어요.'}]},
+{a:5,id:'h5b',req:S=>has('gun'),who:'R&D',img:'crown',title:'킹갱미 뱃지',text:'사칭범을 가려낼 디지털 칩 뱃지. 칼라복사해도 칩은 못 베껴요. 공항에선 자동 퍼스트클래스 업그레이드.',ch:[
+ {t:'핵심 동료에게만 지급',e:{l:8,f:4},r:'지금은 리처드만 갖고 있어요. 희소성 MAX.'},
+ {t:'갱미교 전체 배포',e:{f:10,m:-8},r:'전 세계 신도가 뱃지를 달았어요.'},
+ {t:'보류',e:{},r:'설계도만 보관.'}]},
+{a:5,id:'h5c',req:S=>has('rich'),who:'리처드',img:'rich',title:'한국 지사장 임명',text:'리처드를 갱미 연구개발센터 한국 지사장으로 임명하려 해요. 킹갱미 인증 사원증과 함께.',ch:[
+ {t:'임명 + 벤틀리 선물',e:{l:8,i:5,m:-5,car:'bentley'},r:'리처드 명함 사진에 벤틀리가 등장했어요.'},
+ {t:'임명만',e:{i:5,l:3},r:'리처드가 담담하게 수락했어요.'},
+ {t:'연구 자율권을 준다',e:{i:8,l:5},r:'평화주의자 리처드가 처음으로 활짝 웃었어요.'}]},
+{a:5,id:'h5d',who:'카톡 프로필',img:'solar',title:'태양광 발전소 사진',text:'붉게 타오르는 거대한 태양광 패널 위에 반삭 머리 킹갱미가 서 있는 사진. 올리면 전 세계가 또 불안해할 거예요.',ch:[
+ {t:'업로드',e:{f:12,h:6},r:'과학자들이 위치를 찾으려 했지만 거나니가 막았어요.'},
+ {t:'친환경 에너지라고 발표',e:{f:8,m:10},r:'"킹갱미, 지구를 구한다" 헤드라인.'},
+ {t:'비공개',e:{h:-3},r:'혼자만 보는 사진.'}]},
+{a:5,id:'h5e',who:'대학 연구실',img:'crown',title:'바이오학과 입학',text:'갱미로이드 연구를 위해 대학 바이오학과에 들어가 교수진과 공동연구를 할까요?',ch:[
+ {t:'입학해서 연구',e:{i:10,m:-3},r:'교수님들이 킹갱미에게 배우고 있어요.'},
+ {t:'리처드와 독자 연구',req:S=>has('rich'),e:{i:8,h:2},r:'속도는 빠르지만 위험해요.'},
+ {t:'그냥 다닌다',e:{l:4},r:'캠퍼스 라이프.'}]},
+{a:5,id:'h5f',who:'갱미국 의회',img:'crown',title:'갱미법 제정',text:'킹갱미 왕국의 기본법을 정해요. 어떤 조항을 1조로 할까요?',ch:[
+ {t:'"JYGC를 항상 안전하게 지킬 것"',e:{l:12},r:'제1조 4항 확정. 드론과 스파이 사용 허용.'},
+ {t:'"모든 회계는 금융변호사에게"',req:S=>has('law'),e:{h:-10,m:5},r:'세무조사 0건 달성.'},
+ {t:'"부원중을 모독하는 자 처벌"',e:{f:8,l:4},r:'모교 사랑이 국법이 됐어요.'}]},
+{a:5,id:'h5g',who:'구월동',img:'jygc',title:'JC 10주년 회식',text:'JC 창립 10주년. 킹갱미, 금융변호사, JC가 구월동에서 회식을 해요. 돈을 빌려가고 안 갚는 조직 문제도 걸려 있어요.',ch:[
+ {t:'전담 드론팀 파견 + 회식',e:{l:12,m:-6},r:'완벽한 경호 속 최고의 밤.'},
+ {t:'조직 문제는 변호사에게',req:S=>has('law'),e:{h:-8,m:15,l:4},r:'소송으로 전액 회수. 회식비는 거기서.'},
+ {t:'회식만 즐긴다',e:{l:8},r:'오늘은 일 얘기 금지.'}]},
+{a:5,id:'h5h',req:S=>has('rich')&&has('tony'),who:'비밀 연구실',img:'rich',title:'리처드로이드의 존재',text:'리처드가 갱미를 0.5초 만에 기절시키는 "리처드로이드"를 몰래 만들었다는 첩보예요.',ch:[
+ {t:'신뢰로 응답한다',e:{l:10,i:3},r:'"쓸 일 없게 하겠소." 리처드가 약을 금고에 넣었어요.'},
+ {t:'토니를 내세워 협상',e:{l:-6,s:4},r:'긴장감이 흐르는 평화.'},
+ {t:'공동 관리로 바꾼다',e:{i:6,l:4},r:'두 천재가 열쇠를 하나씩 나눠 가졌어요.'}]},
+{a:5,id:'h5i',who:'인천',img:'crown',title:'인천 드론망',text:'인천을 중심으로 드론을 배치해 도시를 지킬 수 있어요.',ch:[
+ {t:'고양이 드론 전면 배치',e:{f:8,i:4,m:-6},r:'길고양이인 줄 알았는데 전부 드론.'},
+ {t:'비둘기 드론 업그레이드',e:{l:8,m:-4},r:'JYGC 보호망 강화.'},
+ {t:'시민 개방형 드론',e:{f:10,m:-10},r:'시민 누구나 도움을 요청할 수 있어요.'}]},
+{a:5,id:'b5',boss:1,who:'최종 관문',img:'crown',title:'킹갱미 대관식',text:'흑요석 왕관이 준비됐어요. 동료들이 모두 모였어요. 마지막 선택.',ch:[
+ {t:'JYGC와 함께 왕관을 쓴다',p:'l',ok:{e:{l:10,f:10},r:'"JYGC - WE ARE FOREVER." 킹갱미가 왕관을 썼어요.'},ng:{e:{l:-5},r:'아직 모두의 마음이 하나가 아니에요.'}},
+ {t:'홀로 지구의 왕이 된다',p:'s',ok:{e:{s:10,f:12},r:'지구의 왕, 킹갱미. 아무도 반대하지 못했어요.'},ng:{e:{h:10},r:'반발이 거세요.'}},
+ {t:'아버지를 대관식에 모신다',p:'f',ok:{e:{l:8,f:8,fl:'dad'},r:'건설 현장의 영웅이었던 아버지가 맨 앞줄에서 박수를 쳤어요.'},ng:{e:{l:2},r:'아버지는 "난 할 만큼 했다"며 조용히 응원만 하셨어요.'}}]}
+];
+
+/* ===== 동료 임무 (생성) ===== */
+const CM={
+ tony:[['요르단 국경 정찰','요르단 국경에 수상한 움직임이 있어요.','s'],['훈련장 조교','우주 훈련장에 신입 조교가 필요해요.','s'],['DJ 무대','토니가 DJ 토니 칼리드로 무대에 서고 싶대요.','f'],['피자 심사위원','이태리 피자 대회에서 심사위원 제의가 왔어요.','f'],['고스트 할부','토니가 받은 롤스로이스 고스트 할부가 밀렸어요.','m'],['옥상 캠핑','JYGC가 옥상 캠핑에 토니를 초대했어요. 뭐든 "아라보자"래요.','l'],['코 보수 공사','토니의 아이클레이 코가 또 갈라졌어요.','i'],['JYGC 경호','JYGC 모임 경호를 맡길 사람이 필요해요.','l'],['분리수거장 추억','토니가 부원중 분리수거장을 그리워해요.','l'],['부루마불 대결','토니가 미국을 걸고 부루마불을 하재요.','m'],['앞머리 논란','"있는지 없는지 모를 앞머리" 사진의 주인공이 토니냐는 논란이 일었어요.','h']],
+ gun:[['인터폴 서버 정리','인터폴 서버에 갱미 관련 기록이 쌓였어요.','h'],['백과사전 편집','온라인 백과사전의 갱미 문서가 엉망이에요.','f'],['둘기드론 패치','비둘기 드론 GPS가 오차가 나요.','l'],['고양이 드론 증설','석남역 고양이 드론이 부족해요.','i'],['CCTV 알리바이','어젯밤 CCTV에 갱미가 찍혔어요.','h'],['슈퍼컴 증설','지하벙커 슈퍼컴퓨터를 업그레이드할까요?','i'],['게임 패치','GMIS GAMES 유저들이 난이도 하향을 요구해요.','m'],['영상 폭주 진압','갱미 노래 영상 조회수가 폭주해 서버가 흔들려요.','f'],['위치 공유 기능','앵미 위치를 파악할 방법이 필요해요.','l'],['벙커 정전','지하벙커에 정전이 났어요.','i'],['검색어 조작 방어','누군가 갱미 연관 검색어를 조작하고 있어요.','f']],
+ ym:[['앵미인샵 화보','앵미인샵 새 시즌 화보 촬영이에요.','m'],['월미도 훈련','월미도 복싱 기계 훈련 시간이에요.','s'],['574번 잠복','574번 버스 노선에서 첩보 수집.','i'],['도움반 스파이','부원중 소식을 보고할 시간이에요.','i'],['코드네임 변경','앵미가 아이디를 ym-55a9로 바꿨어요. 반역일까요?','l'],['구출 훈련','납치 상황 대비 구출 훈련.','s'],['띨빵 위장술','띨빵한 척하는 위장술을 갈고닦아요.','i'],['인스타 홍보','갱미교 기도법을 인스타에 소개해 달래요.','f'],['스팅어 댓글','스팅어 사진에 댓글 문의가 폭주해요.','f'],['작업실 점검','거나니의 옛 지하 작업실을 점검해요.','i'],['톰브라운 시즌','톰브라운 신상이 나왔어요.','m']],
+ rich:[['부작용 치료','1세대 갱미로이드 부작용 환자들이 치료를 요구해요.','l'],['IQ 928 강연','세계 대학들이 리처드 강연을 원해요.','f'],['연구소 증설','연구소를 넓히고 싶대요.','i'],['토니 건강검진','토니 갱미로이드 효력이 떨어진 것 같아요.','l'],['아기곰돌로이드 보관','아기곰돌로이드 재고를 어떻게 할까요?','h'],['인도 고향 방문','리처드가 고향에 다녀오고 싶대요.','l'],['교수진 협업','대학 교수진이 공동연구를 제안했어요.','i'],['신약 특허','새 약물 특허를 낼까요?','m'],['리처드로이드 점검','리처드로이드 금고 점검 날이에요.','h'],['DNA 합성','새 DNA 합성 실험 승인 요청.','i'],['평화주의 선언','리처드가 무기 연구 중단을 요구해요.','l']],
+ law:[['세무조사','국세청 세무조사 통지가 왔어요.','h'],['저작권료 정산','PAIN AGAIN 저작권료 정산일이에요.','m'],['마이바흐 출석','재판 출석일. 마이바흐 준비 완료.','h'],['투자 자문','새 투자처를 검토해 달래요.','m'],['28개국어 협상','해외 기업과 협상이 있어요.','m'],['갱미법 개정','갱미법 개정안을 검토해요.','f'],['한강뷰 이사','변호사가 영등포 한강뷰로 이사한대요.','l'],['상담 의뢰 폭주','해외 거물들이 상담 의뢰를 해요. 1초에 100억.','m'],['압류 해제','앵미인샵 계좌 압류를 풀어야 해요.','m'],['무죄 변론','JC가 억울한 일에 휘말렸어요.','l'],['정당방위 입증','갱미의 과거 사건이 다시 문제가 됐어요.','h']],
+ jc:[['보라매 라이딩','보라매역에서 한강·아라뱃길 라이딩 약속.','l'],['다운펌 유행','JC의 다운펌이 학교에 유행이에요.','f'],['힙합 작사','JC가 힙합 자작곡 가사를 써왔어요.','f'],['도움반 도우미','JC가 도움반 도우미를 하게 됐어요.','l'],['비빔밥 사건','방과 후 JC가 강제로 비빔밥을 먹게 됐대요.','l'],['포스터 제작','방과후 포스터 제작을 도와달래요.','i'],['분열 위기','여러 친구가 얽혀 JC가 분열 위기예요.','l'],['구월동 정모','JYGC 정모 날이에요.','l'],['중국어 과외','C가 꿍앤섹시에게 중국어를 가르치겠대요.','i'],['뮤비 촬영','JYGC가 뮤직비디오를 찍겠대요.','f'],['페북 추천친구','JC 추천친구에 이상한 계정이 떠요.','h']],
+ boss:[['담임 업무','부대장이 학부모 상담을 어려워해요.','l'],['전투기 정비','F-15 정비 시기예요.','m'],['부하 재교육','옛 부하들이 다시 모였어요.','s'],['학교 스파이','부원중 정보 보고 시간.','i'],['전근 명령','다른 학교로 옮겨야 한대요.','l'],['체육대회','부원중 체육대회 교사 계주.','s'],['교문 지도','등굣길 교문 지도를 서요.','f'],['전투기 택시','친구들이 전투기 한 번만 태워 달래요.','f'],['용병 시절 빚','옛 용병 동료가 돈을 갚으래요.','m'],['포옹 요청','부대장이 또 포옹을 원해요.','l'],['사격 교관','JC에게 호신술을 가르쳐 달래요.','s']],
+ white:[['퀵배달','포르쉐로 퀵배달 주문이 밀렸어요.','m'],['재판 운전','마이바흐로 재판에 가야 해요.','h'],['어깨 치료','형의 탈골된 어깨가 또 아파요.','l'],['형제 대결','형이 사격 재대결을 신청했어요.','s'],['시카고 차고 관리','시카고 지하 차고 점검.','m'],['부가티 숨기기','부가티가 도촬당할 뻔했어요.','h'],['운전기사 파업','형이 월급 인상을 요구하며 파업했어요.','l'],['19373대 찾기','어디 뒀는지 잊어버린 차 19,373대를 찾아요.','m'],['형제 상봉','형이 아버지 이야기를 하고 싶대요.','l'],['면허 갱신','형 운전면허 갱신일이에요.','i'],['AK 교관','신입 대원 사격 교관이 필요해요.','s']],
+ kim:[['갱미 대역','위험한 자리에 대역이 필요해요.','h'],['보험 정리','김갱미가 들어둔 보험을 정리해요.','m'],['사칭 계정 삭제','김갱미 이름의 계정이 아직 남아있어요.','f'],['신용 복구','떨어진 갱미 신용등급을 복구해요.','m'],['셔츠 라이딩','김갱미가 영업용 셔츠를 입고 라이딩을 가겠대요.','l'],['부활 프로젝트','갱미로이드로 김갱미를 진짜 조수로 키울까요?','s'],['반성문','김갱미가 반성문을 제출했어요.','l'],['대출 회수','김갱미가 가로챈 돈을 회수해요.','m'],['얼굴 구분법','사람들이 갱미와 김갱미를 헷갈려요.','f'],['보험 영업 금지','김갱미가 또 JC에게 보험을 권했대요.','l'],['인터뷰 출연','"제가 가짜였습니다" 인터뷰.','f']]
+};
+/* ===== 장소 × 상황 (생성) ===== */
+const PL=[['인천 산곡동 어린이집',1,0,6,'kr'],['부평공원 산책길',1,0,6,'kr'],['시카고 빈민가',1.6,0,0,'us'],['시카고 교정시설',1.8,0,0,'us'],['시카고 뒷골목',1.5,0,0,'us'],['부원중 정문',1.1,1,1],['산곡동 이디야 앞',1,1,6],['청천동',1,1,6],['부평공원',1,1,6],['세림병원',1,1,1],['574번 버스',1,1,6],['요르단 강',1.8,2,2],['부원중 실내 훈련장',1.1,2,1],['니스 해변',1.2,2,5],['우주 훈련장',1.4,2,7],['부평역 지하상가',1.1,3,4],['미추홀외고',1,3,1],['뉴욕',1.4,3,3],['인도',1.3,3,2],['구월동',1.2,3,3],['월미도',1.1,4,3],['보라매역',1,4,4],['경인아라뱃길',1,4,6],['시카고 대저택',1.3,4,5],['문학경기장',1.1,5,6],['석남역',1,5,4],['구월동 회식 골목',1.2,5,3],['영등포 한강뷰',1.2,5,3],['안양',1,5,4]];
+const IN=[
+ ['갱미교 집회','{p}에 갱미교 신도 수백 명이 모였어요.',[['축복 연설',{f:6,h:2}],['조용히 해산시킨다',{h:-3,f:-1}],['헌금을 걷는다',{m:5,f:-2,h:3}]]],
+ ['사칭범 출몰','{p}에 갱미를 사칭하는 사람이 나타났어요.',[['뱃지 검사',{i:3,f:3}],['직접 붙잡는다',{s:3,h:3}],['무시',{f:-4}]]],
+ ['몰래카메라','{p}에서 누군가 갱미를 몰래 찍어 올렸어요.',[['삭제 요청',{h:-3,m:-1}],['포즈 취해준다',{f:5}],['쫓아간다',{s:3,h:3}]]],
+ ['검문','{p}에서 경찰 검문이 시작됐어요.',[['순순히 협조',{h:-4}],['변호사 호출',{m:-2,h:-7}],['다른 길로 우회',{i:2,h:3}]]],
+ ['길고양이','{p}에 다친 길고양이가 있어요.',[['구조한다',{l:3,f:3}],['고양이 드론 모델로 연구',{i:4}],['지나친다',{}]]],
+ ['수상한 비둘기','{p}의 비둘기가 이상하게 갱미를 따라와요.',[['드론인지 점검',{i:3}],['먹이를 준다',{l:2}],['손으로 잡는다',{s:2,f:1}]]],
+ ['JC 목격','{p}에서 JC를 발견했어요.',[['몰래 지켜본다',{l:4}],['합류한다',{l:7,h:1}],['드론을 붙인다',{l:5,m:-1}]]],
+ ['시비','{p}에서 불량배가 시비를 걸어요.',[['제압',{s:5,h:5}],['말로 타이른다',{f:4,i:1}],['피한다',{i:2}]]],
+ ['기자','{p}에서 기자가 인터뷰를 요청해요.',[['인터뷰',{f:7,h:3}],['서면 답변',{i:2,f:2}],['거절',{h:-1}]]],
+ ['자전거 폭주','{p}에서 자전거 폭주 모임이 열렸어요.',[['참가',{s:4,l:3}],['체력 약한 척 따라간다',{l:5}],['구경만',{}]]],
+ ['노점 분쟁','{p}에서 노점상과 단속반이 싸우고 있어요.',[['중재',{f:5,l:2}],['돈으로 해결',{m:-2,f:3}],['모른 척',{f:-1}]]],
+ ['의문의 소포','{p}에 갱미 앞으로 소포가 도착했어요.',[['직접 연다',{s:1,i:2,h:2}],['해커에게 분석',{i:4}],['폐기',{}]]],
+ ['투자 제안','{p}에서 수상한 투자 제안을 받았어요.',[['투자한다',{m:8,h:3}],['검토 후 소액',{m:3,i:2}],['거절',{i:1}]]],
+ ['팬미팅','{p}에 팬들이 몰려왔어요.',[['사인회',{f:6}],['단체사진만',{f:3,l:1}],['도망',{f:-2}]]],
+ ['디스전','{p} 출신 래퍼가 갱미를 디스했어요.',[['맞디스',{f:6,h:1}],['무시',{i:1}],['콜라보 제안',{f:4,m:3}]]],
+ ['차량 고장','{p}에서 차가 멈췄어요.',[['운전기사 호출',{m:-1}],['직접 수리',{i:3}],['걸어간다',{s:2}]]],
+ ['폭우','{p}에 갑자기 폭우가 쏟아져요.',[['훈련 강행',{s:5}],['사람들 대피를 돕는다',{f:4,l:2}],['쉰다',{h:-1}]]],
+ ['해킹 공격','{p} 일대 와이파이로 해킹 공격이 들어와요.',[['반격',{i:5,h:1}],['차단',{h:-2}],['무시',{m:-3}]]],
+ ['어린이 팬','{p}에서 꼬마가 사진을 찍어 달래요.',[['같이 찍는다',{f:4,l:2}],['운동 비법 전수',{s:2,f:3}],['웃고 지나간다',{f:1}]]],
+ ['헌금 의혹','{p} 지부에서 헌금 횡령 의혹이 나왔어요.',[['감사 실시',{f:4,h:-2}],['덮는다',{m:3,h:5}],['공개 사과',{f:-3,l:4}]]]
+];
+/* ===== R&D 실험 (생성) ===== */
+const DR=[['갱미로이드 1세대','앞니가 벌어진 표정을 짓기 시작했어요'],['갱미로이드 2세대 지능형','갑자기 28개 국어로 말하기 시작했어요'],['갱미로이드 2세대 신체형','근육이 붙었어요'],['갱미로이드 프로','흠집이 즉시 회복됐어요'],['갱미로이드 미니','기분이 좋아 보여요'],['토니로이드','장난꾸러기처럼 실험실을 뛰어다녀요'],['아기곰돌로이드','아이클레이 아기곰돌이로 변했어요'],['리처드로이드','0.5초 만에 잠들었어요']];
+const TG=['돌멩이','아이클레이','비둘기 드론','고양이 드론','낡은 MTB','화분','실험용 마네킹','폐차 그랜저'];
+
+
+/* ===== 추가 스토리 (맵별, [위치,누가,제목,본문,선택지,등장인물,조건]) ===== */
+const NEWS=[
+/* 0 흑인민석이 */[
+[0,'어린이집 선생님','블록 성 쌓기 대회','반별 블록 성 쌓기 대회. 민석이네 조는 블록이 제일 적어요.',[['옆 조와 블록 동맹','l5 i2','두 조가 합쳐 성을 지었어요. 공동 우승!'],['혼자 높이 쌓는다','s3 f4','천장에 닿을 뻔했어요. 선생님이 사다리를 가져왔어요.'],['블록을 빌려주고 응원','l6','친구들이 민석이를 "대장"이라 불러요.']]],
+[0,'급식 시간','시금치의 날','오늘 반찬은 시금치. 반 친구들이 모두 젓가락을 내려놨어요.',[['제일 먼저 다 먹는다','s5 f3','"민석이가 먹으면 나도 먹어!" 반 전체가 다 먹었어요.'],['시금치 먹으면 힘세진다고 연설','f5 l2','어린이집 최초의 시금치 열풍.'],['몰래 짝꿍 식판에 옮긴다','h3 l-2','선생님께 들켰어요. 오늘 칭찬 스티커는 없어요.']]],
+[1,'놀이터','미끄럼틀 새치기','미끄럼틀 앞에서 형들이 새치기를 해요.',[['형들에게 왕게임 신청','f6 s3','왕게임 3판 전승. 형들이 줄 맨 뒤로 갔어요.','s','h3 f-2','형들이 이겼어요. 다음엔 꼭.'],['줄 서기 규칙표를 그린다','i5 f2','크레파스 규칙표가 놀이터 벽에 붙었어요.'],['그네로 간다','i2','그네는 한산해요.']]],
+[1,'엄마','첫 태권도장','엄마가 태권도장 체험을 시켜준대요.',[['기합부터 크게','s5 f2','관장님이 깜짝 놀라 귀를 막았어요.'],['발차기만 100번','s7','다리가 후들거려도 멈추지 않았어요.'],['다른 아이들 띠 매주기','l5','관장님이 "꼬마 사범"이라고 불러요.']]],
+[2,'아버지','건설 현장 견학','아버지를 따라 건설 현장에 갔어요. 크레인이 하늘까지 닿아 보여요.',[['안전모 쓰고 질문 폭탄','i6 l2','"크레인은 누가 운전해요?" 질문만 47개.'],['장난감 포크레인으로 따라하기','f3 l3','현장 아저씨들이 박수를 쳤어요.'],['아버지 도시락 나르기','l6','아버지가 활짝 웃었어요.']]],
+[2,'아버지','가구에 붙은 빨간 딱지','어느 날 집 가구에 빨간 딱지가 붙었어요. 아버지의 건설 계약에 문제가 생겼대요.',[['아버지 어깨를 주물러 준다','l8','"괜찮아, 다 잘될 거야." 아버지가 민석이를 꼭 안았어요.'],['딱지를 몰래 떼려 한다','h4 i2','엄마에게 들켰어요. 함부로 떼면 안 된대요.'],['저금통을 내민다','l5 m1','작은 저금통이 큰 힘이 됐어요.']]],
+[3,'시카고 공항','입국 심사','시카고 공항 입국 심사대. 다섯 살 민석이가 영어로 대답해야 해요.',[['아는 영어 총동원','i5 f2','"하이! 아임 킹!" 심사관이 웃으며 도장을 찍어줬어요.'],['아버지 뒤에 숨는다','l3','아버지가 대신 대답했어요.'],['씩씩하게 경례','f4','심사관도 경례로 답했어요.']]],
+[3,'옆집 할머니','빈민가의 첫 이웃','옆집 할머니가 쿠키를 들고 왔어요. 동네 사정을 다 아는 분이래요.',[['쿠키 먹으며 동네 얘기 듣기','i5 l3','어느 골목이 위험한지 지도를 그렸어요.'],['장바구니 들어드리기','l6 f2','동네 소문: "새로 온 꼬마는 착하다."'],['쿠키만 받고 문 닫기','l-3','할머니가 서운해해요.']]],
+[4,'거리 농구장','라이벌 꼬마 팀','동네 농구장을 차지한 라이벌 꼬마 팀이 3대3 시합을 걸어왔어요.',[['정면 승부','s6 f6','작은 키로 덩크 비슷한 걸 해냈어요. 농구장 접수.','s','s2 f-3','졌지만 다음 주 재경기를 약속했어요.'],['우리 팀부터 꾸린다','l6 i2','동네 꼬마 둘을 영입했어요.'],['같이 하자고 제안','l5 f3','두 팀이 합쳐 동네 리그가 생겼어요.']]],
+[4,'아파트 부엌','후라이팬 런처 설계','갱단이 또 온다는 소문. 후라이팬과 콩알탄으로 장난감 런처를 만들어 볼까요?',[['설계도부터 그린다','i7','완벽한 설계도. 아직 발사는 안 했어요.'],['바로 조립해 시험 발사','i4 s3 h4','펑! 부엌 천장에 그을음이 생겼어요.','i','h6 l-2','엄마한테 크게 혼났어요.'],['엄마한테 허락받기','l4','"절대 안 돼." 협상 결렬.']]],
+[5,'동네 슈퍼','계산대 앞의 형','슈퍼에서 어떤 형이 과자를 몰래 주머니에 넣는 걸 봤어요.',[['주인 아저씨께 조용히 알린다','f4 l2','아저씨가 고맙다며 초코바를 줬어요.'],['형을 막아선다','s4 f3 h2','형이 과자를 내려놓고 도망갔어요.','s','h4','형이 밀치고 도망갔어요.'],['형 과자값을 대신 낸다','m-1 l4','형이 나중에 꼭 갚겠대요.']]],
+[5,'학교 운동장','시카고 운동회','운동회 100m 달리기. 동네 최고 스프린터와 같은 조예요.',[['전력 질주','s6 f5','1등. 학교 신문에 실렸어요.','s','s2','간발의 차로 2등.'],['출발 연구','i5 s2','출발 신호에 반응하는 법을 터득했어요.'],['넘어진 친구 일으키기','l7 f2','관중석에서 기립박수.']]],
+[5,'갱단 막내','갱단 막내의 고민','갱단에 들어간 동네 형이 사실 그만두고 싶대요.',[['빠져나올 방법을 같이 찾는다','l7 i3','형이 갱단을 나와 동네 빵집에 취직했어요.'],['우두머리에게 직접 말한다','s4 f5 h3','우두머리가 꼬마의 배짱에 형을 놓아줬어요.','s','h5','우두머리가 콧방귀를 뀌었어요.'],['모른 척한다','l-3','형의 한숨이 길어졌어요.']]],
+[6,'특별 구역 식당','식판 서열','특별 구역 식당은 앉는 자리도 서열순이래요.',[['아무 데나 앉는다','f5 h2','130kg 대장이 다가왔지만 민석이 눈빛에 돌아갔어요.'],['맨 끝자리에서 관찰','i6','누가 누구 편인지 전부 파악했어요.'],['혼자 먹는 사람 옆에 앉기','l6','조용한 할아버지가 체스를 가르쳐주기로 했어요.']]],
+[6,'체스 할아버지','체스 대회','할아버지에게 배운 실력으로 대회에 나갈까요?',[['출전한다','i6 f4','결승에서 교도관까지 이겼어요.','i','i2','결승에서 할아버지에게 졌어요. 할아버지가 웃었어요.'],['할아버지를 응원','l5','우승한 할아버지가 메달을 민석이에게 걸어줬어요.'],['운동장 훈련','s5','체스보다 턱걸이.']]],
+[6,'교도관','모범 프로그램','모범 프로그램에 들어가면 도서관을 쓸 수 있대요.',[['신청한다','i6 h-4','도서관에서 한국 지도책을 발견했어요.'],['운동장 리더로 남는다','f4 s3','운동장 질서는 민석이가 책임져요.'],['둘 다 한다','i3 f2 s2 h-2','바쁘지만 알차요.']]],
+[7,'민석이','귀국 작전','한국으로 돌아가기로 마음먹었어요. 어떻게 갈까요?',[['신문 배달로 비행기표 모으기','m2 i3','조금씩 모이고 있어요.'],['아버지께 솔직히 말한다','l7','아버지가 오래 생각하더니 고개를 끄덕였어요.'],['화물선 몰래 타기 계획','h6 i2','계획만 세웠는데 벌써 무서워요.']]],
+[7,'빈민가 친구들','작별 파티','빈민가 친구들이 몰래 작별 파티를 준비했어요.',[['눈물의 연설','f4 l6','"꼭 다시 올게." 모두가 울었어요.'],['마지막 농구 한 판','s3 l5','덩크로 마무리.'],['런처 설계도를 선물','l4 i2','친구들이 액자에 걸어놨대요.']]]
+],
+/* 1 흑민 */[
+[1,'1교시','자기소개','반 친구들 앞에서 자기소개. 시카고에서 왔다고 하면 다들 놀랄 거예요.',[['시카고 이야기 대방출','f6 h1','반 전체가 귀를 쫑긋. 별명이 "흑민"으로 굳어졌어요.'],['이름만 말한다','i3 h-2','평범한 학생 연기 성공.'],['개그로 승부','l5 f2','첫날부터 반 분위기 메이커.']]],
+[2,'체육 선생님','체력 측정의 날','팔굽혀펴기 측정. 진짜 실력을 보이면 소문날 거예요.',[['딱 30개만','i4 h-1','눈에 안 띄게 반 평균.'],['전력으로 500개','s5 f7 h3','측정기가 멈췄어요. 체육 선생님이 기절할 뻔.'],['JC 코치 해주기','l6','JC 기록이 두 배가 됐어요.']]],
+[3,'C','동파육 과외','C가 꿍앤섹시에게 중국어 과외를 해준대요. 교재는 동파육 레시피?',[['과외 장소 섭외','l5 m-1','산곡동 이디야 2층을 빌려줬어요.'],['같이 배운다','i6','니하오부터 동파육 주문까지 마스터.'],['동파육 직접 요리','l4 f3','과외가 먹방이 됐어요.']]],
+[5,'새 과학 선생님','새로 온 과학 선생님','고무동력기 일 이후 과학 선생님이 바뀌었어요. 새 선생님이 민석이를 수상하게 봐요.',[['수업에 열심히 참여','i6 h-2','선생님 의심이 풀렸어요.'],['드론 원리를 질문','i5 h2','"너 뭐 하는 애니?"'],['조용히 지낸다','h-3','관심 밖으로.']]],
+[5,'도움반 선생님','도움반 도우미','도움반 도우미를 뽑는대요. 앵미니도 같이 하재요.',[['함께 신청','l7 crew:ym','첫날 앵미니가 조끼를 거꾸로 입고 왔어요. 그래도 최고의 팀.'],['혼자 신청','l5','도움반 친구들이 민석이를 잘 따라요.'],['JC를 추천','l4','JC가 도우미로 활약해요.']],'ym'],
+[5,'급식실','비빔밥 챌린지','도움반 친구가 비빔밥 빨리 먹기 챌린지를 하자고 해요.',[['도전 수락','s3 l4','무승부. 둘 다 고추장 범벅으로 웃었어요.'],['심판 맡기','l5 f2','공정한 판정으로 신뢰도 상승.'],['천천히 먹자고 설득','l3 i2','체하면 안 되니까.']]],
+[6,'세림병원','건강검진','세림병원 건강검진. 혈액에서 이상한 에너지 성분이 나왔대요.',[['의사 선생님께 솔직히','l3 h3','의사가 재검을 권했어요.'],['기계 오류라고 우긴다','i4 h-2','"요즘 기계가 좀…" 넘어갔어요.'],['아버지께 전화','l5','아버지가 "알아서 하마"라고 했어요.']]],
+[6,'산곡동 이디야','이디야의 오후','산곡고 앞 이디야에서 JC와 숙제하다 아버지 전화가 왔어요.',[['밖에 나가서 받는다','i3','JC가 눈치채지 못했어요.'],['스피커폰으로','l3 h2','JC가 다 들었어요. 비밀 공유.'],['나중에 건다','l-2','아버지가 서운해했어요.']]],
+[6,'청천동 골목','청천동 문구점','문구점 앞에서 초등학생들이 중학생 형들에게 용돈을 뺏기고 있어요.',[['형들을 막아선다','s4 f5 h2','형들이 사과하고 돈을 돌려줬어요.','s','h4','소란만 커졌어요.'],['사장님께 알린다','f3 h-1','사장님이 CCTV를 달았어요.'],['초등학생들에게 떡볶이','l5 m-1','다들 배부르게 집에 갔어요.']]],
+[6,'부평공원','MTB 언덕 레이스','부평공원에서 산곡동까지 MTB 레이스가 열린대요.',[['출전','s5 f4','언덕 코스 1위.','s','s2 h2','넘어졌지만 다시 탔어요.'],['JC와 천천히 라이딩','l7','해 질 녘 부평공원이 예뻤어요.'],['안전 요원 자원','l3 f3 h-2','다친 사람 없이 대회 종료.']]],
+[4,'꿍앤섹시','꿍앤섹시의 반격','반장선거에서 진 꿍앤섹시가 학급 회의에서 C에게 시비를 걸어요.',[['C 편을 든다','l6 f2','C이 고마워했어요.'],['둘을 화해시킨다','l5 i3','꿍앤섹시가 부반장이 됐어요.'],['샤프를 압수','s2 f3','더 이상 찌르지 못해요.']]],
+[2,'담임 부대장','학부모 상담 주간','부대장 담임이 학부모 상담을 앞두고 떨고 있어요.',[['대본을 써준다','i5 l3','상담 만족도 1위 담임이 됐어요.'],['상담에 같이 들어간다','f3 h2','학부모들이 민석이를 더 무서워했어요.'],['응원만 한다','l3','부대장이 땀을 닦았어요.']],'boss','r'],
+[7,'민석이','자퇴서','자퇴를 결심했어요. 자퇴서를 어떻게 쓸까요?',[['짧고 강하게','f4','"더 큰 무대로 갑니다."'],['JC에게 먼저 알린다','l7','JC가 울면서 응원했어요.'],['부대장에게 맡긴다','l3 h-1','행정 처리가 완벽했어요.']]],
+[8,'574번 버스 기사님','기사님의 인사','574번 기사님이 민석이를 알아봤어요. "학생, 요즘 안 보이더라."',[['자퇴 사실을 말한다','l4','"어디서든 잘될 거다." 기사님이 사탕을 줬어요.'],['감사 편지를 남긴다','l5 f2','편지가 버스 앞에 붙었대요.'],['웃으며 인사만','i2','기사님이 손을 흔들었어요.']]],
+[6,'거나니','인강 1억 시간','거나니가 코딩 인강을 1억 시간 들어야 한대요. 배속은 허용.',[['16배속 플레이어 개발','i6','1억 시간이 6백만 시간으로.'],['옆에서 같이 듣는다','i4 l4','둘이 밤새 코딩.'],['간식 보급 담당','l5 m-1','거나니가 감동했어요.']],'gun','r']
+],
+/* 2 민써크 */[
+[0,'부대 훈련장','첫 훈련','모집한 대원들과 첫 훈련. 훈련장은 부평 실내 체육관이에요.',[['지옥 훈련','s6 l-2','절반이 탈락. 남은 사람은 정예.'],['팀워크 훈련','l6 s2','2인 3각부터 시작.'],['부대장 교관 초빙','s4 l3','부대장이 오랜만에 신났어요.']]],
+[1,'요르단 사막','사막의 물','사막에서 물이 떨어졌어요. 지도엔 오아시스 두 곳.',[['가까운 쪽으로','s3 h2','물은 있는데 다른 부대가 먼저 와 있어요.'],['먼 쪽으로 행군','s5 l3','모두 지쳤지만 안전하게 도착.'],['현지 상인과 협상','m-2 i4 l2','낙타 우유까지 얻었어요.']]],
+[3,'토니','토니의 코','사람이 된 토니. 그런데 아이클레이 코가 자꾸 갈라져요.',[['찰흙으로 보수','l5','토니가 거울을 보고 만족했어요.'],['특제 코 개발','i5 m-2','방수 코 완성.'],['그대로 두자','l2','토니는 개성이라고 생각하기로.']],'tony','r'],
+[3,'니스 해변','니스의 휴가','훈련 사이 프랑스 니스로 휴가. 해변에서 모래성 대회가 열려요.',[['토니와 출전','l5 f4','에펠탑 모래성으로 우승.'],['일광욕','s1 h-3','오랜만의 휴식.'],['해변 쓰레기 줍기','f5 l2','현지 신문에 실렸어요.']]],
+[6,'화이트 민써크르','보라색 바통','어깨 부상으로 은퇴하는 형이 보라색 스페셜 바통을 넘겨준대요.',[['정중히 받는다','l6 f4','형이 "이제 네 차례다"라고 했어요.'],['마지막 대결 후 받는다','s6 l3','형이 웃으며 졌어요.'],['형이 계속 갖게 한다','l4','형이 감동했어요.']],'white','r'],
+[1,'갱미교','기도법 제정','갱미교 신도들이 기도법을 만들어 달래요.',[['브이 손가락 기도','f6','전 세계 브이 열풍.'],['팔굽혀펴기 기도','s3 f3','신도들 근육이 붙었어요.'],['기도 대신 봉사활동','l5 f3 h-2','동네가 깨끗해졌어요.']]],
+[4,'TV 토론','암호 사진 토론회','"일요일 9:56" 사진을 해독하겠다며 전문가들이 TV 토론을 해요.',[['힌트를 하나 준다','f6 h2','더 헷갈리는 힌트였어요.'],['직접 출연','f5 h4','"저도 모릅니다." 한마디로 화제.'],['무시한다','i2','논란이 알아서 식었어요.']]],
+[3,'토니','토니 입학식','토니가 부원중에 입학한대요. 교복이 맞을까요?',[['맞춤 교복 제작','m-1 l5','곰돌이 체형 맞춤 교복 완성.'],['학부모석에서 응원','l6 f2','학부모석에서 제일 큰 박수.'],['부대장에게 보호 부탁','l3 h-1','부대장이 조용히 지켜보기로.']],'tony','r'],
+[7,'우주 훈련장','무중력 팔굽혀펴기','우주 훈련장에서 무중력 팔굽혀펴기 기록에 도전해요.',[['도전','s7','무중력에서 1만 개.','s','s2','빙글빙글 돌기만 했어요.'],['대원 교육','l4 s3','모두 우주 적응 완료.'],['지구 사진 찍기','f4','올리면 또 난리 나겠죠.']]],
+[2,'부평 실내 훈련장','소음 민원','훈련장 소음 때문에 주민 민원이 들어왔어요.',[['방음 공사','m-3 h-3','조용한 훈련장.'],['주민 견학 초대','f4 l3','주민들이 응원단이 됐어요.'],['새벽 훈련으로 변경','s3 h1','더 큰 민원.']]],
+[5,'시위대','하야 요구 시위','하야 요구 시위대 앞. 대원들이 명령을 기다려요.',[['대화로 푼다','l4 f3 h-2','대표와 떡볶이 회담.'],['아무 말 없이 사라진다','h-4 i3','버티기 작전 예고편.'],['브이 사진만 남긴다','f5','시위대도 따라 브이.']]]
+],
+/* 3 갱미인썩 */[
+[0,'버티기 작전','잠적 100일','버티기 작전 중. 집 밖에 안 나간 지 100일째예요.',[['홈트레이닝','s6','방 안에서 근육이 더 커졌어요.'],['독서 100권','i7','지식 레벨 업.'],['JC에게만 편지','l5','JC가 답장으로 떡볶이를 보냈어요.']]],
+[1,'인도','인도에서 온 소식','토니를 만든 사람이 인도 출신 천재 학자래요. 인도로 직접 가볼까요?',[['직접 간다','i4 f3 m-2','옛 실험실 터를 찾았어요.'],['거나니에게 조사 부탁','i5','기록을 다 찾았어요.'],['나중에','i1','아직은 때가 아니에요.']]],
+[4,'미추홀외고','토니 기숙사 입소','토니가 미추홀외고에 합격해 기숙사에 들어간대요.',[['이삿짐 직접 나르기','s3 l6','룸메이트가 토니를 보고 놀랐어요.'],['간식 정기 배송','m-2 l6','토니 방이 기숙사 인기 1위.'],['혼자 해보라고 한다','i3 l-1','토니가 의젓하게 해냈어요.']],'tony','r'],
+[2,'뉴욕','출입금지 구역','뉴욕 출장 중 길을 잘못 들어 출입금지 구역에 들어왔어요.',[['정중히 사과하고 나간다','h-2 l2','경비원이 길을 알려줬어요.'],['신사답게 당당히','f4 h4','경비원이 VIP로 착각했어요.','f','h7','보안팀이 출동했어요.'],['지도 다시 보기','i3','두 블록 차이였어요.']]],
+[2,'뉴욕 타임스퀘어','전광판 광고','타임스퀘어 전광판에 GMIS GAMES 광고를 낼까요?',[['낸다','m-6 f8','전 세계 관광객이 사진을 찍었어요.'],['갱미교 광고','m-6 f5 h3','당국이 주목했어요.'],['돈 아끼자','m1','현명한 선택.']]],
+[5,'부원중','리모델링 계획','토니를 위해 여름방학 부원중 리모델링을 계획해요. 어디부터?',[['교장실','f5 h4','교장실이 호텔 스위트룸이 됐어요.'],['훈련장을 급식실로','l6 f3','학생들이 열광.'],['분리수거장 보존 약속부터','l5','토니와의 약속.']]],
+[2,'GMIS GAMES','게임 속 경찰 출동','테스트 플레이가 너무 현실 같아서 진짜 경찰이 출동했어요.',[['게임이라고 설명','i4 h-2','경찰관도 해보고 갔어요.'],['경찰관에게 베타 키 선물','f5 l2','경찰서 전체가 팬이 됐어요.'],['난이도 조절','i3','덜 현실적으로.']],'gun','r'],
+[3,'포마드 신사','악당 조직의 제안','악당 조직이 갱미인썩에게 동맹을 제안해요.',[['거절','f4 h-2','신사의 품격.'],['함정 수사로 잡는다','i5 f5 h2','조직 일망타진.','i','h5','들켰어요.'],['못 들은 척','i2','계속 연락이 와요.']]],
+[7,'리처드','수면 세럼 소문','리처드가 수면 세럼을 만든다는 소문이 들려요.',[['직접 물어본다','l5','"보험이오." 리처드가 솔직히 답했어요.'],['몰래 샘플 확보','i5 h3 l-3','리처드가 눈치챘어요.'],['믿는다','l7','리처드가 감동했어요.']],'rich','r']
+],
+/* 4 갱미 */[
+[0,'저작권료 통장','998억 → 998원','"초당 998억이던 저작권료가 998원"이라는 소문이 돌아요.',[['통장 공개','f4 h1','실제론 그 중간쯤.'],['신곡 준비','i4 f3','작업실에 틀어박혔어요.'],['웃어넘긴다','l3','JC가 밥을 사줬어요.']]],
+[1,'월미도','쿠키 작전','월미도 복싱 기계 앞 청년을 스카우트하려 해요. 쿠키로 유인해 볼까요?',[['쿠키 한 박스','m-1 crew:ym','청년이 쿠키를 다 먹고 합류했어요. 앵미인썩!'],['복싱 대결 제안','s4 f3','청년이 일부러 져줬어요.'],['명함만','i2','연락은 아직이에요.']],'ym'],
+[3,'보라매역','보라매역 라이딩 목격','보라매역에서 아라뱃길까지 달리는 김갱미가 목격됐어요. 체력이 너무 좋아서 의심받고 있대요.',[['추격 라이딩','s6 fl:kimfound','아라뱃길 끝에서 따라잡았어요.','s','s2','놓쳤어요.'],['드론으로 추적','i4 fl:kimfound','위치 확보.'],['그냥 둔다','f-3','사칭이 계속돼요.']]],
+[5,'시카고 대저택','김갱미의 근신','붙잡힌 김갱미를 어떻게 할까요? 토니는 냉동 캡슐에 넣자고 해요.',[['캡슐에서 반성 1년','h2 f3','"춥습니다…" 반성문이 얼어서 도착.'],['저택 집사로 근신','l4 crew:kim','김갱미가 성실히 일해요.'],['한국으로 돌려보낸다','l3 h-2','김갱미가 새 삶을 시작했어요.']],'kim','f:kimcaught'],
+[7,'잠적기','2023년, 사라진 갱미','다시 잠적할 시간. 어디서 지낼까요?',[['시카고 대저택','s3 h-3','조용한 수련.'],['인천 원룸','l4 h-2','동네 떡볶이집 단골.'],['우주 훈련장','s6 l-3','연락 두절.']]],
+[9,'KB차차차 매매단지','고스트 반납','토니가 롤스로이스 고스트를 감당 못 하겠다며 반납하재요.',[['반납','m5 l3','토니 마음이 편해졌어요.'],['할부를 대신 갚는다','m-6 l6','토니가 펑펑 울었어요.'],['미국 당근마켓에 내놓는다','m3 f2','문의가 폭주했어요.']],'tony','r'],
+[9,'미국 당근마켓','부가티 매물 해프닝','누군가 갱미의 부가티를 미국 당근마켓에 올렸어요!',[['거나니에게 추적','i5','범인은 김갱미 팬클럽이었어요.'],['거래 장소로 직접','s4 f4','판매자가 실물 보고 도망.'],['가격을 더 올려버린다','f5','"이 정도는 받아야지."']]],
+[10,'JYGC','재기 콘서트','침체기 끝. JYGC가 재기 콘서트를 열재요.',[['구월동 소극장','l6 f4','관객 68명. 팔로워 수와 같아요.'],['문학경기장','m-8 f8','반쯤 찼지만 열기는 최고.'],['온라인 생방송','f5 i2','동시 접속 1만 명.']]]
+],
+/* 5 킹갱미 */[
+[0,'폴리텍 바이오학과','첫 실험 수업','바이오학과 첫 실험. 교수님이 피펫 쓰는 법부터 가르쳐요.',[['성실하게 배운다','i5 l2','기초가 탄탄해졌어요.'],['3세대 세럼 아이디어 메모','i6','에어·미니 버전 구상 완료.'],['조원들 도와주기','l5','조별 과제 A+.']]],
+[2,'R&D','3세대 세럼 라인업','3세대 바이오 세럼의 주력 모델을 정해요.',[['프로','s5 m-4','근력 강화형.'],['에어','i5 m-3','가벼운 집중력형.'],['미니','l3 m-1','비타민 수준. 친구들에게 선물.']]],
+[3,'인스타그램','위치 표시','인스타 위치 표시를 업데이트할까요? 드론 보안이 걱정이에요.',[['"지구"로 설정','f5','위치: 지구.'],['"부평 태국음식점"','l4 h2','맛집 홍보 효과.'],['안 한다','h-2','보안 우선.']]],
+[5,'안양','안양 미수금','안양에서 돈을 빌려 가고 안 갚는 사람이 있어요.',[['금융변호사와 함께','m10 h-3','법대로 전액 회수.'],['직접 찾아간다','m6 h5','돌려받긴 했는데 소문이 났어요.'],['탕감해준다','l5 m-3','상대가 펑펑 울었어요.']]],
+[8,'거나니 지하 작업실','작업실 사진 공개','거나니가 지하 작업실 사진을 공개하고 싶대요.',[['공개','f6 h3','"이게 진짜야?" 반응 폭발.'],['모자이크 후 공개','f3 i2','보안과 홍보 둘 다.'],['비공개','h-2 l2','거나니가 조금 아쉬워해요.']],'gun','r'],
+[9,'문학경기장','드론 사각지대','문학경기장~석남역 드론 레이더에 사각지대가 생겼어요.',[['고양이 드론 추가','i4 m-3','사각지대 해소.'],['직접 순찰','s4 l3','밤 산책 겸 순찰.'],['시민 제보 앱','f4 i2','시민들이 함께 지켜요.']]],
+[6,'구월동','회식 장소 선정','12월 20일 회식. 장소는?',[['고깃집','l6 m-2','최고의 밤.'],['부평 태국음식점','l5 f2','팟타이 파티.'],['갱미 저택','l4 m-4','셰프 출장.']]],
+[9,'대관식 준비위원회','왕관 디자인','대관식 왕관 디자인을 골라요.',[['흑요석 왕관','f5','묵직한 카리스마.'],['JYGC 이니셜 왕관','l6','친구들과 함께.'],['부원중 교표 왕관','l4 f3','모교 사랑.']]]
+]];
+{const cnt={};HC.forEach(c=>{if(c.boss)return;cnt[c.a]=cnt[c.a]||0;c.ord=cnt[c.a]*100+50;cnt[c.a]++})}
+function pe(s){const e={};String(s||'').split(' ').filter(Boolean).forEach(t=>{const i=t.indexOf(':');if(i>0){e[t.slice(0,i)]=t.slice(i+1);return}e[t[0]]=parseFloat(t.slice(1))});return e}
+NEWS.forEach((x,m)=>x.forEach(([k,who,title,text,chs,act,rq],j)=>{
+ const c={a:m,id:'n'+m+'_'+j,ord:k*100-40+j,who,img:act||'',title,text,ch:chs.map(q=>q.length>3?{t:q[0],p:q[3],ok:{e:pe(q[1]),r:q[2]},ng:{e:pe(q[4]),r:q[5]}}:{t:q[0],e:pe(q[1]),r:q[2]})};
+ if(rq==='r')c.req=S=>has(act);else if(rq&&rq.slice(0,2)==='f:'){const f=rq.slice(2);c.req=S=>!!S.fl[f]}
+ HC.push(c)}));
+
+/* ===== 카드 풀 구성 ===== */
+const ALL={};
+HC.forEach(c=>{c.kind='hand';ALL[c.id]=c});
+Object.keys(CM).forEach(k=>CM[k].forEach((m,j)=>{const id='c_'+k+j;ALL[id]={id,kind:'crew',crewk:k,mi:m,a:-1}}));
+PL.forEach((p,pi)=>IN.forEach((x,xi)=>{const id='p'+pi+'_'+xi;ALL[id]={id,kind:'place',pi,xi,a:-1}}));
+DR.forEach((d,di)=>TG.forEach((t,ti)=>{const id='r'+di+'_'+ti;ALL[id]={id,kind:'rnd',di,ti,a:-1}}));
+const TOTAL=Object.keys(ALL).length;
+const CNT=k=>Object.values(ALL).filter(c=>c.kind===k).length;
+
+function has(k){return S&&S.crew.includes(k)}
+function crewImg(k){const c=CREW[k];return c.img||'school'}
+
+/* 생성 카드를 실제 카드로 */
+function build(c){
+ if(c.kind==='hand')return c;
+ if(c.kind==='crew'){const k=c.crewk,C=CREW[k],[t,tx,st]=c.mi,xp=S.xp[k]||0;
+  const gain=st==='h'?{h:-8}:st==='m'?{m:6}:{[st]:6};
+  const self=C.st==='i'?'i':'s';
+  return {id:c.id,kind:'crew',who:C.full,img:crewImg(k),title:t,text:tx,ch:[
+   {t:josa(C.n,'에게','에게')+' 맡긴다',sub:'동료 숙련도 Lv.'+(xp+1),pp:S=>.5+xp*.07+S[self]/300,ok:{e:Object.assign({f:2,xp:k},gain),r:josa(C.n,'이','가')+' 깔끔하게 해냈어요.'},ng:{e:{h:4,l:-1},r:josa(C.n,'이','가')+' 실수했어요. 수습이 필요해요.'}},
+   {t:'직접 나선다',sub:SN[self]+' 판정',pp:S=>.3+S[self]/180,ok:{e:Object.assign({[self]:3},gain),r:'역시 직접 하니 확실하네요.'},ng:{e:{h:5},r:'괜히 나섰어요. 소문이 났어요.'}},
+   {t:'다음으로 미룬다',e:{l:st==='l'?-3:-1},r:'일단 넘겼어요.'}]}}
+ if(c.kind==='place'){const [pn,d]=PL[c.pi],[t,tx,chs]=IN[c.xi];
+  return {id:c.id,kind:'place',who:pn,img:ERAS[S.era].img,title:t,text:tx.replace('{p}',josa(pn,'','')),ch:chs.map(([ct,e])=>{const ee={};for(const k in e)ee[k]=k==='h'&&e[k]>0?Math.round(e[k]*d):e[k];return {t:ct,e:ee,r:pn+'에서의 일은 이렇게 정리됐어요.'}})}}
+ if(c.kind==='rnd'){const [dn,eff]=DR[c.di],tg=TG[c.ti];
+  return {id:c.id,kind:'rnd',who:'GMIS 연구소',img:has('rich')?'rich':'lab',title:dn+' × '+tg,text:josa(tg,'에','에')+' '+josa(dn,'을','를')+' 주입하는 실험 승인 요청이 올라왔어요.',ch:[
+   {t:'승인',sub:'두뇌 판정'+(has('rich')?' · 리처드 보너스':''),pp:S=>.35+S.i/220+(has('rich')?.15:0),ok:{e:{i:4,f:3},r:josa(tg,'이','가')+' '+eff+'!'},ng:{e:{h:5,m:-2},r:'실험실이 난장판이 됐어요. 수습 비용 발생.'}},
+   {t:'리처드에게 검토 요청',req:S=>has('rich'),e:{i:3,l:2},r:'"안전하게 하겠소." 리처드가 맡았어요.'},
+   {t:'폐기',e:{i:1},r:'샘플을 폐기했어요.'}]}}
+}
+
+/* ===== 게임 상태 ===== */
+function newGame(){
+ S={era:0,turn:0,s:10,i:10,f:5,l:10,h:0,m:5,crew:[],cars:['mtb'],xp:{},fl:{},used:[],lawUsed:false,fails:0,picks:0};
+ save();startEra();
+}
+function save(){ls.set('kgm_save',S)}
+function startEra(){S.turn=0;S.fails=0;S.deck=deck();save();showEraIntro()}
+function deck(){
+ const hand=shuffle(HC.filter(c=>c.a===S.era&&!c.boss).map(c=>c.id));
+ const gens=shuffle(Object.values(ALL).filter(c=>c.kind!=='hand'&&!S.used.includes(c.id)).map(c=>c.id));
+ return {hand,gens};
+}
+function nextCard(){
+ if(S.turn>=TURNS-1)return HC.find(c=>c.a===S.era&&c.boss);
+ const D=S.deck;let tries=0;
+ while(tries++<200){
+  let id=null;
+  const wantHand=D.hand.length&&(Math.random()<.75||!D.gens.length);
+  if(wantHand)id=D.hand.shift();else id=D.gens.shift();
+  if(!id)break;
+  const raw=ALL[id];
+  if(raw.kind==='crew'&&!has(raw.crewk))continue;
+  if(raw.kind==='rnd'&&S.era<2)continue;
+  if(raw.kind==='place'&&S.era===0&&raw.pi!==0)continue;
+  if(raw.req&&!raw.req(S))continue;
+  return build(raw);
+ }
+ return build(ALL['p'+Math.floor(Math.random()*PL.length)+'_'+Math.floor(Math.random()*IN.length)]);
+}
+
+function apply(e){
+ const out=[];
+ for(const k in e){const v=e[k];
+  if(k==='crew'){if(!S.crew.includes(v)){S.crew.push(v);out.push(`<span class="x">👥 ${CREW[v].n} 합류</span>`);toast(CREW[v].n+' 합류!');if(S.crew.length>=9)ach('allcrew')}continue}
+  if(k==='car'){if(!S.cars.includes(v)){S.cars.push(v);out.push(`<span class="x">🚗 ${CARS[v][0]}</span>`);if(S.cars.length>=10)ach('cars')}continue}
+  if(k==='fl'){S.fl[v]=1;continue}
+  if(k==='xp'){S.xp[v]=(S.xp[v]||0)+1;out.push(`<span class="x">${CREW[v].n} 숙련 Lv.${S.xp[v]+1}</span>`);continue}
+  if(!v)continue;
+  if(k==='m'){const amt=Math.round(v*MSC[S.era]);S.m+=amt;out.push(`<span class="${amt>=0?'':'n'}">자금 ${amt>=0?'+':''}${fmtM(amt)}</span>`);continue}
+  const before=S[k];S[k]=clamp(S[k]+v,0,100);const dv=Math.round(S[k]-before);if(!dv)continue;
+  const good=k==='h'?dv<0:dv>0;out.push(`<span class="${good?'':'n'}">${SN[k]} ${dv>0?'+':''}${dv}</span>`);
+ }
+ if(S.h>=100&&has('law')&&!S.lawUsed){S.lawUsed=true;S.h=55;out.push('<span class="x">⚖️ 금융변호사 무죄 변론! 수배 55</span>');ach('lawyer')}
+ return out.join('')||'<span class="x">변화 없음</span>';
+}
+function checkOver(){
+ if(S.h>=100)return 'arrest';
+ if(S.m<-MSC[S.era]*5)return 'broke';
+ if(S.era>=2&&S.l<=0)return 'alone';
+ return null;
+}
+const ENDINGS={
+ forever:{t:'JYGC — WE ARE FOREVER',img:'jygc',d:'킹갱미는 왕관보다 친구를 택했어요. 어디를 가든 비둘기 드론이 JC를 지키고, 구월동 회식은 매년 열려요. 진 엔딩.'},
+ earth:{t:'지구의 왕',img:'solar',d:'힘과 명성의 정점. 태양광 발전소 위에 선 킹갱미를 아무도 막을 수 없어요.'},
+ king:{t:'킹갱미 등극',img:'crown',d:'민석이는 마침내 킹갱미가 됐어요. 왕국은 이제 막 시작됐어요.'},
+ dad:{t:'아버지의 아들',img:'crown',d:'대관식 맨 앞줄의 아버지. 강남대로를 짓던 손으로 아들의 왕관을 고쳐 씌워줬어요.'},
+ arrest:{t:'수배 100 — 체포',img:'school',d:'너무 많은 소란을 일으켰어요. 금융변호사가 있었다면 한 번은 막을 수 있었을 텐데요.'},
+ broke:{t:'파산',img:'hair',d:'1초에 998억은 옛말. 이제 1초에 998원이에요.'},
+ alone:{t:'혼자 남은 왕',img:'v',d:'의리가 바닥났어요. 아무도 곁에 남지 않았어요.'},
+ f0:{t:'평범한 민석이',img:'kid',d:'부대장을 이기지 못했어요. 민석이는 시카고에서 평범하게 자랐어요.'},
+ f1:{t:'모범생 민석',img:'school',d:'자퇴하지 않고 부원중을 무사히 졸업했어요. 전설은 시작되지 않았어요.'},
+ f2:{t:'은둔한 민써크',img:'jordan',d:'버티기 작전이 영원히 계속됐어요. 브이 셀카가 마지막 사진.'},
+ f3:{t:'잊혀진 신사',img:'v',d:'포마드 신사는 조용히 잊혀졌어요.'},
+ f4:{t:'김갱미의 시대',img:'kim',d:'사람들이 진짜 갱미를 잊고 김갱미만 기억해요.'},
+ f5:{t:'왕관 없는 왕',img:'crown',d:'대관식 직전에 무산됐어요. 그래도 동료들은 여전히 그를 킹갱미라 불러요.'}
+};
+function failEnd(){return S.era===4&&S.fl.kimfree?'f4':'f'+S.era}
+function finalEnding(){
+ let k='king';
+ if(S.fl.dad)k='dad';else if(S.l>=85)k='forever';else if(S.s>=90&&S.f>=90)k='earth';
+ ending(k);
+}
+/* ===== 업적 ===== */
+const ACHS=[['era1','부원중 입학','1장 클리어','🎒'],['era2','민써크 탄생','2장 클리어','🔥'],['era3','포마드 신사','3장 클리어','💈'],['era4','갱미','4장 클리어','🎤'],['era5','킹의 자격','5장 클리어','👑'],['allcrew','GMIS 풀멤버','동료 9명 모두 영입','👥'],['cars','19,373대의 시작','차량 10대 보유','🚗'],['lawyer','무죄','금융변호사가 체포를 막음','⚖️'],['end_forever','WE ARE FOREVER','진 엔딩','🤝'],['end_earth','지구의 왕','힘·명성 90 엔딩','☀️'],['end_dad','아버지의 아들','아버지 엔딩','🏗️'],['dex100','도감 100','상황 100개 발견','📖'],['dex300','도감 300','상황 300개 발견','📚'],['dex500','도감 마스터','상황 500개 발견','🏆']];
+function ach(k){if(ACH.has(k)||!ACHS.find(a=>a[0]===k))return;ACH.add(k);ls.set('kgm_ach',[...ACH]);toast('🏅 '+ACHS.find(a=>a[0]===k)[1])}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
+function dexAch(){const n=SEEN.size;if(n>=100)ach('dex100');if(n>=300)ach('dex300');if(n>=500)ach('dex500')}
+
+
+
+/* ================= 가로모드 UI (조합장 게임 구도) ================= */
+const LOCS=['시카고 빈민가 (5살~)','인천 부평 · 부원중','요르단 사막','인천 구월동 번화가','석남역 · PC방 골목','부촌 힐스'];
+const ACT={tony:'tony',tony2:'tony',tony3:'tony',gun:'gun',lab:'gun',ym:'ym',box:'ym',shop:'ym',rich:'rich',law:'law',white:'white',kim:'kim',kim2:'kim',jygc:'jc'};
+function fxOf(c){
+ if(!c)return 'idle';if(c.boss)return 'boss';if(c.kind==='rnd')return 'lab';
+ const t=(c.title+' '+(typeof c.text==='string'?c.text:''));
+ if(/드론|비둘기|고양이/.test(t))return 'drone';
+ if(/경찰|검문|수배|재판|세무|인터폴|CCTV/.test(t))return 'police';
+ if(/전쟁|제압|습격|갱단|시비|소탕|정면|훈련|레이저|대결|포위|납치/.test(t))return 'fight';
+ if(/노래|DJ|집회|축제|팬|인터뷰|발매|무대|뮤비|래퍼|디스|사진|SNS|인스타/.test(t))return 'party';
+ if(/투자|자금|돈|대출|보험|헌금|할부|저작권|매출|쇼핑몰/.test(t))return 'money';
+ if(/JC|친구|회식|라이딩|자전거|버스|포옹/.test(t))return 'friends';
+ if(/차|포르쉐|마이바흐|롤스|부가티|페라리|전투기/.test(t))return 'car';
+ return 'idle';
+}
+function prob(c){
+ if(c.pp)return clamp(c.pp(S),.05,.95);
+ if(c.p){const v=S[c.p];return clamp(.25+v/110+(c.p==='s'&&has('tony')?.08:0)+(c.p==='i'&&has('gun')?.08:0)+(c.p==='l'&&has('jc')?.08:0),.05,.95)}
+ return null;
+}
+function hint(c){
+ const pr=prob(c);const e=pr!=null?c.ok.e:(c.e||{});const ar=[];
+ for(const k in e){const v=e[k];if(k==='crew'){ar.push('👥'+CREW[v].n);continue}if(k==='car'){ar.push('🚗');continue}if(typeof v!=='number'||!v||!SN[k])continue;ar.push(SN[k]+(k==='h'?(v>0?'↑위험':'↓'):(v>0?'↑':'↓')))}
+ return (pr!=null?`성공 ${Math.round(pr*100)}% · `:'')+(ar.join(' ')||'변화 적음');
+}
+function aiText(c){
+ const E=ERAS[S.era],G=[['s','f'],['l','i'],['s'],['f','m'],['l','h'],['f','s','l']][S.era];
+ const sc=ch=>{const pr=prob(ch);const ev=e=>{let v=0;for(const k in e){const x=e[k];if(k==='crew'||k==='car'){v+=6;continue}if(typeof x!=='number')continue;v+=(k==='h'?-x*(S.h>60?2:1):k==='m'?x*.6:x)*(G.includes(k)?2:1)}return v};return pr!=null?pr*ev(c.boss?Object.assign({},ch.ok.e,{f:(ch.ok.e.f||0)+25}):ch.ok.e)+(1-pr)*ev(ch.ng.e):ev(ch.e||{})};
+ const av=c.ch.map((ch,i)=>({ch,i,v:(ch.req&&!ch.req(S))?-1e9:sc(ch)})).sort((a,b)=>b.v-a.v);
+ const best=av[0].ch;
+ const need=[];const chk={s:25,f:12,l:32,i:22};
+ let msg='';
+ if(S.h>=70)msg+=`수배가 ${Math.round(S.h)}이라 위험해요${has('law')?' (변호사가 한 번은 막아줘요)':''}. `;
+ const risky=c.ch.find(ch=>prob(ch)!=null&&prob(ch)<.45&&(!ch.req||ch.req(S)));
+ if(risky)msg+=`「${risky.t}」는 성공률이 ${Math.round(prob(risky)*100)}%로 낮아요. `;
+ msg+=`목표 기준 추천은 <b>「${best.t}」</b>.`;
+ return msg;
+}
+function updateAll(fl){
+ const E=ERAS[S.era];const years=['2002','2015','2016','2017','2018','2024'];
+ const it=[['y',years[S.era]+'년','시기',''],['s',Math.round(S.s),'힘',''],['i',Math.round(S.i),'두뇌',''],['f',Math.round(S.f),'명성',''],['l',Math.round(S.l),'의리',S.l<15?'bad':S.l>=70?'good':''],['m',fmtM(S.m),'자금',S.m<0?'bad':''],['c',S.crew.length+'/9','동료','']];
+ $('#top').innerHTML=it.map(([k,v,l,cl])=>`<div class="st ${cl} ${fl&&fl[k]?'fl':''}"><b>${v}</b><i>${l}</i></div>`).join('')+`<div class="st ${S.h>=70?'bad':''} ${fl&&fl.h?'fl':''}"><b>${Math.round(S.h)}</b><i>수배</i><div class="rb"><div style="width:${S.h}%"></div></div></div>`;
+ $('#prog').innerHTML=ERAS.map((e,i)=>`<div class="nd ${i<S.era?'done':i===S.era?'cur':''}">${e.n}</div>`).join('');
+ $('#loc').innerHTML=`<b>${SC.loc||LOCS[S.era]}</b> · ${(S.era+1)}장 ${E.n}<br>이슈 ${Math.min(S.turn+1,TURNS)}/${TURNS}`;
+}
+function fmtM(v){return Math.abs(v)>=10000?(v/10000).toFixed(1)+'조':Math.round(v)+'억'}
+function showEraIntro(){
+ const E=ERAS[S.era];SC.fx='idle';SC.actor=null;SC.bg=S.era===0?6:S.era;SC.loc=S.era===0?'인천 산곡동':LOCS[S.era];updateAll();full(false);
+ modal(`<div class="eyb">${S.era+1}장 · ${E.y}</div><h1>${E.n}</h1><p>${E.desc}</p><div class="mis">🎯 미션: ${E.goal}<br><span style="font-weight:500;color:var(--sub);font-size:11.5px">사건 ${TURNS-1}개를 처리한 뒤 최종 관문에서 확인해요. 무대: ${LOCS[S.era]}</span></div><div class="mbt"><button class="btn p" id="mOk">시작</button></div>`);
+ $('#mOk').onclick=()=>{closeM();draw()};
+}
+const PLBG=[0,6,6,6,1,3,6,4,6,2,7,3,1,6,6];
+const HBG={h0a:6,h0b:6,h0c:6};
+function bgOf(c){const raw=ALL[c.id];if(raw&&raw.kind==='place')return [PLBG[raw.pi],PL[raw.pi][0]];if(HBG[c.id]!=null)return [HBG[c.id],'인천 산곡동 · 어린이집'];return [S.era,LOCS[S.era]]}
+function draw(){
+ CUR=nextCard();[SC.bg,SC.loc]=bgOf(CUR);SC.fx=fxOf(CUR);SC.actor=ACT[CUR.img]||(CUR.kind==='crew'?CUR.img&&ACT[CUR.img]:null);SC.res=null;updateAll();renderCard();
+}
+function renderCard(){
+ const c=CUR,ai=ls.get('kgm_ai',true);
+ const tagT={hand:ERAS[S.era].n,crew:'동료 임무',place:'현장 상황',rnd:'R&D 실험'};
+ const tag=c.boss?'<span class="tag boss">최종 관문</span>':c.kind==='hand'?`<span class="tag">${tagT.hand}</span>`:`<span class="tag ev">${tagT[c.kind]}</span>`;
+ const text=typeof c.text==='function'?c.text(S):c.text;
+ $('#panel').innerHTML=`<div class="ctop">${tag}<span class="who">${c.who||''}</span><button class="aib ${ls.get('kgm_mg',true)?'':'off'}" id="mgT">🎮 ${ls.get('kgm_mg',true)?'켜짐':'꺼짐'}</button><button class="aib ${ai?'':'off'}" id="aiT">AI 비서 ${ai?'켜짐':'꺼짐'}</button></div>
+ <h2>${c.title}</h2><p class="txt">${text}</p>${c.boss?`<div class="mis" style="margin-top:8px;font-size:12px">🎯 ${ERAS[S.era].goal} — ${ERAS[S.era].chk(S)?'<b style="color:var(--good)">충족</b>':'<b style="color:var(--bad)">미달</b>'}</div>`:''}
+ <div class="ai ${ai?'on':''}"><b>AI 분석</b> · ${aiText(c)}</div>
+ <div class="chs">${c.ch.map((ch,i)=>(!ch.req||ch.req(S))?`<button class="ch" data-i="${i}">${ch.t}${ai?`<small>${hint(ch)}</small>`:''}</button>`:'').join('')}</div>`;
+ $('#panel').scrollTop=0;
+ $('#aiT').onclick=()=>{ls.set('kgm_ai',!ai);renderCard()};$('#mgT').onclick=()=>{ls.set('kgm_mg',!ls.get('kgm_mg',true));renderCard()};
+ $('#panel').querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){
+ const c=CUR.ch[i],pr=prob(c);
+ if(ls.get('kgm_mg',true))startMG(CUR,c,pr,w=>resolve(i,w));else resolve(i,null);
+}
+function resolve(i,win){
+ const c=CUR.ch[i];let out,ok=true;const pr=prob(c);let bonus=false;
+ if(pr!=null){ok=win==null?Math.random()<pr:win;out=ok?c.ok:c.ng}else out={e:c.e,r:c.r};
+ const e=Object.assign({},out.e,c.e2||{});
+ if(pr==null&&win){bonus=true;for(const k in e)if(typeof e[k]==='number'&&(k==='h'?e[k]<0:e[k]>0))e[k]=Math.round(e[k]*1.5*10)/10}
+ const d=apply(e);SC.res=ok?'ok':'ng';SC.rt=performance.now();
+ if(e.crew)SC.actor=e.crew;
+ S.picks++;if(!SEEN.has(CUR.id)){SEEN.add(CUR.id);ls.set('kgm_seen',[...SEEN]);dexAch()}
+ if(CUR.kind!=='hand')S.used.push(CUR.id);
+ updateAll(e);
+ let nx='다음',act=null;
+ if(CUR.boss){
+  const pass=ok&&ERAS[S.era].chk(S);
+  if(pass){nx=S.era<5?'다음 장으로':'엔딩 보기';act=()=>{if(S.era<5){S.era++;ach('era'+S.era);startEra()}else finalEnding()}}
+  else{S.fails++;if(S.fails>=2){nx='결과 보기';act=()=>ending(failEnd())}else{S.h=clamp(S.h+8,0,100);S.turn=Math.max(0,TURNS-3);nx='다시 준비하기';out.r+=' <br><span style="color:var(--warn)">관문 실패 — 한 번 더 기회가 있어요. (수배 +8)</span>'}}
+ }else{S.turn++;S.s=clamp(S.s+1,0,100);S.i=clamp(S.i+1,0,100)}
+ save();
+ const over=act?null:checkOver();
+ $('#panel').innerHTML=`<div class="res"><h3>선택 · ${c.t}${pr!=null?` · <b style="color:${ok?'var(--good)':'var(--bad)'}">${ok?'성공':'실패'}</b>`:''}</h3><p class="big ${pr!=null&&!ok?'bad-r':''}">${out.r}${bonus?' <span style="color:var(--gold)">🎮 미니게임 보너스 ×1.5</span>':''}</p><div class="chips">${d}</div><button class="nx" id="nx">${nx}</button></div>`;
+ $('#nx').onclick=()=>{if(act)act();else if(over)ending(over);else draw()};
+}
+function ending(k){
+ const E=ENDINGS[k];ENDS.add(k);ls.set('kgm_end',[...ENDS]);ach('end_'+k);ls.del('kgm_save');
+ SC.fx=['forever','earth','king','dad'].includes(k)?'boss':'idle';SC.res=['forever','earth','king','dad'].includes(k)?'ok':'ng';SC.rt=performance.now();
+ modal(`<div class="eyb">ENDING ${ENDS.size}/${Object.keys(ENDINGS).length}</div><h1>${E.t}</h1><p>${E.d}</p><div class="chips" style="margin-top:10px"><span class="cp">선택 ${S.picks}회</span><span class="cp">동료 ${S.crew.length}/9</span><span class="cp">차량 ${S.cars.length}/${Object.keys(CARS).length}</span><span class="cp">도감 ${SEEN.size}/${TOTAL}</span></div><div class="mbt"><button class="btn p" id="mOk">처음으로</button></div>`);
+ $('#mOk').onclick=()=>{closeM();titleScreen()};
+}
+/* ---------- 모달 ---------- */
+function modal(h){$('#mb').innerHTML=h;$('#ov').classList.add('show');$('#mb').scrollTop=0}
+function closeM(){$('#ov').classList.remove('show')}
+function full(on){$('#app').classList.toggle('full',on)}
+function closeBtn(){return `<div class="mbt"><button class="btn p" onclick="document.getElementById('ov').classList.remove('show')">닫기</button></div>`}
+$('#bCrew').onclick=()=>modal(`<div class="eyb">GMIS GROUP</div><h1>동료 ${S.crew.length}/9</h1><div class="zg">${Object.keys(CREW).map(k=>{const C=CREW[k],on=has(k);return `<div class="zc" style="${on?'':'opacity:.35'}"><canvas class="pt" data-a="${k}" width="60" height="60"></canvas><span class="zt">${on?'숙련 Lv.'+((S.xp[k]||0)+1)+' · '+SN[C.st]:'미영입'}</span><b>${on?C.n:'???'}</b><span class="zd">${on?C.d:'아직 만나지 못했어요.'}</span></div>`}).join('')}</div>${closeBtn()}`,paintPortraits());
+$('#bCar').onclick=()=>modal(`<div class="eyb">차고</div><h1>보유 차량 ${S.cars.length}/${Object.keys(CARS).length}</h1><div class="zg">${Object.keys(CARS).map(k=>{const on=S.cars.includes(k);return `<div class="zc" style="${on?'':'opacity:.35'}"><span class="zt">${k==='horse'?'🐎':k==='f15'?'✈️':k==='mtb'?'🚲':'🚗'}</span><b>${on?CARS[k][0]:'???'}</b><span class="zd">${on?CARS[k][1]:'아직 없음'}</span></div>`}).join('')}</div><p style="font-size:11.5px;color:var(--sub);margin-top:8px">그 밖에 19,373대가 지구 곳곳에 숨겨져 있는데, 갱미도 어디 뒀는지 잊어버렸대요.</p>${closeBtn()}`);
+$('#bDex').onclick=()=>{const cnt=k=>[...SEEN].filter(id=>ALL[id]&&ALL[id].kind===k).length;
+ modal(`<div class="eyb">상황 도감</div><h1>${SEEN.size} / ${TOTAL}</h1><div class="rb" style="width:100%;height:6px"><div style="width:${SEEN.size/TOTAL*100}%"></div></div>
+ <div class="zg" style="grid-template-columns:repeat(4,1fr)"><div class="zc"><span class="zt">사이트 사건</span><b>${cnt('hand')}/${CNT('hand')}</b></div><div class="zc"><span class="zt">동료 임무</span><b>${cnt('crew')}/${CNT('crew')}</b></div><div class="zc"><span class="zt">현장 상황</span><b>${cnt('place')}/${CNT('place')}</b><span class="zd">장소 ${PL.length} × 상황 ${IN.length}</span></div><div class="zc"><span class="zt">R&D 실험</span><b>${cnt('rnd')}/${CNT('rnd')}</b><span class="zd">약물 ${DR.length} × 대상 ${TG.length}</span></div></div>
+ <h4>엔딩 ${ENDS.size}/${Object.keys(ENDINGS).length} · 업적 ${ACH.size}/${ACHS.length}</h4><div class="zg">${ACHS.map(a=>`<div class="zc" style="${ACH.has(a[0])?'':'opacity:.35'}"><span class="zt">${a[3]}</span><b>${a[1]}</b><span class="zd">${a[2]}</span></div>`).join('')}</div>${closeBtn()}`)};
+$('#bMenu').onclick=()=>{modal(`<h1>메뉴</h1><div class="mbt" style="justify-content:flex-start"><button class="btn" id="mH">하는 법</button><button class="btn" id="mT">타이틀로 (자동 저장)</button><button class="btn" id="mR" style="color:#ff9aa4">도감·업적 초기화</button><button class="btn p" id="mC">닫기</button></div>`);
+ $('#mH').onclick=how;$('#mT').onclick=()=>{closeM();titleScreen()};$('#mC').onclick=closeM;$('#mR').onclick=()=>{SEEN.clear();ACH.clear();ENDS.clear();['kgm_seen','kgm_ach','kgm_end'].forEach(ls.del);toast('초기화했어요')}};
+function how(){modal(`<div class="eyb">하는 법</div><h1>G.T.A : 갱미</h1><p>민석이를 <b>6장</b>에 걸쳐 킹갱미로 키우는 전략 시뮬레이션이에요. 무대는 시카고 빈민가에서 시작해 부원중, 요르단, 인천 번화가를 거쳐 부촌 힐스까지 옮겨가요.</p><h4>진행</h4><p>각 장은 사건 ${TURNS-1}개와 최종 관문으로 이루어져요. 관문에서 판정에 성공하고 장 목표도 채워야 다음 장으로 가요. 두 번 실패하면 그 장에서 엔딩.</p><h4>미니게임</h4><p>선택지를 고르면 왼쪽 장면에서 그 상황에 맞는 미니게임(연타·타이밍·조준·회피·줍기·기억)이 열려요. 상황마다 종류, 난이도, 아이콘이 달라요. 성공률이 있는 선택은 미니게임 결과로 판정하고, 일반 선택은 이기면 효과가 1.5배가 돼요. 카드 위 🎮 버튼으로 끌 수 있어요.</p><h4>AI 비서</h4><p>카드마다 목표 기준 추천과 위험한 선택을 알려줘요. 선택지 아래에는 성공 확률과 오르내릴 능력치가 표시돼요.</p><h4>능력치</h4><p>힘·두뇌·명성·의리는 높을수록, 수배는 낮을수록 좋아요. 수배 100이면 체포(금융변호사가 있으면 한 번 방어), 자금이 크게 마이너스면 파산.</p><h4>콘텐츠</h4><p>상황 ${TOTAL}가지 (사이트 사건 ${CNT('hand')} · 동료 임무 ${CNT('crew')} · 현장 상황 ${CNT('place')} · R&D 실험 ${CNT('rnd')}) · 동료 9명 · 차량 ${Object.keys(CARS).length}대 · 엔딩 ${Object.keys(ENDINGS).length}종 · 업적 ${ACHS.length}개</p>${closeBtn()}`)}
+function titleScreen(){
+ full(true);SC.fx='title';SC.res=null;SC.era=5;
+ const sv=ls.get('kgm_save',null);
+ modal(`<div class="eyb">GMIS GROUP · STRATEGY SIM</div><h1 style="font-size:30px">G.T.A : 갱미</h1><p>시카고 빈민가의 민석이부터 부촌 힐스의 킹갱미까지.<br>사건마다 선택하고, AI 비서 분석을 참고해 전설을 키우세요.</p><div class="mbt" style="justify-content:flex-start"><button class="btn p" id="tN">새로 시작</button>${sv?'<button class="btn" id="tC">이어하기</button>':''}<button class="btn" id="tH">하는 법</button></div>`);
+ $('#tN').onclick=()=>{closeM();full(false);newGame()};
+ if(sv)$('#tC').onclick=()=>{S=sv;S.deck=S.deck||deck();closeM();full(false);if(S.turn===0)showEraIntro();else draw()};
+ $('#tH').onclick=how;
+}
+
+/* ================= 캔버스: 2D 픽셀 캐리커처 도시 ================= */
+const SC={fx:'title',actor:null,res:null,rt:0,era:0,bg:5,loc:''};
+const cv=$('#scene'),cx=cv.getContext('2d');const lo=document.createElement("canvas");let g=lo.getContext("2d");
+let LW=240,LH=135;
+function resize(){const r=$('#sw').getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr);const px=Math.max(2,Math.round(r.height/140));LW=Math.ceil(r.width/px);LH=Math.ceil(r.height/px);Q=px*dpr;lo.width=Math.round(LW*Q);lo.height=Math.round(LH*Q)}
+addEventListener('resize',resize);
+let Q=3;function R(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x*Q)/Q,Math.round(y*Q)/Q,Math.round(w*Q)/Q,Math.round(h*Q)/Q)}
+function hash(n){n=Math.sin(n*127.1)*43758.5453;return n-Math.floor(n)}
+const PAL=[
+ {sky:['#f08a4b','#5b2a4a'],far:'#3a2533',bld:['#7a3b2e','#5e2f28','#8a4a35','#6b4238'],win:'#ffcf6b',gr:'#3b3433',rd:'#2a2628',side:'#6d625c'},
+ {sky:['#9fd3ff','#e9f4ff'],far:'#b7c6d6',bld:['#d9d2c5','#c9c3b8','#e5ddd0','#b9b2a6'],win:'#7fa4c4',gr:'#7c8a6a',rd:'#454a52',side:'#b5b0a6'},
+ {sky:['#ffb35c','#ffe0a3'],far:'#d79b5a',bld:['#d8a86a','#c8955a','#e2b97c','#b8854c'],win:'#5a3a1a',gr:'#e2b46c',rd:'#b88a50',side:'#caa064'},
+ {sky:['#0c0a24','#2a1b52'],far:'#1a1438',bld:['#26204a','#1e1a3c','#2e2758','#221c44'],win:'#ff4fa3',gr:'#1b1830',rd:'#15131f',side:'#3a3352'},
+ {sky:['#6f7884','#a9b0b8'],far:'#5a616b',bld:['#7d8590','#6b737d','#8b929b','#5f6670'],win:'#cfe3ff',gr:'#4a4f56',rd:'#33373d',side:'#7d8186'},
+ {sky:['#ff9e6e','#ffd3a8'],far:'#c98a7a',bld:['#f3ead8','#efe2c8','#fff6e6','#e8d9bd'],win:'#8fd3ff',gr:'#6fbf5a',rd:'#4b4b52',side:'#e8dcc4'},
+ {sky:['#cfe9ff','#8cc4f2'],far:'#9fb79a',bld:['#b5523f','#d8cfc0','#a8483a','#e6e0d2'],win:'#6f8fae',gr:'#6a8f4e',rd:'#4a4d55',side:'#bdb6a8'},
+ {sky:['#140c2e','#000'],far:'#2a2a3a',bld:['#3a3f4f','#2f3442','#454b5c','#353a48'],win:'#7ff',gr:'#666',rd:'#2b2e38',side:'#55596a'}
+];
+function scene(t){
+ const heroEra=SC.fx==='title'?5:S?S.era:0,era=SC.fx==='title'?5:SC.bg,P=PAL[era],gy=Math.round(LH*.72),cam=t*0.0022;
+ /* 하늘 */
+ g.setTransform(Q,0,0,Q,0,0);const SKC=skyOf(P);const sg=g.createLinearGradient(0,0,0,gy);sg.addColorStop(0,SKC[1]);sg.addColorStop(1,SKC[0]);g.fillStyle=sg;g.fillRect(0,0,LW,gy);skyExtra(gy,t,era);
+ if(era===3||era===7){for(let i=0;i<40;i++)R(hash(i)*LW,hash(i+9)*gy*.6,1,1,'#fff')}
+ if((era===0||era===2||era===5)&&TW.time!=='night'){g.fillStyle=era===0?'#ffd27a':'#fff1b8';g.beginPath();g.arc(LW*.78,gy*.38,era===2?10:8,0,7);g.fill()}
+ if(era===4&&(t/80|0)%1===0){for(let i=0;i<60;i++){const x=(hash(i)*LW+t*.02)%LW,y=(hash(i+3)*LH+t*.1)%LH;R(x,y,1,3,'rgba(200,220,255,.35)')}}
+ /* 먼 배경 */
+ g.fillStyle=P.far;g.beginPath();g.moveTo(0,gy);
+ for(let x=0;x<=LW;x+=4){const k=x+cam*4;const h=era===2?10+Math.sin(k*.03)*6:era===5?14+Math.sin(k*.02)*8:16+hash(Math.floor(k/12))*18;g.lineTo(x,gy-h-6)}g.lineTo(LW,gy);g.fill();
+ /* 건물 */
+ const off=cam*14;
+ for(let i=-1;i<LW/22+2;i++){
+  const id=Math.floor(off/22)+i,x=i*22-(off%22),hs=hash(id+era*31);
+  if(era===7){if(i===1){g.fillStyle='#4a7bd0';g.beginPath();g.arc(x+10,gy-40,14,0,7);g.fill();R(x-2,gy-42,26,2,'rgba(255,255,255,.25)')}if(hs<.3){R(x+4,gy-10,14,10,'#555b6e');R(x+9,gy-14,4,4,'#7ff')}continue}
+  if(era===6&&hs>.75){R(x+8,gy-14,3,14,'#6b4a2a');R(x+3,gy-22,13,10,'#3f8f3f');continue}
+  if(era===2){ if(hs<.35){R(x+6,gy-12,12,12,P.bld[0]);R(x+4,gy-14,16,3,'#a0522d');R(x+11,gy-8,3,8,'#3b2412')} else if(hs<.6){R(x+10,gy-20,2,20,'#7a5a2a');for(let a=0;a<4;a++)R(x+4+a*3,gy-22+ (a%2),6,2,'#3c8a3a')} continue}
+  if(era===5){ if(hs<.55){const w=20,h=14+hs*10;R(x,gy-h,w,h,P.bld[id&3]);bldTex(x,gy-h,w,h,era,id);R(x-1,gy-h-3,w+2,3,'#c96b4a');R(x+3,gy-h+4,4,4,P.win);R(x+12,gy-h+4,4,4,P.win);R(x+8,gy-7,4,7,'#8a5a3a');R(x-2,gy-2,w+4,2,'#5cc8f0')}
+   else{R(x+10,gy-26,2,26,'#8a6a4a');for(let a=-2;a<=2;a++)R(x+11+a*3,gy-27+Math.abs(a),5,1.5,'#2f8f3f')} continue}
+  const h=18+hs*(era===3?34:26),w=18+(hs*6|0);
+  R(x,gy-h,w,h,P.bld[id&3]);bldTex(x,gy-h,w,h,era,id);
+  for(let wy=gy-h+3;wy<gy-5;wy+=5)for(let wx=x+3;wx<x+w-3;wx+=5){const on=hash(wx*3+wy+id)>(era===3||TW.time==='night'?.3:TW.time==='day'?.7:.55);R(wx,wy,2,2,on?P.win:'rgba(0,0,0,.35)');R(wx-.33,wy+2,2.67,.34,'rgba(0,0,0,.3)');R(wx,wy,.67,2,'rgba(255,255,255,.12)');if(on&&TW.time!=='day')WINS.push(wx,wy)}
+  if(era===0){R(x+w-4,gy-h+6,3,h-8,'#2b1d1a');for(let fy=gy-h+8;fy<gy-6;fy+=7)R(x+w-6,fy,6,1,'#2b1d1a')}
+  if(era===1&&hs>.7){R(x,gy-h-4,w,4,'#c33');g.fillStyle='#fff';g.font='3px sans-serif'}
+  if(era===3&&hs>.5){const c=['#ff3d8b','#33e0ff','#ffe14a'][id%3];R(x+2,gy-h+6,w-4,4,c);if((t/900+id)%2<1)R(x+2,gy-h+6,w-4,4,'rgba(255,255,255,.35)')}
+  if(era===4&&hs>.6){R(x+2,gy-12,w-4,5,'#1d6fff');}
+ }
+ /* 부원중 학교 (1장) */
+ if(era===1){const x=LW*.12-((cam*14)%(LW*1.4));R(x,gy-30,46,30,'#efe6d3');R(x+19,gy-38,8,8,'#efe6d3');R(x+21,gy-36,4,4,'#333');for(let a=0;a<5;a++)for(let b=0;b<3;b++)R(x+3+a*9,gy-27+b*8,5,4,'#7fa4c4');R(x+20,gy-8,6,8,'#5a4a3a')}
+ midLayer(gy,t,era);
+ /* 인도 · 도로 */
+ R(0,gy,LW,4,P.side);R(0,gy+4,LW,LH-gy-4,P.rd);
+ for(let x=-(t*.03%16);x<LW;x+=16)R(x,gy+(LH-gy)*.55,8,1,era===2?'#d9b27a':'#e8d36a');
+ if(era===2){R(0,gy+4,LW,LH-gy-4,'#d4a35e');R(0,LH-8,LW,8,'#4aa3c9');for(let x=-(t*.012%10);x<LW;x+=10)R(x,LH-6,5,1,'#9fe0ff')}
+ if(era===5)R(0,gy,LW,2,'#7ccf63');
+ /* 차량 */
+ const carC=[['#5a4a42','#6b3b30'],['#f2f2f2','#2a62c9'],['#c9a24a','#7a6a5a'],['#ff2e7a','#111'],['#8a9099','#2f3540'],['#e3132c','#111','#f5c400'],['#2a62c9','#f2f2f2','#3cb54a'],['#9aa','#ccd']][era];
+ for(let k=0;k<3;k++){const sp=.011+k*.005,dir=k%2?-1:1,x=dir>0?((t*sp+k*90)%(LW+60))-40:LW-((t*sp+k*70)%(LW+60))+20,y=gy+(dir>0?9:16);
+  const c=carC[k%carC.length];
+  if(era===2&&k===1){R(x,y-2,10,3,'#6b4a2a');R(x+8,y-5,3,3,'#6b4a2a');R(x+1,y+1,1,3,'#3a2a1a');R(x+8,y+1,1,3,'#3a2a1a');continue}
+  if(era===1&&k===0){R(x,y-6,26,8,'#3cb54a');R(x+2,y-5,20,3,'#cfe9ff');R(x+3,y+2,3,2,'#111');R(x+19,y+2,3,2,'#111');LB.push([x+13,y-1,'574','#fff']);continue}
+  R(x,y-3,16,4,c);R(x+4,y-6,8,3,c);R(x+5,y-5,6,2,'#bfe3ff');R(x+2,y+1,3,2,'#111');R(x+11,y+1,3,2,'#111')}
+ /* 상황 연출 */
+ const CT=SC.cut?clamp((performance.now()-SC.cut.t0)/SC.cut.dur,0,1):-1,px=Math.round(CT>=0?LW*(.08+.32*Math.min(1,CT/.3)):LW*.40),fx=SC.cut?SC.cut.fx:SC.fx;
+ if(fx==='police'||(S&&S.h>=70&&fx!=='title')){const x=LW-((t*.02)%(LW+40));const y=gy+12;R(x,y-3,18,4,'#f4f4f4');R(x+5,y-6,8,3,'#f4f4f4');R(x+6,y-7,3,1,(t/150|0)%2?'#f33':'#36f');R(x+9,y-7,3,1,(t/150|0)%2?'#36f':'#f33');R(x+2,y+1,3,2,'#111');R(x+13,y+1,3,2,'#111');R(x+1,y-2,16,1,'#1b3fbf')}
+ if(fx==='drone'){for(let i=0;i<5;i++){const x=(t*.015+i*50)%(LW+20)-10,y=gy*.35+Math.sin(t/600+i)*6+i*4;R(x,y,4,2,'#8a8f9a');R(x+3,y-1,2,2,'#8a8f9a');R(x+4,y-1,1,1,'#f33');R(x+(t/100|0)%2,y-2,3,1,'#bbb')}}
+ if(fx==='party'||fx==='boss'){for(let i=0;i<3;i++){g.fillStyle=`rgba(${i===0?'255,80,160':i===1?'80,220,255':'255,230,90'},.18)`;g.beginPath();const sx=LW*(.2+i*.3),a=Math.sin(t/1400+i)*0.5;g.moveTo(sx,0);g.lineTo(px+Math.sin(a)*40-8,gy+2);g.lineTo(px+Math.sin(a)*40+12,gy+2);g.fill()}
+  for(let i=0;i<9;i++){const x=LW*.15+i*LW*.08+((i*7)%5),bob=Math.abs(Math.sin(t/420+i))*2;if(Math.abs(x-px)<16)continue;R(x,gy-6-bob,3,5,['#334','#433','#343'][i%3]);R(x,gy-9-bob,3,3,'#d9a77c');if(i%2)R(x-1,gy-12-bob,1,4,'#d9a77c')}}
+ if(fx==='money'){for(let i=0;i<14;i++){const x=(hash(i)*LW+Math.sin(t/500+i)*6),y=(t*.012+hash(i+5)*LH)%gy;R(x,y,4,2,'#3fae5a');R(x+1,y,2,2,'#9fe8a8')}}
+ if(fx==='lab'){const x=LW*.6;R(x,gy-14,18,14,'#e9eef5');R(x+2,gy-12,4,6,'#6cf');R(x+8,gy-12,4,6,'#f6c');R(x+14,gy-12,2,6,'#9f6');for(let i=0;i<4;i++){const y=gy-14-((t*.008+i*6)%14);R(x+3+i*4,y,2,2,'rgba(160,255,200,.7)')}}
+ if(fx==='fight'){for(let i=0;i<3;i++){const x=LW*.56+i*9,bob=Math.abs(Math.sin(t/380+i))*2;chibi(x,gy,{body:'#2b2b2b',hair:'#111',cap:'#b22',skin:'#c98c66'},bob,-1)}
+  if((t/260|0)%2){g.fillStyle='#ffe14a';for(let i=0;i<6;i++){const a=i*Math.PI/3+t/200;R(px+10+Math.cos(a)*5,gy-14+Math.sin(a)*5,1,1,'#ffe14a')}}}
+ if(fx==='friends'){for(let i=0;i<4;i++){const y=gy-20-((t*.008+i*8)%20);R(px+4+i*5,y,2,2,'#ff5d7a');R(px+5+i*5,y-1,1,1,'#ff5d7a')}}
+ lightPass(gy,t,era);
+ /* 주인공 + 동료 */
+ const bob=Math.abs(Math.sin(t/(CT>=0&&CT<.3?140:480)))*1.2+(SC.cut&&SC.cut.ok&&CT>.8?Math.abs(Math.sin((CT-.8)*40))*4:0);
+ if(SC.fx==='title'){['tony','gun','ym','rich','law','jc'].forEach((a,i)=>actor(a,LW*.12+i*LW*.07+ (i>2?LW*.28:0),gy,Math.abs(Math.sin(t/520+i))))}
+ hero(px,gy,bob,heroEra);
+ if(SC.actor&&SC.fx!=='title')actor(SC.actor,px+22,gy,Math.abs(Math.sin(t/500+1)));
+ if(SC.fx==='car'){const x=px+30;R(x,gy-5,22,5,era===5?'#e3132c':'#111');R(x+5,gy-9,11,4,era===5?'#e3132c':'#111');R(x+7,gy-8,7,2,'#bfe3ff');R(x+3,gy,4,2,'#000');R(x+15,gy,4,2,'#000')}
+ SC.hx=px;if(SC.cut)cutDraw(px,gy);
+ /* 결과 플래시 */
+ if(SC.res){const k=(performance.now()-SC.rt)/900;if(k<1){if(SC.res==='ok'){for(let i=0;i<18;i++){const a=i/18*6.28,r=k*30;R(px+3+Math.cos(a)*r,gy-14+Math.sin(a)*r,2,2,['#ffd24a','#7fe3b4','#fff'][i%3])}}else{g.fillStyle=`rgba(255,60,80,${.35*(1-k)})`;g.fillRect(0,0,LW,LH)}}}
+ weatherPass(gy,t,era);
+ /* 장면 위 비네트 */
+ const vg=g.createLinearGradient(0,0,0,LH);vg.addColorStop(0,'rgba(0,0,0,.25)');vg.addColorStop(.25,'rgba(0,0,0,0)');g.fillStyle=vg;g.fillRect(0,0,LW,LH);
+}
+function chibi(x,y,o,bob,dir){
+ y=Math.round(y-bob);x=Math.round(x);
+ R(x-2,y-5,2,5,o.leg||'#223');R(x+1,y-5,2,5,o.leg||'#223');
+ R(x-3,y-11,7,6,o.body);if(o.tie)R(x,y-11,1,4,o.tie);if(o.chain)R(x-1,y-10,3,1,'#f5c400');if(o.stripe){R(x-3,y-8,7,1,'#fff');R(x-3,y-7,7,1,'#c33')}
+ R(x-4,y-19,9,8,o.skin);
+ if(o.hair)R(x-4,y-20,9,o.hairH||3,o.hair);if(o.curl){for(let i=0;i<5;i++)R(x-5+i*2,y-21+(i%2),2,2,o.hair)}
+ if(o.cap){R(x-4,y-21,9,2,o.cap);R(x+(dir>0?4:-6),y-20,3,1,o.cap)}
+ if(o.ears){R(x-5,y-21,3,3,o.hair||'#5a3a2a');R(x+3,y-21,3,3,o.hair||'#5a3a2a')}
+ if(o.glass){R(x-3,y-16,3,2,o.glass);R(x+1,y-16,3,2,o.glass);R(x,y-16,1,1,o.glass)}
+ else{R(x-2,y-16,1,1,'#111');R(x+2,y-16,1,1,'#111')}
+ R(x-1,y-13,3,1,'#7a2b2b');if(o.grin){R(x-1,y-13,3,1,'#fff');R(x,y-13,1,1,'#7a2b2b')}
+ if(o.crown){R(x-3,y-23,7,2,'#f5c400');R(x-3,y-25,1,2,'#f5c400');R(x,y-25,1,2,'#f5c400');R(x+3,y-25,1,2,'#f5c400');R(x,y-24,1,1,'#e3132c')}
+ if(o.hood){R(x-5,y-20,11,3,o.body);R(x-5,y-17,1,6,o.body);R(x+5,y-17,1,6,o.body)}
+ if(o.coat){R(x-4,y-11,9,8,'#f4f4f4');R(x,y-11,1,7,'#ccc')}
+ if(o.beret)R(x-4,y-22,8,2,'#3b5d2e');
+}
+function hero(x,y,bob,era){
+ const H=[
+  {body:'#e85a3c',hair:'#1a120c',curl:1,skin:'#c98c66',grin:1,leg:'#2a4a8a'},
+  {body:'#1f2f5a',hair:'#1a120c',curl:1,skin:'#c98c66',grin:1,leg:'#1f2f5a',tie:'#c33'},
+  {body:'#6b6b3a',hair:'#1a120c',hairH:2,skin:'#c98c66',glass:'#111',leg:'#4a4a2a'},
+  {body:'#111',hair:'#2a1a10',hairH:4,skin:'#c98c66',tie:'#e3132c',leg:'#111',grin:1},
+  {body:'#4a5560',hair:'#2a1a10',curl:1,skin:'#c98c66',glass:'#333',leg:'#2a2f36'},
+  {body:'#f4f4f4',hair:'#111',hairH:2,skin:'#c98c66',glass:'#111',chain:1,crown:1,leg:'#e3132c',grin:1}][era];
+ if(era===1){g.fillStyle='rgba(255,0,0,.8)';R(x+1,y-18-bob,1,1,(performance.now()/200|0)%2?'#f00':'#a00')}
+ chibi(x,y,H,bob,1);
+ if($('#app').classList.contains('full'))LB.push([x,y-27-bob,ERAS[era].n,'#fff']);
+}
+const AO={
+ tony:{body:'#2b2b2b',hair:'#4a2e1e',ears:1,skin:'#a8714d',grin:1,leg:'#2b2b2b'},
+ gun:{body:'#2d3e2d',hood:1,skin:'#d6a57e',glass:'#2cff8a',leg:'#222'},
+ ym:{body:'#9aa3b0',stripe:1,hair:'#111',hairH:2,skin:'#d6a57e',leg:'#9aa3b0'},
+ rich:{body:'#2a2a6a',coat:1,hair:'#111',hairH:2,skin:'#a8714d',glass:'#111',leg:'#333'},
+ law:{body:'#111',tie:'#e3132c',hair:'#111',hairH:3,skin:'#d6a57e',leg:'#111'},
+ jc:{body:'#3c7ad8',hair:'#111',hairH:3,skin:'#d6a57e',leg:'#334'},
+ boss:{body:'#5b6b3b',beret:1,skin:'#c98c66',leg:'#3b4b2b'},
+ white:{body:'#e9e4d8',cap:'#222',skin:'#e8c4a0',leg:'#333'},
+ kim:{body:'#f4f4f4',tie:'#2a62c9',hair:'#1a120c',curl:1,skin:'#c98c66',leg:'#333'}
+};
+function actor(a,x,y,bob){if(!AO[a])return;chibi(x,y,AO[a],bob,-1);if(a==='jc')chibi(x+9,y,Object.assign({},AO.jc,{body:'#f2a23c'}),bob,-1);
+ const n=(CREW[a]&&CREW[a].n)||a;LB.push([x+(a==='jc'?4:0),y-27-bob,n,'#ffe9a8'])}
+function paintPortraits(){setTimeout(()=>document.querySelectorAll('canvas.pt').forEach(c=>{const x=c.getContext('2d');const sv=g;const tmp=document.createElement('canvas');tmp.width=30;tmp.height=30;const tg=tmp.getContext('2d');
+ const old=g;window._g=g;gSwap(tg,()=>{tg.fillStyle='#1b2136';tg.fillRect(0,0,30,30);chibi(15,28,AO[c.dataset.a],0,-1)});x.imageSmoothingEnabled=false;x.drawImage(tmp,0,0,60,60)}),0)}
+function gSwap(ctx,fn){const o=g;g=ctx;try{fn()}finally{g=o}}
+const LB=[];function loop(t){LB.length=0;scene(t);cx.imageSmoothingEnabled=true;const Z=SC.cut?1+.28*Math.sin(Math.min(1,(performance.now()-SC.cut.t0)/SC.cut.dur)*Math.PI):1,sw=LW/Z,sh=LH/Z,SX=clamp((SC.hx||LW/2)-sw*.45,0,LW-sw),SY=LH-sh;cx.drawImage(lo,SX*Q,SY*Q,sw*Q,sh*Q,0,0,cv.width,cv.height);const k=cv.width/LW*Z;cx.font=`800 ${Math.round(k*4.2)}px -apple-system,sans-serif`;cx.textAlign='center';LB.forEach(([x,y,t2,c])=>{cx.lineWidth=k*1.2;cx.strokeStyle='rgba(0,0,0,.75)';cx.strokeText(t2,(x+.5-SX)*k,(y-SY)*k);cx.fillStyle=c;cx.fillText(t2,(x+.5-SX)*k,(y-SY)*k)});if(SC.cut)cutSub();hudDraw();requestAnimationFrame(loop)}
+
+/* ================= 맵 · 스테이지 · 컷신 ================= */
+const STG=[9,10,12,10,10,10],STEPS=5,CUTMS=7000;function NS(m){return STG[m]}
+['흑인민석이','흑민','민써크','갱미인썩','갱미','킹갱미'].forEach((n,i)=>ERAS[i].n=n);
+ERAS[0].y='2002 ~ 2015 · 인천 어린이집 → 시카고';ERAS[0].desc='인천 산곡동 어린이집의 왕게임 절대강자. 다섯 살에 아버지를 따라 시카고 빈민가로 떠나고, 부원중 입학식 직전까지.';
+ERAS[1].y='2015 · 부평 생활권';ERAS[1].desc='입학식 레이저 해프닝 뒤 붙은 이름 흑민. 부원중, 산곡동, 청천동, 부평공원, 574번 버스를 누비다 자퇴하기까지.';
+LOCS.splice(0,6,'인천 → 시카고','부평','요르단 · 부평 훈련장','인천 · 뉴욕 · 인도','월미도 · 아라뱃길 · 시카고','인천 · 영등포 · 안양');
+ACHS.forEach(a=>{const m={era1:'흑민 해금',era2:'민써크 해금',era3:'갱미인썩 해금',era4:'갱미 해금',era5:'킹갱미 해금'}[a[0]];if(m){a[1]=m;a[2]='이전 맵 클리어'}});
+const MAPBG=[0,1,2,3,4,5];
+const META=Object.assign({un:0,st:{}},ls.get('kgm_map',{}));
+function saveMeta(){ls.set('kgm_map',META)}
+function starsOf(m,i){return META.st[m+'-'+i]||0}
+function totalStars(m){let n=0;for(let i=0;i<NS(m);i++)n+=starsOf(m,i);return n}
+
+newGame=function(){
+ S={inU:{},era:0,un:0,prog:[0,0,0,0,0,0],stage:0,step:0,good:0,hi:[0,0,0,0,0,0],s:10,i:10,f:5,l:10,h:0,m:5,crew:[],cars:['mtb'],xp:{},fl:{},used:[],lawUsed:false,picks:0,dk:null};
+ save();mapScreen(0);
+};
+function okGen(c,m,lv){
+ if(lv<2&&S.used.includes(c.id))return false;
+ if(c.kind==='crew')return has(c.crewk);
+ if(c.kind==='rnd')return m>=2&&Math.floor(c.di/2)===m-2;
+ if(c.kind==='place'){const p=PL[c.pi];if(p[2]!==m)return false;if(m===0&&(S.fl.moved?p[4]!=='us':p[4]!=='kr'))return false;if(lv<1&&(S.inU[m]||[]).includes(c.xi))return false;return true}
+ return false;
+}
+nextCard=function(){
+ const m=S.era;S.inU=S.inU||{};
+ if(S.stage===NS(m)-1&&S.step===STEPS-1)return HC.find(c=>c.a===m&&c.boss);
+ const hand=HC.filter(c=>c.a===m&&!c.boss).sort((a,b)=>a.ord-b.ord);
+ const D=NS(m)*STEPS-1,d=S.stage*STEPS+S.step;
+ while(S.hi[m]<hand.length&&(S.hi[m]<hand.length*(d+1)/D||d>=D-(hand.length-S.hi[m]))){const c=hand[S.hi[m]++];if(!c.req||c.req(S))return c}
+ for(let lv=0;lv<3;lv++){
+  const ids=shuffle(Object.values(ALL).filter(c=>c.kind!=='hand'&&okGen(c,m,lv)).map(c=>c.id));
+  if(ids.length){const raw=ALL[ids[0]];if(raw.kind==='place')(S.inU[m]=S.inU[m]||[]).push(raw.xi);if(lv>0){S.rep=S.rep||[0,0,0,0,0,0];S.rep[m]++};return build(raw)}
+ }
+ return build(ALL['p0_0']);
+};
+bgOf=function(c){
+ const raw=ALL[c.id];if(raw&&raw.kind==='place')return [PL[raw.pi][3],PL[raw.pi][0]];
+ if(S.era===0&&!S.fl.moved)return [6,'인천 산곡동'];
+ return [MAPBG[S.era],LOCS[S.era]];
+};
+const _ua=updateAll;
+updateAll=function(fl){
+ _ua(fl);
+ $('#loc').innerHTML=`<b>${SC.loc||LOCS[S.era]}</b> · ${ERAS[S.era].n} 맵<br>스테이지 ${S.stage+1}/${NS(S.era)} · 선택 ${Math.min(S.step+1,STEPS)}/${STEPS}`;
+ $('#prog').innerHTML=ERAS.map((e,i)=>`<div class="nd ${i<S.un?'done':i===S.era?'cur':''}">${i>S.un?'🔒 ':''}${e.n}</div>`).join('');
+};
+renderCard=function(){
+ const c=CUR,ai=ls.get('kgm_ai',false);
+ const tagT={crew:'동료 임무',place:'현장',rnd:'R&D 실험'};
+ const tag=c.boss?'<span class="tag boss">맵 보스</span>':c.kind==='hand'?'<span class="tag">스토리</span>':`<span class="tag ev">${tagT[c.kind]}</span>`;
+ const text=typeof c.text==='function'?c.text(S):c.text;
+ $('#panel').innerHTML=`<div class="ctop">${tag}<span class="who">${c.who||''}</span><button class="aib ${ai?'':'off'}" id="aiT">AI 비서 ${ai?'켜짐':'꺼짐'}</button></div>
+ <h2>${c.title}</h2><p class="txt">${text}</p>
+ <div class="ai ${ai?'on':''}"><b>AI 분석</b> · ${aiText(c)}</div>
+ <div class="chs">${c.ch.map((ch,i)=>(!ch.req||ch.req(S))?`<button class="ch" data-i="${i}">${ch.t}${ai?`<small>${hint(ch)}</small>`:''}</button>`:'').join('')}</div>`;
+ $('#panel').scrollTop=0;
+ $('#aiT').onclick=()=>{ls.set('kgm_ai',!ai);renderCard()};
+ $('#panel').querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+};
+function netGood(e){let v=0;for(const k in e){const x=e[k];if(k==='crew'||k==='car')v+=5;else if(typeof x==='number'&&SN[k])v+=k==='h'?-x:k==='m'?x*.5:x}return v>=0}
+function cutKind(c,ch,txt){
+ const t=ch.t+' '+txt;
+ const R=[['fight',/제압|돌파|대결|싸|소탕|구출|레이저|정면|맨손|습격|우두머리|붙잡|잡는|덤/],['police',/경찰|검문|수배|재판|자수|변호|세무|체포|단속|민원/],['car',/포르쉐|마이바흐|벤틀리|스팅어|페라리|전투기|운전|버스|롤스|부가티|차고|드라이브/],['drone',/드론|비둘기|고양이/],['money',/돈|자금|투자|헌금|매출|수익|대출|저작권|판매|억|계좌/],['party',/노래|마이크|무대|집회|축제|연설|사인|팬|인터뷰|DJ|업로드|올린|발매|사진|탬버린/],['lab',/실험|갱미로이드|주입|연구|약|해킹|게임|코딩|설계|공부|훈련/],['friends',/JC|친구|포옹|회식|라이딩|자전거|함께|선물|감동|짝꿍/]];
+ for(const [k,r] of R)if(r.test(t))return k;return fxOf(c);
+}
+pick=function(i){
+ if(SC.cut)return;
+ const c=CUR.ch[i],pr=prob(c);let ok=true,out;
+ if(pr!=null){ok=Math.random()<pr;out=ok?c.ok:c.ng}else out={e:c.e,r:c.r};
+ const e=Object.assign({},out.e,c.e2||{});
+ const d=apply(e);const good=pr!=null?ok:netGood(e);
+ if(CUR.id==='h0c')S.fl.moved=1;
+ S.picks++;if(!SEEN.has(CUR.id)){SEEN.add(CUR.id);ls.set('kgm_seen',[...SEEN]);dexAch()}
+ if(CUR.kind!=='hand')S.used.push(CUR.id);
+ if(e.crew)SC.actor=e.crew;
+ SC.res=null;
+ SC.cut={t0:performance.now(),dur:CUTMS,fx:cutKind(CUR,c,out.r),ok:good,cap:[c.t,String(out.r).replace(/<[^>]+>/g,'')]};
+ $('#panel').innerHTML=`<div class="res"><h3>▶ 영상 재생 중</h3><p class="big">${c.t}</p><p class="txt">장면을 탭하거나 아래 버튼으로 건너뛸 수 있어요.</p><div class="mbt" style="justify-content:flex-start"><button class="btn" id="skp">건너뛰기</button></div></div>`;
+ let tm;const fin=()=>{if(!SC.cut)return;SC.cut=null;clearTimeout(tm);cv.onclick=null;afterPick(c,pr,ok,good,out,d,e)};
+ tm=setTimeout(fin,CUTMS);$('#skp').onclick=fin;cv.onclick=fin;
+};
+function afterPick(c,pr,ok,good,out,d,e){
+ if(good)S.good++;S.step++;
+ SC.res=good?'ok':'ng';SC.rt=performance.now();
+ let over=null;
+ if(S.h>=100){over='수배 100 — 체포됐어요!';S.h=60}
+ else if(S.m<-MSC[S.era]*5){over='자금이 바닥났어요!';S.m=0}
+ else if(S.era>=2&&S.l<=0){over='모두가 곁을 떠났어요!';S.l=15}
+ updateAll(e);save();
+ const last=S.step>=STEPS;
+ $('#panel').innerHTML=`<div class="res"><h3>${c.t}${pr!=null?` · <b style="color:${ok?'var(--good)':'var(--bad)'}">${ok?'성공':'실패'}</b>`:''}</h3><p class="big ${good?'':'bad-r'}">${out.r}</p><div class="chips">${d}</div>${over?`<p class="big bad-r">⚠️ ${over} 스테이지 실패</p>`:''}<button class="nx" id="nx">${over||last?'스테이지 결과':'다음 선택'}</button></div>`;
+ $('#nx').onclick=()=>{if(over)stageEnd(true);else if(last)stageEnd(false);else draw()};
+}
+function stageEnd(fail){
+ const m=S.era,i=S.stage,g=S.good,st=fail?0:g>=5?3:g>=4?2:g>=2?1:0;
+ if(st>0){META.st[m+'-'+i]=Math.max(starsOf(m,i),st);if(i>=S.prog[m])S.prog[m]=i+1}
+ let mapClear=false;
+ if(st>0&&S.prog[m]>=NS(m)&&i===NS(m)-1){mapClear=true;if(m<5&&S.un===m){S.un=m+1;ach('era'+(m+1))}}
+ META.un=Math.max(META.un,S.un);saveMeta();S.step=0;S.good=0;save();
+ const star=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+ let btns='';
+ if(mapClear&&m===5)btns=`<button class="btn p" id="sA">엔딩 보기</button>`;
+ else if(mapClear)btns=`<button class="btn p" id="sA">다음 맵: ${ERAS[m+1].n}</button><button class="btn" id="sM">맵으로</button>`;
+ else if(st>0)btns=`<button class="btn p" id="sA">다음 스테이지</button><button class="btn" id="sR">다시 하기</button><button class="btn" id="sM">맵으로</button>`;
+ else btns=`<button class="btn p" id="sR">다시 도전</button><button class="btn" id="sM">맵으로</button>`;
+ modal(`<div class="eyb">${ERAS[m].n} · 스테이지 ${i+1}/${NS(S.era)}</div><h1 style="font-size:30px;color:${st?'var(--gold)':'var(--bad)'}">${st?star(st):'실패'}</h1><p>${mapClear?`<b>${ERAS[m].n} 맵 클리어!</b> `:''}좋은 결과 ${g}/${STEPS}. ${st?'':'좋은 결과 2개 이상이면 통과예요.'} 별은 최고 기록으로 저장돼요.</p><div class="mbt" style="justify-content:flex-start">${btns}</div>`);
+ const A=$('#sA'),Rr=$('#sR'),M=$('#sM');
+ if(A)A.onclick=()=>{closeM();if(mapClear&&m===5)finalEnding();else if(mapClear)mapScreen(m+1);else playStage(m,i+1)};
+ if(Rr)Rr.onclick=()=>{closeM();playStage(m,i)};
+ if(M)M.onclick=()=>{closeM();mapScreen(m)};
+}
+function playStage(m,i){S.era=m;S.stage=i;S.step=0;S.good=0;save();$('#map').classList.remove('show');full(false);draw()}
+function mapScreen(m){
+ if(m==null)m=S.era;m=Math.min(m,S.un);S.era=m;SC.cut=null;SC.fx='map';SC.bg=MAPBG[m];SC.res=null;SC.actor=null;full(true);closeM();
+ const W=Math.ceil(NS(m)/2),pos=[];for(let i=0;i<NS(m);i++){const r=Math.floor(i/W),c=r%2?W-1-(i%W):i%W;pos.push([7+c*(86/(W-1)),26+r*48])}
+ const cur=Math.min(S.prog[m],NS(m)-1);
+ const nodes=pos.map(([x,y],i)=>{const cl=i<S.prog[m],cu=i===cur&&!cl,ok=cl||cu;const s=starsOf(m,i);
+  return `<button class="nd2 ${cl?'cl':''} ${cu?'cu':''} ${i===NS(m)-1?'bs':''}" style="left:${x}%;top:${y}%" ${ok?`data-i="${i}"`:'disabled'}>${i===NS(m)-1?'👑':ok?i+1:'🔒'}${cl?`<em>${'★'.repeat(s)}${'☆'.repeat(3-s)}</em>`:''}</button>`}).join('');
+ $('#map').innerHTML=`<div class="mtabs">${ERAS.map((e,j)=>`<button class="mt ${j===m?'on':''} ${j>S.un?'lk':''}" data-m="${j}" ${j>S.un?'disabled':''}>${j>S.un?'🔒 ':''}${e.n}</button>`).join('')}</div>
+ <div class="mhd"><b>${ERAS[m].n}</b><span>${ERAS[m].y} · 스테이지 ${S.prog[m]}/${NS(S.era)} 클리어 · ★ ${totalStars(m)}/${NS(m)*3}</span></div>
+ <div class="marea"><svg class="mpath" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pos.map(p=>p.join(',')).join(' ')}"/></svg>${nodes}</div>
+ <div class="mft"><button class="bb" id="mTi">타이틀</button><span style="font-size:11px;color:#e6dfd2;text-shadow:0 1px 2px #000">${ERAS[m].desc}</span><button class="bb" id="mHo">하는 법</button></div>`;
+ $('#map').classList.add('show');
+ $('#map').querySelectorAll('.mt:not([disabled])').forEach(b=>b.onclick=()=>mapScreen(+b.dataset.m));
+ $('#map').querySelectorAll('.nd2[data-i]').forEach(b=>b.onclick=()=>playStage(m,+b.dataset.i));
+ $('#mTi').onclick=()=>titleScreen();$('#mHo').onclick=how;
+ save();
+}
+$('#bMap').onclick=()=>{if(!SC.cut)mapScreen(S.era)};
+how=function(){modal(`<div class="eyb">하는 법</div><h1>G.T.A : 갱미</h1>
+<p>민석이의 이름 여섯 개가 곧 맵이에요. <b>흑인민석이 → 흑민 → 민써크 → 갱미인썩 → 갱미 → 킹갱미</b>. 맵마다 스테이지 ${NS(S.era)}개가 길을 따라 놓여 있고, 마지막 스테이지(👑)를 깨면 다음 이름의 맵이 열려요.</p>
+<h4>스테이지</h4><p>스테이지 하나는 선택 ${STEPS}번이에요. 선택하면 그 판단에 맞는 장면이 영상처럼 재생되고 결과가 나와요. 좋은 결과 2개 이상이면 통과(★), 4개 ★★, 5개 ★★★. 수배 100·파산·의리 바닥이면 그 스테이지는 실패예요. 지나간 스테이지는 언제든 다시 해서 별을 모을 수 있어요.</p>
+<h4>플레이 시간</h4><p>같은 상황은 다시 나오지 않아요. 맵마다 선택 45~60번, 장면 하나가 약 ${CUTMS/1000}초라 읽는 시간까지 맵당 30~45분 정도 걸려요. 장면을 건너뛰면 더 빨라져요.</p>
+<h4>능력치·동료</h4><p>힘·두뇌·명성·의리는 높을수록, 수배는 낮을수록 좋아요. 사건으로 동료 9명을 모으면 전용 임무가 열리고, 금융변호사는 체포를 한 번 막아줘요. AI 비서는 카드 위 버튼으로 켤 수 있어요.</p>
+<p style="color:var(--sub);font-size:12px">상황 ${TOTAL}가지 (스토리 ${CNT('hand')} · 동료 임무 ${CNT('crew')} · 현장 ${CNT('place')} · R&D ${CNT('rnd')})</p>${closeBtn()}`)};
+titleScreen=function(){
+ full(true);SC.fx='title';SC.cut=null;SC.res=null;$('#map').classList.remove('show');
+ let sv=ls.get('kgm_save',null);if(sv&&!sv.prog)sv=null;
+ modal(`<div class="eyb">GMIS GROUP · STRATEGY SIM</div><h1 style="font-size:30px">G.T.A : 갱미</h1><p>흑인민석이부터 킹갱미까지, 이름이 곧 맵이에요.<br>판단하면 장면이 재생되고, 스테이지를 깨며 다음 이름을 해금하세요.</p>
+ <div class="mbt" style="justify-content:flex-start"><button class="btn p" id="tN">새로 하기</button>${sv?`<button class="btn" id="tC" style="height:auto;padding:6px 16px">이어하기<small style="display:block;font-size:10px;font-weight:500;opacity:.75">${ERAS[sv.era].n} · 스테이지 ${sv.stage+1}</small></button>`:''}<button class="btn" id="tH">하는 법</button><button class="btn" id="tD">개발자 정보</button></div>`);
+ $('#tN').onclick=()=>{if(!sv){closeM();newGame();return}
+  modal(`<h1>새로 할까요?</h1><p>지금 진행(${ERAS[sv.era].n} · 스테이지 ${sv.stage+1})이 지워져요. 별·도감·업적은 남아요.</p><div class="mbt"><button class="btn" id="nN">아니요</button><button class="btn p" id="nY">새로 하기</button></div>`);
+  $('#nN').onclick=titleScreen;$('#nY').onclick=()=>{closeM();newGame()}};
+ if(sv)$('#tC').onclick=()=>{S=sv;closeM();if(S.step>0){$('#map').classList.remove('show');full(false);draw()}else mapScreen(S.era)};
+ $('#tH').onclick=how;
+ $('#tD').onclick=()=>{modal(`<div class="eyb">개발자 정보</div><h1>JYGC</h1><p>JC Entertainment<br>Since 2015<br>PAIN AGAIN</p><div class="mbt"><button class="btn p" id="dX">닫기</button></div>`);$('#dX').onclick=titleScreen};
+};
+/* ---------- 컷신 ---------- */
+function cutDraw(px,gy){
+ const p=clamp((performance.now()-SC.cut.t0)/SC.cut.dur,0,1),k=SC.cut.fx,ok=SC.cut.ok,t=performance.now();
+ if(p<.3)for(let i=0;i<3;i++)R(px-6-i*3,gy-1-(i%2),2,1,'rgba(220,210,190,.6)');
+ if(k==='car'){let x;if(p<.45)x=-30+(px+10+30)*(p/.45);else if(p<.62)x=px+10;else x=px+10+(p-.62)*LW*2.4;
+  R(x,gy-5,22,5,'#e3132c');R(x+5,gy-9,11,4,'#e3132c');R(x+7,gy-8,7,2,'#bfe3ff');R(x+3,gy,4,2,'#000');R(x+15,gy,4,2,'#000');if(p>.62)for(let i=0;i<4;i++)R(x-4-i*4,gy-2-(i%2),3,1,'rgba(255,255,255,.5)')}
+ if(k==='police'&&!ok&&p>.4){g.fillStyle=(t/180|0)%2?'rgba(255,40,40,.16)':'rgba(40,80,255,.16)';g.fillRect(0,0,LW,LH)}
+ if(p>.3&&p<.8){const b={fight:'덤벼!',police:'저 아니에요',money:'💰',party:'🎤',car:'부릉',drone:'출동!',lab:'🧪',friends:'❤',idle:'흠…'}[k]||'…';LB.push([px,gy-34,b,'#fff'])}
+ if(k==='fight'&&p>.5&&p<.8)LB.push([px+18,gy-26-(p-.5)*30,ok?'POW!':'으악!',ok?'#ffe14a':'#ff6170']);
+ if(p>=.8){
+  if(ok){for(let i=0;i<10;i++){const a=i/10*6.28+t/300,r=10+(p-.8)*30;R(px+Math.cos(a)*r,gy-14+Math.sin(a)*r*.6,2,2,['#ffd24a','#7fe3b4','#fff'][i%3])}LB.push([px,gy-36,'좋았어!','#7fe3b4'])}
+  else{g.fillStyle='rgba(20,22,34,.35)';g.fillRect(0,0,LW,LH);for(let i=0;i<20;i++)R((hash(i)*40+px-20),((t*.06+hash(i+4)*40)%40)+gy-40,1,3,'rgba(170,190,230,.7)');LB.push([px,gy-36,'…','#cfd6e6'])}
+ }
+}
+function cutSub(){
+ const W=cv.width,H=cv.height,k=H/400,p=(performance.now()-SC.cut.t0)/SC.cut.dur;
+ cx.fillStyle='#f3c75a';cx.fillRect(0,0,W*Math.min(1,p),3*k);
+ const s=p<.45?'▶ '+SC.cut.cap[0]:SC.cut.cap[1];
+ cx.font=`700 ${14*k}px -apple-system,"Apple SD Gothic Neo",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';
+ const lines=[];let cur='';for(const ch of s){if(cx.measureText(cur+ch).width>W*.88){lines.push(cur);cur=ch}else cur+=ch}lines.push(cur);
+ const L=lines.slice(0,2),bh=(L.length*20+18)*k;
+ cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(0,H-bh,W,bh);cx.fillStyle='#fff';
+ L.forEach((l,i)=>cx.fillText(l,W/2,H-bh+(19+i*20)*k));
+ cx.font=`600 ${10*k}px -apple-system,sans-serif`;cx.textAlign='right';cx.fillStyle='rgba(255,255,255,.7)';cx.fillText('탭하면 건너뛰기',W-10*k,14*k);
+}
+
+/* ================= 이름 변천 · 튜토리얼 ================= */
+ERAS[2].y='2016 · 요르단 · 부평 · 니스';ERAS[3].y='2017 ~ 2018 · 인천 · 뉴욕 · 인도';ERAS[4].y='2018 ~ 2024 · 월미도 · 보라매 · 시카고';ERAS[5].y='2024 ~ 2026 · 인천 · 영등포 · 안양';
+const NAMES={
+ tony:[[2,0,'아기곰돌이','아기곰돌이'],[2,.5,'가브리엘','가브리엘'],[3,0,'토니 가브리엘','토니'],[3,.5,'디제이 토니 칼리드 가브리엘','DJ 토니'],[4,0,'디제이 토니 칼리드 알까빠쓰빠레','DJ 토니'],[5,0,'디제이 토니 칼리드 알까빠쓰빠레 아라보자','DJ 토니']],
+ ym:[[0,0,'앵미니','앵미니'],[2,0,'앵미인썩','앵미인썩'],[4,0,'YM-5574','YM-5574'],[5,0,'ym-55a9','ym-55a9']],
+ gun:[[0,0,'거나니','거나니'],[2,0,'거나니머스','거나니머스']],
+ jc:[[0,0,'JC','JC'],[2,0,'JYGC','JYGC']],
+ boss:[[0,0,'용병단 부대장','부대장'],[1,0,'부원중 담임교사','담임'],[2,0,'부대장 (타 학교 이직)','부대장']],
+ kim:[[0,0,'김갱미 사원','김갱미']],white:[[0,0,'화이트 민써크르','화이트']],rich:[[0,0,'리처드 토니 가브리엘','리처드']],law:[[0,0,'JYGC 금융변호사','변호사']]
+};
+function nameAt(k,m,fr){let r=NAMES[k][0];for(const x of NAMES[k])if(m>x[0]||(m===x[0]&&fr>=x[1]))r=x;return r}
+function applyNames(notify){
+ if(!S)return;S.nm=S.nm||{};const m=S.era,fr=(S.stage||0)/NS(m);
+ for(const k in NAMES){const [,,full,sh]=nameAt(k,m,fr);const old=S.nm[k];
+  if(notify&&old&&old!==full&&has(k))toast(`${old} → ${full} 개명!`);
+  S.nm[k]=full;CREW[k].n=sh;CREW[k].full=full}
+}
+const _dr=draw;draw=function(){applyNames(true);_dr()};
+const TUT=[
+ [['','2002년, 인천 산곡동.'],['어린이집 선생님','자, 친구랑 손잡고 산책 가요~'],['hero','…다들 부하로 보이는데.'],['','이 게임은 선택으로 진행돼요. 오른쪽 카드에서 하나를 고르면 그 장면이 영상처럼 재생돼요.'],['','스테이지 하나는 선택 5번. 좋은 결과가 2번 이상이면 통과, 별은 최대 3개예요.'],['','위쪽 숫자는 능력치예요. 수배는 낮을수록, 나머지는 높을수록 좋아요.'],['아버지','민석아, 우린 곧 시카고로 간다.'],['hero','오히려 좋아!']],
+ [['','2015년, 부평. 부원중학교 입학식.'],['boss','(속삭이며) 보스, 발 씻을 물 준비됐습니다.'],['hero','쉿. 오늘은 평범한 학생인 척해야 해.'],['','그 순간, 강당 뒤에서 빨간 레이저가 반짝였다. 이날부터 그의 이름은 「흑민」.'],['jc','안녕! 우리 짝꿍이네?'],['','동료를 모으면 전용 임무가 열려요. 아래 「동료」 버튼에서 확인하세요.']],
+ [['','2016년. 군 면제 판정에 화가 난 그는 학교를 떠났다.'],['hero','내 부대는 내가 만든다.'],['','요르단 강가에서, 그는 작은 아이클레이 곰돌이를 발견한다.'],['tony','……(꼼지락)'],['','이 맵부터 R&D 실험 카드가 나와요. 동료의 이름은 이야기와 함께 바뀌어요.']],
+ [['','2017년. 너무 강한 힘을 숨기기 위해, 그는 신사가 되었다.'],['hero','포마드는 오른쪽 가르마로.'],['gun','형, 형 인생을 게임으로 만들면 대박 날 것 같은데요?'],['','AI 비서를 켜면 추천 선택을 알려줘요. 카드 오른쪽 위 버튼이에요.']],
+ [['','2018년. 「PAIN AGAIN만 우려먹는 퇴물」이라는 소문이 돈다.'],['hero','…팔로워가 68명?'],['','그리고 2021년, 그와 똑같이 생긴 남자가 나타난다.'],['보험설계사','안녕하세요, 김갱미입니다. 보험 하나 드셔야죠?'],['','금융변호사가 있으면 체포를 한 번 막아줘요.']],
+ [['','2024년. 사칭 혼란을 끝내기 위해, 그는 이름을 바꾼다.'],['gun','인터넷의 「김갱미」, 전부 「킹갱미」로 바꿨습니다.'],['hero','이제 왕관만 남았군.'],['jc','WE ARE FOREVER!'],['','마지막 👑 스테이지를 깨면 엔딩이에요.']]
+];
+function playTut(m,done){
+ const L=TUT[m];let i=0,tm=null,full_=false;
+ $('#map').classList.remove('show');closeM();full(true);S.era=m;applyNames(false);
+ SC.cut=null;SC.res=null;SC.fx='idle';SC.bg=m===0?6:MAPBG[m];SC.loc='';
+ const el=$('#tut');el.classList.add('show');
+ const fin=()=>{clearInterval(tm);el.classList.remove('show');el.onclick=null;SC.actor=null;done()};
+ function show(){
+  const [sp,tx]=L[i];let name,col='#f3c75a',k=null;
+  if(sp==='hero')name=ERAS[m].n;else if(CREW[sp]){k=sp;name=CREW[sp].full;col='#7fe3b4'}else if(sp)name=sp;else{name='내레이션';col='#a59f95'}
+  SC.actor=k;
+  el.innerHTML=`<div class="tti">${m+1}번째 이름 · ${ERAS[m].n}</div><button class="tsk" id="tsk">건너뛰기 ▶▶</button><div class="tbx"><div class="tnm" style="color:${col}">${name}</div><div class="ttx ${sp?'':'nar'}" id="ttx"></div><div class="tnx">▼ ${i+1}/${L.length}</div></div>`;
+  $('#tsk').onclick=e=>{e.stopPropagation();fin()};
+  let n=0;full_=false;clearInterval(tm);
+  tm=setInterval(()=>{n++;$('#ttx').textContent=tx.slice(0,n);if(n>=tx.length){clearInterval(tm);full_=true}},45);
+  el.onclick=()=>{if(!full_){clearInterval(tm);$('#ttx').textContent=tx;full_=true;return}i++;if(i>=L.length)fin();else show()};
+ }
+ show();
+}
+const _map=mapScreen;
+mapScreen=function(m){
+ if(m==null)m=S.era;m=Math.min(m,S.un);S.tut=S.tut||{};
+ if(!S.tut[m]){S.tut[m]=1;save();playTut(m,()=>mapScreen(m));return}
+ applyNames(false);_map(m);
+ const b=document.createElement('button');b.className='bb';b.textContent='튜토리얼';b.onclick=()=>playTut(m,()=>mapScreen(m));$('#map .mft').appendChild(b);
+};
+
+
+/* ================= 결과 서술 · 극단 선택 · 날씨 ================= */
+const PR=[
+['{p}에 모인 신도들 앞에서 마이크를 잡았어요. "오늘부터 이 거리는 우리 거다." 함성이 골목 끝까지 울렸고, 누군가 그 장면을 찍어 올렸어요. 다음 날 아침, 동네 경찰서 게시판에 갱미 사진이 한 장 더 붙었어요.','손짓 한 번에 수백 명이 조용히 흩어졌어요. 남은 건 빈 생수병 몇 개뿐. 구경하던 노점 아저씨가 "저 꼬마가 대체 누구냐"고 중얼거렸어요. 깔끔했지만, 신도들은 조금 실망한 눈치예요.','모자를 돌리자 지폐가 산처럼 쌓였어요. 신도들은 기뻐했지만 뒤쪽에서 "이거 사이비 아니야?"라는 수군거림이 들렸어요. 그날 밤, 누군가 헌금 장면을 신고했다는 소문이 돌아요.'],
+['{p}에서 뱃지를 하나씩 확인하자 가짜가 금방 드러났어요. 칼라복사한 뱃지에는 칩이 없었거든요. 사칭범은 얼굴이 빨개져 도망쳤고, 구경꾼들이 박수를 쳤어요. 진짜와 가짜의 차이가 동네에 확실히 알려졌어요.','골목 끝까지 쫓아가 사칭범의 옷깃을 잡았어요. "너 누구 허락 받고 내 얼굴로 다니냐." 사칭범이 무릎을 꿇었지만, 그 장면을 본 행인이 112에 전화를 걸었어요. 사칭범은 잡았는데 경찰 조서에 이름이 같이 올라갔어요.','못 본 척 지나쳤어요. 그런데 그날 저녁, 사칭범이 갱미 이름으로 외상을 잔뜩 달아놨다는 연락이 왔어요. 동네 사장님들 사이에서 갱미 평판이 한 칸 내려갔어요.'],
+['{p}에서 찍힌 영상 삭제를 정중히 요청했어요. 촬영자는 순순히 지웠지만 이미 단톡방 세 곳에 퍼진 뒤였어요. 거나니가 밤새 링크를 추적해 정리했어요. 비용은 들었지만 조용히 끝났어요.','카메라를 향해 정면으로 포즈를 잡았어요. 고개를 살짝 숙이고 한쪽 입꼬리만 올렸죠. 그 사진은 "갱미 레전드 짤"이 되어 하루 만에 퍼졌어요. 팬은 늘었고, 덩달아 관심 가지는 사람도 늘었어요.','촬영자를 {p} 끝까지 쫓아갔어요. 상대는 겁에 질려 휴대폰을 던지고 도망쳤고, 휴대폰은 갱미 손에 남았어요. 문제는 그게 "갱미가 남의 폰을 빼앗았다"는 이야기로 퍼졌다는 거예요.'],
+['{p} 검문소에서 순순히 신분증을 보여줬어요. 경찰관이 이름을 조회하더니 잠깐 멈칫했지만, 별일 없이 통과했어요. 뒤에서 기다리던 사람들이 "생각보다 착하네"라고 수군거렸어요. 수배 기록이 조금 옅어졌어요.','전화 한 통에 검은 세단이 도착했어요. 금융변호사가 서류 세 장을 내밀자 검문이 3분 만에 끝났어요. 경찰관이 고개를 갸웃했고, 변호사비 청구서는 생각보다 길었어요.','검문소를 피해 {p} 뒷골목으로 돌아갔어요. 길은 좁고 어두웠지만 아무도 따라오지 않았어요. 그런데 다음 날, "검문을 피한 수상한 남자" 목격담이 지역 커뮤니티에 올라왔어요.'],
+['{p} 구석에서 떨던 고양이를 품에 안았어요. 동물병원비는 꽤 나왔지만, 고양이는 사흘 만에 기운을 차렸어요. 그 이야기가 퍼지며 "갱미도 마음은 따뜻하다"는 글이 올라왔어요. 갱스터답진 않았지만, 사람들이 갱미를 다시 보기 시작했어요.','고양이의 움직임을 한참 관찰하며 스케치했어요. 꼬리 각도, 귀 움직임, 걷는 리듬까지. 이 메모는 훗날 고양이 드론 설계의 핵심 자료가 돼요. 고양이는 그사이 어디론가 사라졌어요.','고양이를 지나쳤어요. 몇 걸음 뒤에서 "야옹" 소리가 들렸지만 돌아보지 않았어요. 갱스터는 뒤를 돌아보지 않는다고 스스로에게 말했어요. 그날 밤 잠이 잘 오지 않았어요.'],
+['{p} 비둘기를 한 마리씩 살펴보니 그중 하나가 미세하게 윙윙거렸어요. 누군가 심어둔 감시용 드론이었어요. 거나니가 역추적해 보니 경쟁 조직의 장비였어요. 이번엔 갱미가 한발 앞섰어요.','빵 부스러기를 뿌리자 비둘기 수십 마리가 몰려들었어요. 그중 몇 마리는 유난히 똑바로 갱미를 쳐다봤어요. 진짜 비둘기인지 드론인지 끝내 알 수 없었지만, 갱미는 기분이 좋았어요.','맨손으로 비둘기를 낚아챘어요. 날개를 퍼덕이는 비둘기, 놀라 소리 지르는 행인들. 그 장면이 "비둘기 잡는 남자"라는 제목으로 퍼졌어요. 비둘기는 진짜였고, 바로 놓아줬어요.'],
+['{p}에서 JC를 발견했지만 말을 걸지 않고 멀찍이서 지켜봤어요. JC는 친구들과 떡볶이를 먹으며 깔깔 웃고 있었어요. 아무 일도 없다는 걸 확인하고 조용히 돌아섰어요. 그 평범함이 지켜야 할 이유였어요.','"야!" 하고 불러 JC 옆에 앉았어요. 셋이 떡볶이에 순대까지 추가했고, 이야기는 밤늦게까지 이어졌어요. 계산은 당연히 갱미가 했어요. 오랜만에 웃은 밤이었어요.','JC 머리 위로 비둘기 드론 두 대를 붙였어요. JC는 오늘따라 비둘기가 많다며 신기해했어요. 둘은 아무것도 모른 채 안전하게 집에 도착했어요. 드론 배터리값은 꽤 나왔어요.'],
+['{p}에서 시비를 건 불량배 셋을 순식간에 바닥에 눕혔어요. 주먹 세 번, 10초. 구경하던 사람들이 휴대폰을 들었고, 멀리서 사이렌 소리가 들려왔어요. 갱미는 모자를 눌러쓰고 골목으로 사라졌어요.','"형들, 여기서 이러면 다 같이 손해예요." 차분한 목소리에 불량배들이 머쓱해졌어요. 결국 담배 한 갑 사줄 테니 가라는 말에 자리를 떴어요. 갱스터 체면은 조금 구겨졌지만 피는 안 났어요.','시선을 피하고 걸음을 재촉했어요. 뒤에서 "쫄았냐?"라는 웃음소리가 들렸어요. 주먹이 근질거렸지만 참았어요. 오늘은 머리를 쓰기로 한 날이니까요.'],
+['{p}에서 카메라 앞에 섰어요. "갱스터가 꿈이냐"는 질문에 "꿈이 아니라 직업"이라고 답했죠. 인터뷰는 그날 밤 메인 뉴스에 나갔고, 시청자 게시판이 폭주했어요. 유명해졌지만, 관계 기관도 그 뉴스를 봤어요.','질문지를 받아 짧게 답변을 써서 보냈어요. 문장마다 세 번씩 고쳤어요. 기사는 짧고 무난하게 나갔고 별 반응이 없었어요. 안전했지만 아무도 기억하지 못할 기사였어요.','"노코멘트." 한마디 하고 자리를 떴어요. 기자는 "갱미, 취재 거부"라는 제목으로 기사를 썼어요. 오히려 신비감이 생겼다는 반응도 있었어요.'],
+['{p} 폭주 모임에 끼어 맨 앞에서 달렸어요. 언덕 내리막에서 브레이크를 한 번도 잡지 않았어요. 결승선에 도착하자 모두가 갱미를 "대장"이라고 불렀어요. 손바닥엔 굳은살이, 이름엔 전설이 하나 더 생겼어요.','일부러 숨을 헐떡이며 맨 뒤에서 따라갔어요. 다들 "갱미 체력 생각보다 별로네"라며 웃었어요. 아무도 진짜 실력을 몰랐고, 갱미는 그게 마음에 들었어요. 친구들과는 더 가까워졌어요.','길가에서 폭주 행렬을 구경했어요. 바람이 세게 불었고, 누군가 넘어져 무릎이 까졌어요. 갱미는 밴드 하나를 건넸어요. 그게 오늘 한 일의 전부였어요.'],
+['{p}에서 노점상과 단속반 사이에 끼어들었어요. 양쪽 이야기를 듣고 "오늘은 여기까지, 내일부터 자리 조정"으로 합의를 이끌어냈어요. 노점상 아주머니가 어묵 꼬치를 공짜로 줬어요. 동네에서 갱미 이름이 좋은 쪽으로 돌았어요.','지갑을 열어 과태료를 대신 내줬어요. 단속반은 돌아갔고 노점상은 고개를 숙였어요. 문제는 해결됐지만, 그날부터 갱미에게 "돈 좀 빌려달라"는 연락이 오기 시작했어요.','모른 척 지나갔어요. 뒤에서 노점 수레가 엎어지는 소리가 났어요. 다음 날 그 자리엔 아무것도 없었어요. 사람들은 그때 갱미가 거기 있었다는 걸 기억했어요.'],
+['{p}에 도착한 소포를 직접 뜯었어요. 안에는 오래된 사진 한 장과 "널 지켜보고 있다"는 쪽지가 들어 있었어요. 사진 속 장소는 시카고 빈민가. 누가 보냈는지 알 수 없어 등골이 서늘해졌어요.','소포를 거나니에게 넘겼어요. 엑스레이, 지문, 잉크 성분까지 분석한 결과 발신지는 경쟁 조직의 위장 사무실이었어요. 거나니가 그 주소를 지도에 빨간 핀으로 꽂았어요.','열어보지도 않고 소포를 폐기했어요. 안에 뭐가 들었는지는 영원히 모르게 됐어요. 찜찜했지만, 모르는 게 약일 때도 있으니까요.'],
+['{p}에서 만난 남자의 투자 제안에 크게 걸었어요. 처음 두 달은 수익이 두 배로 불었어요. 그런데 석 달째, 남자의 연락이 끊기기 시작했어요. 돈은 늘었지만 불길한 냄새가 났어요.','계약서를 꼼꼼히 읽고 아주 조금만 넣었어요. 수익은 작았지만 확실했어요. 남자는 아쉬워했지만, 갱미는 더 큰 판은 다음으로 미뤘어요.','"관심 없습니다." 딱 잘라 거절했어요. 석 달 뒤, 그 남자가 사기 혐의로 뉴스에 나왔어요. 갱미는 뉴스를 보며 조용히 고개를 끄덕였어요.'],
+['{p}에 몰려든 팬들에게 한 명씩 사인을 해줬어요. 줄은 두 시간이나 이어졌고 손목이 시큰거렸어요. 마지막 팬이 울면서 고맙다고 했어요. 그날 SNS 팔로워가 눈에 띄게 늘었어요.','다 같이 모여 단체사진 한 장만 찍었어요. "브이!" 수십 명이 동시에 브이를 했어요. 사진은 팬카페 대문에 걸렸고, 모두가 만족했어요.','팬들을 보자마자 뒤돌아 뛰었어요. 팬들은 그게 퍼포먼스인 줄 알고 더 열광하며 쫓아왔어요. 결국 {p}를 세 바퀴 돌고 나서야 따돌렸어요.'],
+['{p} 출신 래퍼에게 밤새 쓴 맞디스를 날렸어요. 가사 한 줄 한 줄이 칼날 같았어요. 커뮤니티는 "갱미 아직 안 죽었다"며 들끓었고, 상대 래퍼는 사흘째 답이 없어요.','디스곡을 듣고도 아무 반응도 하지 않았어요. 오히려 그 침묵이 더 무섭다는 반응이 나왔어요. 상대 래퍼는 혼자 떠들다 조용해졌어요.','디스한 래퍼에게 "같이 곡 하나 하자"고 연락했어요. 상대는 당황했지만 결국 스튜디오에 나타났어요. 둘이 만든 곡은 의외로 대박이 났어요.'],
+['{p}에서 차가 멈추자 화이트 형에게 전화했어요. 20분 뒤 포르쉐가 도착했고, 형은 "또야?"라며 한숨을 쉬었어요. 고장 난 차는 견인차에 실려 갔어요. 견인비와 형의 잔소리는 덤이었어요.','보닛을 열고 직접 손을 댔어요. 엔진 오일 범벅이 됐지만 30분 만에 시동이 걸렸어요. 지나가던 정비소 사장님이 "어디서 배웠냐"며 명함을 건넸어요.','차를 버려두고 걸어서 갔어요. {p}에서 목적지까지 한 시간. 다리는 아팠지만 동네 구석구석을 다시 보게 됐어요.'],
+['{p}에 폭우가 쏟아지는데도 훈련을 강행했어요. 빗속에서 팔굽혀펴기 500개, 젖은 아스팔트 위 전력 질주. 감기 기운이 돌았지만, 몸은 확실히 단단해졌어요.','우산도 없이 뛰어다니며 노인들을 처마 밑으로 안내했어요. 물에 잠긴 자전거도 건져냈어요. 흠뻑 젖은 갱미를 본 사람들이 "저 사람 누구야?" 하고 물었어요.','편의점 처마 밑에서 컵라면을 먹으며 비가 그치길 기다렸어요. 빗소리가 좋았어요. 오랜만에 아무 생각 없이 쉰 시간이었어요.'],
+['{p} 일대로 들어온 해킹 공격을 역으로 추적해 반격했어요. 상대 서버 화면에 "GMIS WAS HERE"가 떴어요. 통쾌했지만, 사이버수사대 레이더에도 그 문구가 잡혔어요.','공유기 전원을 내리고 모든 연결을 끊었어요. 공격은 멈췄고 피해는 없었어요. 조용하고 안전한 해결이었어요.','신경 쓰지 않았어요. 다음 날 아침, 계좌에서 소액이 몇 번 빠져나간 걸 발견했어요. 거나니가 "그러게 말했잖아요"라고 했어요.'],
+['{p}에서 꼬마 팬과 쪼그려 앉아 사진을 찍었어요. 꼬마는 사진을 보물처럼 품고 엄마에게 달려갔어요. 그 엄마가 올린 글에 "갱미 미담" 댓글이 수백 개 달렸어요.','꼬마에게 팔굽혀펴기 자세를 알려줬어요. "매일 열 개씩. 그럼 너도 강해져." 꼬마는 그 자리에서 다섯 개를 하고 쓰러졌어요. 둘 다 크게 웃었어요.','꼬마에게 손만 흔들고 지나쳤어요. 꼬마는 끝까지 갱미 뒷모습을 바라봤어요. 언젠가 다시 만나면 사진 한 장은 꼭 찍어주기로 마음먹었어요.'],
+['{p} 지부 장부를 처음부터 끝까지 감사했어요. 빈 돈은 지부장이 몰래 쓴 커피값이었어요. 지부장은 해임됐고, 신도들은 갱미의 공정함에 박수를 쳤어요.','"없던 일로 하자." 장부를 덮었어요. 돈은 지켰지만 소문은 막지 못했어요. 일주일 뒤, 지역 커뮤니티에 "갱미교 비리" 글이 올라왔어요.','신도들 앞에서 고개를 숙였어요. "관리를 제대로 못 한 제 탓입니다." 박수와 야유가 반반이었어요. 그래도 끝까지 남은 신도들은 더 단단해졌어요.']
+];
+const XT={
+ fight:[['😈 동네 갱단을 전부 불러 판을 엎는다','골목에 스무 명이 모였어요. 갱미가 손을 들자 일제히 달려들었고, 상대는 1분도 버티지 못했어요. 그날 이후 그 구역 간판 뒤엔 GMIS 스티커가 붙었어요. 다만 경찰도 그 스티커 사진을 찍어 갔어요.','부른 애들 절반이 안 왔어요. 남은 몇 명으로 덤볐다가 오히려 크게 밀렸어요. 경찰차가 골목 양쪽을 막았고, 갱미는 담을 넘어 겨우 빠져나왔어요. 의리 없는 놈들 이름을 수첩에 적었어요.'],['😈 우두머리부터 맨손으로 쓰러뜨린다','곧장 우두머리 앞까지 걸어가 한 방에 눕혔어요. 졸개들은 무기를 내려놓고 뒷걸음질쳤어요. "오늘부터 여기 내 구역이다." 아무도 대꾸하지 못했어요.','우두머리가 생각보다 셌어요. 한 방 맞고 시야가 핑 돌았고, 정신을 차려보니 바닥이었어요. 구경꾼들 휴대폰 불빛이 반짝였어요. 이 영상은 꽤 오래 따라다닐 거예요.']],
+ police:[['😈 경찰을 따돌리고 옥상으로 튄다','계단을 세 칸씩 뛰어올라 옥상에서 옥상으로 건너뛰었어요. 아래서 경찰들이 무전으로 소리쳤지만 이미 늦었어요. 그날 밤 무용담은 동네 전설이 됐어요.','두 번째 옥상에서 발이 미끄러졌어요. 간신히 매달렸지만 아래서 경찰이 기다리고 있었어요. 조서는 세 장이었고, 부모님 전화가 울렸어요.'],['😈 정면으로 걸어 나가 "잡아봐"라고 외친다','경찰들이 오히려 당황했어요. 그 틈에 갱미는 유유히 군중 속으로 사라졌어요. 현장 영상엔 손을 흔드는 뒷모습만 남았어요.','"그래, 잡아줄게." 경찰이 정말로 잡았어요. 수갑이 차갑다는 걸 처음 알았어요. 변호사가 올 때까지 긴 밤이었어요.']],
+ money:[['😈 판돈을 전부 건다','주사위가 멈추는 순간 테이블이 조용해졌어요. 갱미의 승리. 상대가 가방째 돈을 밀어줬고, 그 장면은 뒷골목에서 몇 년이나 회자됐어요.','전부 잃었어요. 지갑엔 버스카드 한 장뿐. 빚쟁이들이 다음 날 아침부터 문을 두드렸어요.'],['😈 시카고식으로 수금하러 간다','검은 코트를 입고 문을 두드리자, 상대가 문을 열기도 전에 돈봉투를 내밀었어요. 소문이 먼저 도착해 있었던 거예요. 그날 수금은 1시간 만에 끝났어요.','상대가 미리 경찰을 불러놨어요. 문 앞에서 경찰과 눈이 마주쳤고, 갱미는 "택배인데요"라고 말했어요. 아무도 믿지 않았어요.']],
+ party:[['😈 무대를 점거하고 갱스터 랩을 시작한다','마이크를 빼앗아 즉석 랩을 쏟아냈어요. 관객들이 일어서 소리 질렀고, 주최 측도 말리지 못했어요. 그날 영상은 밤새 퍼졌어요.','가사를 까먹었어요. 정적 속에 누군가 웃음을 터뜨렸고, 보안요원이 갱미를 무대 밖으로 끌어냈어요. 영상은 "갱미 무대 참사"로 퍼졌어요.'],['😈 폭죽 100발을 동시에 터뜨린다','하늘이 대낮처럼 밝아졌어요. 모두가 고개를 들어 GMIS 글자 모양 불꽃을 봤어요. 전설의 밤이었지만, 소방서에서 연락이 왔어요.','폭죽 몇 개가 옆으로 날아가 노점 천막을 태울 뻔했어요. 사람들이 비명을 지르며 흩어졌어요. 과태료와 사과문이 남았어요.']],
+ car:[['😈 차를 몰고 계단으로 내려간다','차가 계단을 쿵쿵 내려가는 소리에 모두가 돌아봤어요. 바닥에 착지하자 박수가 터졌어요. 서스펜션은 박살 났지만 전설은 남았어요.','세 번째 계단에서 차가 걸렸어요. 견인차와 경찰차가 동시에 왔어요. 그날 사진이 지역 신문 1면에 실렸어요.'],['😈 광장을 드리프트로 한 바퀴 돈다','타이어 연기 속에 완벽한 원이 그려졌어요. 구경꾼들이 휘파람을 불었어요. 바닥에 남은 타이어 자국이 몇 달 동안 지워지지 않았어요.','원을 그리다 화단에 박혔어요. 꽃이 하늘로 날아갔어요. 구청에서 화단 복구 비용을 청구했어요.']],
+ drone:[['😈 드론 떼로 하늘에 GMIS를 쓴다','수백 대의 드론이 밤하늘에 금빛 글자를 새겼어요. 도시 전체가 그걸 봤어요. 다음 날, 항공청에서 공문이 날아왔어요.','드론 몇 대가 충돌하며 글자가 "GMS"가 됐어요. 사람들은 웃었고, 떨어진 드론 값만 남았어요.']],
+ lab:[['😈 갱미로이드 원액을 통째로 들이켠다','온몸에 전기가 흐르는 느낌. 거울 속 근육이 실시간으로 부풀었어요. 리처드가 "미쳤군"이라며 고개를 저었지만, 갱미는 웃고 있었어요.','쓰러졌어요. 사흘 동안 앞니가 벌어진 채 웃기만 했어요. 리처드가 해독제를 놓으며 "다시는 안 돼"라고 했어요.']],
+ friends:[['😈 친구들 몰래 혼자 적의 아지트로 쳐들어간다','아지트 문을 발로 차고 들어갔어요. 열 명이 있었지만 5분 뒤 서 있는 건 갱미뿐이었어요. 친구들은 나중에 소식을 듣고 화를 냈다가, 결국 웃었어요.','혼자서는 무리였어요. 붙잡혀 의자에 묶였고, 결국 친구들이 구하러 왔어요. "다음엔 말하고 가." JC의 말이 아팠어요.'],['😈 동네 전체를 우리 구역으로 선포한다','전봇대마다 GMIS 깃발이 걸렸어요. 동네 사람들은 반쯤 무서워하고 반쯤 재밌어했어요. 그날부터 그 동네에선 아무도 시비를 걸지 않았어요.','옆 동네 조직이 선포를 도발로 받아들였어요. 다음 날 깃발이 전부 찢겨 있었어요. 싸움은 이제 막 시작이에요.']],
+ idle:[['😈 오늘부터 이 동네는 내 구역이라고 선포한다','동네 한가운데 서서 크게 외쳤어요. 처음엔 다들 웃었지만, 일주일 뒤 아무도 웃지 않았어요. 가게 사장님들이 먼저 인사를 하기 시작했어요.','"꼬마가 뭐래?" 동네 형들이 비웃으며 갱미를 둘러쌌어요. 그날 갱미는 처음으로 무릎이 까진 채 집에 갔어요. 하지만 눈빛은 더 독해졌어요.'],['😈 제일 무서운 형을 찾아가 무릎 꿇린다','소문의 형이 사는 곳까지 찾아갔어요. 형은 갱미 눈을 보자마자 자세를 고쳐 앉았어요. 그날 이후 형은 갱미를 "보스"라고 불러요.','형이 진짜로 무서웠어요. 갱미는 사흘 동안 그 골목을 피해 다녔어요. 언젠가 다시 간다고, 일기장에 적었어요.']]
+};
+const XS={s:[['주먹 마디가 아직 얼얼해요.','그날 밤 거울 앞에서 팔 근육을 한참 바라봤어요.','몸이 한 단계 단단해진 느낌이에요.'],['온몸이 쑤셔서 계단을 기어 올라갔어요.','한동안 팔을 들 때마다 신음이 나왔어요.']],
+ i:[['머릿속에서 새로운 계획이 착착 맞아떨어졌어요.','노트에 적은 메모가 세 장을 넘겼어요.'],['오늘은 머리가 잘 안 돌아갔어요.']],
+ f:[['다음 날 동네 단톡방에 그 얘기가 돌았어요.','누군가 찍은 영상이 조회수 1만을 넘겼어요.','길에서 모르는 사람이 이름을 불렀어요.'],['"갱미도 별거 없네"라는 말이 들렸어요.','팔로워가 몇 명 빠졌어요.']],
+ l:[['친구들이 갱미 어깨를 두드렸어요.','JC가 "역시"라고 짧게 문자를 보냈어요.'],['친구 몇 명이 연락을 피하기 시작했어요.','단톡방이 잠시 조용해졌어요.']],
+ h:[['멀리서 사이렌 소리가 들렸어요.','경찰 수첩에 이름이 한 줄 더 적혔어요.','동네 CCTV가 갱미 쪽으로 고개를 돌린 것 같았어요.'],['한동안 경찰의 관심에서 벗어났어요.','동네가 다시 조용해졌어요.']],
+ m:[['지갑이 두둑해졌어요.','통장 잔고를 보고 피식 웃었어요.'],['지갑이 홀쭉해졌어요.','이번 달은 컵라면으로 버텨야 할지도 몰라요.']]};
+function xEnrich(r,e,seed){
+ const ks=Object.keys(e).filter(k=>XS[k]&&typeof e[k]==='number'&&e[k]).sort((a,b)=>Math.abs(e[b])-Math.abs(e[a])).slice(0,2);
+ const add=ks.map((k,j)=>{const good=k==='h'?e[k]<0:e[k]>0,pool=XS[k][good?0:1];return pool[Math.floor(hash(seed+j*7)*pool.length)]});
+ return String(r)+' '+add.join(' ');
+}
+function amp(e){if(!e)return e;const o={};for(const k in e)o[k]=typeof e[k]==='number'&&SN[k]?Math.round(e[k]*1.5):e[k];
+ const vals=Object.keys(o).filter(k=>typeof o[k]==='number'&&SN[k]);
+ const neg=vals.some(k=>k==='h'?o[k]>0:o[k]<0);
+ if(!neg&&vals.length){const sum=vals.reduce((a,k)=>a+Math.abs(o[k]),0);
+  if((o.l||0)>0||(o.h||0)<0)o.f=(o.f||0)-Math.max(2,Math.round(sum*.35));
+  else if((o.s||0)>0||(o.f||0)>0)o.h=(o.h||0)+Math.max(2,Math.round(sum*.4));
+  else if((o.m||0)>0)o.l=(o.l||0)-Math.max(2,Math.round(sum*.3));
+  else if((o.i||0)>0)o.s=(o.s||0)-2}
+ return o}
+function xform(c){
+ if(!c||c._xf)return c;c._xf=1;
+ const raw=ALL[c.id];
+ c.ch.forEach((ch,j)=>{
+  if(ch.e)ch.e=amp(ch.e);if(ch.ok)ch.ok.e=amp(ch.ok.e);
+  if(raw&&raw.kind==='place'&&PR[raw.xi])ch.r=PR[raw.xi][j].split('{p}').join(PL[raw.pi][0]);
+ });
+ const k=fxOf(c),pool=XT[k]||XT.idle,x=pool[Math.floor(hash(idNum(c.id))*pool.length)];
+ c.ch.push({t:x[0],sub:'갱스터 루트 · 힘 판정',p:'s',ok:{e:{s:7,f:14,h:16,m:2},r:x[1]},ng:{e:{h:24,l:-7,s:-4},r:x[2]},xt:1});
+ return c;
+}
+function idNum(id){let n=0;for(const ch of String(id))n=n*31+ch.charCodeAt(0)|0;return Math.abs(n)%100000}
+const _nc2=nextCard;nextCard=function(){return xform(_nc2())};
+pick=function(i){
+ const c=CUR.ch[i],pr=prob(c);let ok=true,out;
+ if(pr!=null){ok=Math.random()<pr;out=ok?c.ok:c.ng}else out={e:c.e,r:c.r};
+ const e=Object.assign({},out.e,c.e2||{});
+ const d=apply(e);const good=pr!=null?ok:netGood(e);
+ if(CUR.id==='h0c')S.fl.moved=1;
+ S.picks++;if(!SEEN.has(CUR.id)){SEEN.add(CUR.id);ls.set('kgm_seen',[...SEEN]);dexAch()}
+ if(CUR.kind!=='hand')S.used.push(CUR.id);
+ if(e.crew)SC.actor=e.crew;
+ SC.fx=cutKind(CUR,c,out.r);
+ const raw=ALL[CUR.id],r=(raw&&raw.kind==='place')||c.xt?out.r:xEnrich(out.r,e,idNum(CUR.id)+i);
+ afterPick(c,pr,ok,good,{e:out.e,r},d,e);
+};
+/* ---------- 시간대 · 날씨 ---------- */
+const TWL=[[['day','clear'],['sunset','clear'],['dawn','fog'],['night','clear'],['day','rain'],['sunset','fog']],
+ [['day','clear'],['dawn','fog'],['sunset','clear'],['day','rain'],['night','clear'],['dawn','clear']],
+ [['day','clear'],['sunset','clear'],['dawn','fog'],['night','clear'],['sunset','fog']],
+ [['night','clear'],['night','rain'],['night','fog'],['sunset','clear'],['dawn','fog'],['day','clear']],
+ [['day','rain'],['night','rain'],['dawn','fog'],['sunset','clear'],['day','clear'],['night','fog']],
+ [['sunset','clear'],['day','clear'],['night','clear'],['dawn','fog'],['night','rain'],['day','clear']]];
+let TW={time:'day',weather:'clear'},WINS=[];
+const _dr2=draw;draw=function(){_dr2();const L=TWL[S.era];const [a,b]=L[Math.floor(hash(idNum(CUR.id)*3+1)*L.length)];TW={time:a,weather:b};if(SC.bg===7)TW={time:'night',weather:'clear'};if(SC.bg===2&&b==='rain')TW.weather='clear'};
+function skyOf(P){return {day:P.sky,sunset:['#ff9a52','#5a2d63'],night:['#1d2550','#05081a'],dawn:['#f8c9b6','#7d9ccc']}[TW.time]||P.sky}
+function skyExtra(gy,t,era){
+ if(TW.time==='night'){for(let i=0;i<70;i++){const tw=.5+.5*Math.sin(t/700+i);R(hash(i+1)*LW,hash(i+40)*gy*.7,.34,.34,`rgba(255,255,255,${.4+.6*tw})`)}g.fillStyle='#f4efd8';g.beginPath();g.arc(LW*.82,gy*.25,5,0,7);g.fill();g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.arc(LW*.83,gy*.24,1.2,0,7);g.fill()}
+ if(TW.time!=='night'){g.fillStyle=TW.time==='sunset'?'rgba(255,190,160,.55)':TW.time==='dawn'?'rgba(255,240,240,.6)':'rgba(255,255,255,.75)';
+  for(let i=0;i<5;i++){const x=((hash(i+11)*LW*1.4+t*.002*(1+i*.3))%(LW+60))-30,y=gy*(.12+hash(i+3)*.35);for(let j=0;j<5;j++){g.beginPath();g.ellipse(x+j*4,y+Math.sin(j)*1.2,6-Math.abs(j-2),2.4,0,0,7);g.fill()}}}
+ if(TW.time==='dawn'){const gr=g.createLinearGradient(0,gy*.6,0,gy);gr.addColorStop(0,'rgba(255,200,170,0)');gr.addColorStop(1,'rgba(255,210,180,.45)');g.fillStyle=gr;g.fillRect(0,0,LW,gy)}
+}
+function bldTex(x,y,w,h,era,id){
+ if(era===0||era===6){g.fillStyle='rgba(0,0,0,.12)';for(let yy=y+1.33;yy<y+h;yy+=1.33)g.fillRect(x,yy,w,.34)}
+ R(x,y,w,.67,'rgba(255,255,255,.12)');R(x+w-.67,y,.67,h,'rgba(0,0,0,.18)');
+ if(era===6&&hash(id+5)>.6){R(x+2,y+h-6,w-4,1.6,['#1d6fff','#e3132c','#2f9e44'][id%3]);R(x+2,y+h-4.4,w-4,4.4,'rgba(200,230,255,.5)')}
+ if(hash(id+9)>.7){R(x+w*.3,y-2.6,1.3,2.6,'#555');R(x+w*.3-.6,y-3,2.6,.5,'#666')}
+}
+function midLayer(gy,t,era){
+ if(era===0){const ty=gy-30;R(0,ty,LW,1.6,'#2a2323');R(0,ty+1.6,LW,.5,'#120e0e');for(let x=-(t*.0)%24;x<LW;x+=24){R(x,ty,1.6,30,'#2a2323');R(x+.4,ty+2,.8,26,'rgba(255,255,255,.05)')}
+  const tx=((t*.03)%(LW*3))-LW;for(let c=0;c<4;c++){const cx2=tx+c*21;R(cx2,ty-7,20,7,'#8a9099');R(cx2,ty-7,20,.6,'#c9ced6');for(let w=0;w<4;w++)R(cx2+2+w*4.5,ty-5.5,3,2.2,TW.time==='night'?'#ffe9a8':'#3a4a5a')}}
+ if(era===6||era===1){for(let x=10-(t*.0022*14)%60;x<LW;x+=60){R(x,gy-34,1,34,'#5a4a3a');R(x-3,gy-32,7,.6,'#5a4a3a')}g.strokeStyle='rgba(20,20,20,.55)';g.lineWidth=.3;for(let k=0;k<3;k++){g.beginPath();for(let x=10-(t*.0022*14)%60-60;x<LW+60;x+=60){g.moveTo(x-2+k*2,gy-32);g.quadraticCurveTo(x+30,gy-27+k,x+58+k*2,gy-32)}g.stroke()}}
+ for(let x=20-(t*.0022*14)%48;x<LW;x+=48){R(x,gy-20,.67,20,'#333');R(x,gy-20,3,.67,'#333');R(x+2,gy-19.6,1.4,.8,TW.time==='day'?'#ccc':'#fff3c4');if(TW.time!=='day')LAMPS.push(x+2.7,gy-19)}
+}
+let LAMPS=[];
+function lightPass(gy,t,era){
+ if(TW.time==='night'||TW.time==='dawn'||TW.weather==='rain'){
+  g.fillStyle=TW.time==='night'?'rgba(6,10,35,.5)':TW.time==='dawn'?'rgba(60,70,110,.18)':'rgba(30,40,60,.3)';g.fillRect(0,0,LW,LH);
+  for(let i=0;i<WINS.length;i+=2){R(WINS[i],WINS[i+1],2,2,'#ffe7a0');g.fillStyle='rgba(255,220,140,.12)';g.fillRect(WINS[i]-1,WINS[i+1]-1,4,4)}
+  for(let i=0;i<LAMPS.length;i+=2){const gr=g.createRadialGradient(LAMPS[i],LAMPS[i+1],0,LAMPS[i],LAMPS[i+1],14);gr.addColorStop(0,'rgba(255,230,160,.45)');gr.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=gr;g.beginPath();g.moveTo(LAMPS[i]-1,LAMPS[i+1]);g.lineTo(LAMPS[i]-9,gy+3);g.lineTo(LAMPS[i]+9,gy+3);g.fill()}
+ }
+ if(TW.time==='sunset'){g.fillStyle='rgba(255,120,60,.13)';g.fillRect(0,0,LW,LH)}
+ WINS=[];LAMPS=[];
+}
+function weatherPass(gy,t,era){
+ if(TW.weather==='fog'){for(let i=0;i<4;i++){const y=gy-28+i*9,x=Math.sin(t/4000+i)*20;const gr=g.createLinearGradient(0,y-6,0,y+6);gr.addColorStop(0,'rgba(220,225,235,0)');gr.addColorStop(.5,`rgba(220,225,235,${.32-i*.04})`);gr.addColorStop(1,'rgba(220,225,235,0)');g.fillStyle=gr;g.fillRect(x-20,y-6,LW+40,12)}g.fillStyle='rgba(210,215,225,.18)';g.fillRect(0,0,LW,LH)}
+ if(TW.weather==='rain'){g.strokeStyle='rgba(190,210,240,.45)';g.lineWidth=.25;g.beginPath();for(let i=0;i<160;i++){const x=(hash(i)*LW*1.2+t*.02)%(LW+10)-5,y=(hash(i+7)*LH+t*.12)%LH;g.moveTo(x,y);g.lineTo(x-1.2,y+4)}g.stroke();
+  for(let i=0;i<14;i++){const x=hash(i+30)*LW,y=gy+5+hash(i+50)*(LH-gy-8),ph=((t/500+hash(i))%1);g.strokeStyle=`rgba(200,220,255,${.5*(1-ph)})`;g.beginPath();g.ellipse(x,y,ph*3,ph*.8,0,0,7);g.stroke()}
+  g.fillStyle='rgba(150,180,220,.08)';g.fillRect(0,gy+4,LW,LH-gy-4)}
+}
+
+const _nc3=nextCard;nextCard=function(){S.sc=S.sc||{};const key=S.era+'-'+S.stage,L=S.sc[key]=S.sc[key]||[];let c=null;
+ if(L[S.step]){const id=L[S.step],h=HC.find(x=>x.id===id);c=h?xform(h):(ALL[id]?xform(build(ALL[id])):null)}
+ if(!c){c=_nc3();L[S.step]=c.id}return c};
+
+const _ps=playStage;playStage=function(m,i){S.snap={s:S.s,i:S.i,f:S.f,l:S.l,h:Math.min(S.h,70),m:Math.max(S.m,MSC[m]*2),l:Math.max(S.l,20)};_ps(m,i)};
+const _se=stageEnd;stageEnd=function(fail){const g=S.good,st=fail?0:g>=5?3:g>=4?2:g>=2?1:0;if(st===0&&S.snap)Object.assign(S,S.snap);else S.h=Math.max(0,S.h-8);_se(fail)};
+
+
+/* ================= 시간 순서 고정 ================= */
+STG.splice(0,6,6,6,8,9,12,10);
+const INMIN=[2,4,2,1,0,4,1,0,2,1,0,2,3,3,3,2,0,2,2,2];
+const CMIN={tony:[2,2,3,3,4,3,2,3,3,2,4],gun:[3,3,4,5,2,2,3,3,4,2,4],ym:[4,4,1,2,5,4,2,4,4,5,4],rich:[3,3,3,3,3,3,5,4,4,3,4],law:[4,4,4,4,4,5,5,5,4,4,4],jc:[4,1,1,1,1,1,2,5,1,3,2],boss:[1,1,2,2,2,1,1,1,2,1,2],white:[3,4,2,2,3,3,3,4,2,3,2],kim:[4,4,4,4,4,5,4,4,5,4,5]};
+const DRM=[2,3,3,5,5,4,4,4];
+okGen=function(c,m,lv){
+ if(lv<2&&S.used.includes(c.id))return false;
+ if(c.kind==='crew'){if(!has(c.crewk))return false;const j=+c.id.slice(2+c.crewk.length+1),mn=CMIN[c.crewk][j];return m>=mn&&m<=mn+2}
+ if(c.kind==='rnd')return DRM[c.di]===m;
+ if(c.kind==='place'){const p=PL[c.pi];if(p[2]!==m||INMIN[c.xi]>m)return false;if(m===0&&(S.fl.moved?p[4]!=='us':p[4]!=='kr'))return false;if(lv<1&&(S.inU[m]||[]).includes(c.xi))return false;return true}
+ return false;
+};
+/* ================= 매끈한 2.5D 렌더 ================= */
+function hx(c){c=c.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');return [parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)]}
+function mix(c,t,a){if(c[0]!=='#')return c;const A=hx(c),B=hx(t);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*a)).join(',')})`}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fill()}
+R=function(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)};
+chibi=function(x,y,o,bob,dir){
+ const now=performance.now(),sw=Math.sin(now/420+x)*.7;y-=bob*.6;
+ g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,y+bob*.6+.2,4.6,1,0,0,7);g.fill();
+ g.lineCap='round';g.lineJoin='round';
+ const leg=o.leg||'#223';g.strokeStyle=leg;g.lineWidth=1.9;g.beginPath();g.moveTo(x-1.1,y-6.5);g.lineTo(x-1.2-sw*.6,y-.7);g.moveTo(x+1.1,y-6.5);g.lineTo(x+1.2+sw*.6,y-.7);g.stroke();
+ g.strokeStyle=mix(leg,'#000000',.35);g.lineWidth=.5;g.beginPath();g.moveTo(x+1.6,y-6.3);g.lineTo(x+1.7+sw*.6,y-1);g.stroke();
+ g.fillStyle='#161616';g.beginPath();g.ellipse(x-1.6-sw*.6,y-.45,1.4,.65,0,0,7);g.ellipse(x+1.6+sw*.6,y-.45,1.4,.65,0,0,7);g.fill();
+ const top=o.coat?'#f2f2f2':o.body,tg=g.createLinearGradient(x-3.6,0,x+3.6,0);tg.addColorStop(0,mix(top,'#ffffff',.18));tg.addColorStop(.6,top);tg.addColorStop(1,mix(top,'#000000',.35));
+ g.fillStyle=tg;rr(x-3.4,y-13,6.8,7.2,1.7);
+ if(o.coat){g.fillStyle=o.body;g.fillRect(x-.9,y-12.6,1.8,6.5)}
+ if(o.stripe){g.fillStyle='rgba(255,255,255,.85)';g.fillRect(x-3.3,y-10,6.6,.6);g.fillStyle='#c33';g.fillRect(x-3.3,y-9.2,6.6,.6)}
+ if(o.tie){g.fillStyle=o.tie;g.beginPath();g.moveTo(x-.5,y-12.8);g.lineTo(x+.5,y-12.8);g.lineTo(x+.7,y-8.2);g.lineTo(x,y-7.4);g.lineTo(x-.7,y-8.2);g.fill()}
+ if(o.chain){g.strokeStyle='#f5c400';g.lineWidth=.45;g.beginPath();g.arc(x,y-13,2.2,.3,Math.PI-.3);g.stroke()}
+ g.strokeStyle=top;g.lineWidth=1.5;g.beginPath();g.moveTo(x-3.1,y-12.2);g.lineTo(x-3.9+sw*.7,y-7.2);g.moveTo(x+3.1,y-12.2);g.lineTo(x+3.9-sw*.7,y-7.2);g.stroke();
+ g.fillStyle=o.skin;g.beginPath();g.arc(x-3.9+sw*.7,y-6.9,.8,0,7);g.arc(x+3.9-sw*.7,y-6.9,.8,0,7);g.fill();
+ g.fillStyle=mix(o.skin,'#000000',.15);g.fillRect(x-.8,y-14.4,1.6,1.6);
+ const hy=y-17.6,hg=g.createRadialGradient(x-1.1,hy-1.2,.4,x,hy,3.9);hg.addColorStop(0,mix(o.skin,'#ffffff',.22));hg.addColorStop(1,mix(o.skin,'#000000',.22));
+ if(o.ears){g.fillStyle=o.hair||'#5a3a2a';g.beginPath();g.arc(x-2.7,hy-2.9,1.3,0,7);g.arc(x+2.7,hy-2.9,1.3,0,7);g.fill()}
+ g.fillStyle=hg;g.beginPath();g.ellipse(x,hy,3.4,3.7,0,0,7);g.fill();
+ if(o.hood){g.strokeStyle=o.body;g.lineWidth=1.1;g.beginPath();g.arc(x,hy,3.9,Math.PI*.85,Math.PI*2.15);g.stroke()}
+ if(o.hair&&!o.ears){g.fillStyle=o.hair;g.beginPath();g.ellipse(x,hy-1.6,3.5,(o.hairH||3)*.75+.8,0,Math.PI,0);g.fill();
+  if(o.curl){for(let i=0;i<6;i++){g.beginPath();g.arc(x-3+i*1.2,hy-3.2-Math.sin(i*1.7)*.4,1,0,7);g.fill()}}
+  g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.ellipse(x-1.2,hy-3,1.4,.4,-.3,0,7);g.fill()}
+ if(o.cap){g.fillStyle=o.cap;g.beginPath();g.ellipse(x,hy-2,3.5,1.8,0,Math.PI,0);g.fill();g.fillRect(dir>0?x+1:x-5,hy-2.1,4,.7)}
+ if(o.beret){g.fillStyle='#3b5d2e';g.beginPath();g.ellipse(x-.4,hy-3,3.4,1.3,-.15,0,7);g.fill()}
+ if(o.glass){g.fillStyle=o.glass;rr(x-2.9,hy-.6,2.4,1.4,.5);rr(x+.5,hy-.6,2.4,1.4,.5);g.fillRect(x-.6,hy-.3,1.2,.35);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(x-2.5,hy-.4,.7,.35);g.fillRect(x+.9,hy-.4,.7,.35)}
+ else{g.fillStyle='#1b1b1b';g.beginPath();g.ellipse(x-1.2,hy,.42,.55,0,0,7);g.ellipse(x+1.2,hy,.42,.55,0,0,7);g.fill();g.fillStyle='#fff';g.fillRect(x-1.1,hy-.35,.18,.18);g.fillRect(x+1.3,hy-.35,.18,.18)}
+ g.strokeStyle=o.grin?'#7a2b2b':'rgba(90,40,40,.8)';g.lineWidth=.35;g.beginPath();g.arc(x,hy+1.1,o.grin?1.1:.7,.2,Math.PI-.2);g.stroke();
+ if(o.crown){const cg=g.createLinearGradient(0,hy-7,0,hy-3.5);cg.addColorStop(0,'#fff2a8');cg.addColorStop(1,'#d9a400');g.fillStyle=cg;g.beginPath();g.moveTo(x-2.8,hy-3.3);g.lineTo(x-2.8,hy-6);g.lineTo(x-1.4,hy-4.6);g.lineTo(x,hy-6.6);g.lineTo(x+1.4,hy-4.6);g.lineTo(x+2.8,hy-6);g.lineTo(x+2.8,hy-3.3);g.fill();g.fillStyle='#e3132c';g.beginPath();g.arc(x,hy-4.3,.45,0,7);g.fill()}
+};
+function lpTree(x,gy,s,c1,c2){g.fillStyle='#6b4a32';g.fillRect(x-.5*s,gy-6*s,1*s,6*s);
+ const pts=[[-3.2,-6],[-4,-9.5],[-2,-12.5],[1.5,-13],[4,-10],[3.4,-6.4]];g.fillStyle=c1;g.beginPath();pts.forEach(([a,b],i)=>i?g.lineTo(x+a*s,gy+b*s):g.moveTo(x+a*s,gy+b*s));g.fill();
+ g.fillStyle=c2;g.beginPath();g.moveTo(x+.2*s,gy-13*s);g.lineTo(x+4*s,gy-10*s);g.lineTo(x+3.4*s,gy-6.4*s);g.lineTo(x+.4*s,gy-7.5*s);g.fill();
+ g.fillStyle='rgba(255,255,255,.12)';g.beginPath();g.moveTo(x-2*s,gy-12.5*s);g.lineTo(x+.2*s,gy-13*s);g.lineTo(x-1*s,gy-10*s);g.fill()}
+const _skyX=skyExtra;skyExtra=function(gy,t,era){_skyX(gy,t,era);
+ if(era===7)return;const night=TW.time==='night',base=era===2?'#c98f55':era===3?'#2a2550':'#7fa06a',hc=night?mix(base,'#0a0f2a',.6):TW.time==='sunset'?mix(base,'#c46a50',.35):base;
+ for(let L=0;L<2;L++){const off=(t*.0006*(L+1))%160,yb=gy-(L?10:18);g.fillStyle=L?hc:mix(hc,'#b8c8e0',.35);g.beginPath();g.moveTo(-10,gy);for(let x=-10-off;x<LW+170;x+=20){g.lineTo(x,yb-6-hash(Math.floor((x+off)/20)+L*50)*14)}g.lineTo(LW+10,gy);g.fill();
+  g.fillStyle='rgba(0,0,0,.08)';for(let x=-10-off;x<LW+170;x+=40){g.beginPath();g.moveTo(x,gy);g.lineTo(x+10,yb-8);g.lineTo(x+22,gy);g.fill()}}
+};
+const _mid=midLayer;midLayer=function(gy,t,era){
+ const night=TW.time==='night',sh=night?.55:TW.time==='sunset'?.2:0;
+ if(era===6||era===1||era===5){const off=(t*.0022*14)%34;for(let x=-off-10;x<LW+20;x+=34){const s=.9+hash(Math.floor((x+off)/34))*.5;
+  if(era===5){g.fillStyle='#8a6a4a';g.fillRect(x+15,gy-22,1,22);g.fillStyle=mix('#2f8f3f','#06102a',sh);for(let a=-2;a<=2;a++){g.beginPath();g.ellipse(x+15.5+a*2.4,gy-22+Math.abs(a)*.9,3,1,a*.35,0,7);g.fill()}}
+  else lpTree(x+8,gy,s,mix('#4f9a4a','#06102a',sh),mix('#3a7a3a','#06102a',sh))}}
+ _mid(gy,t,era);
+};
+const _lp=lightPass;lightPass=function(gy,t,era){
+ if(SC.water){const wy=gy+7,wg=g.createLinearGradient(0,wy,0,LH);wg.addColorStop(0,TW.time==='night'?'#10224a':'#2f8fb8');wg.addColorStop(1,TW.time==='night'?'#050c20':'#0f4f7a');g.fillStyle=wg;g.fillRect(0,wy,LW,LH-wy);
+  for(let i=0;i<40;i++){const x=(hash(i)*LW+Math.sin(t/900+i)*3),y=wy+4+hash(i+9)*(LH-wy-5);g.fillStyle=`rgba(255,255,255,${.15+.25*Math.abs(Math.sin(t/500+i))})`;g.fillRect(x,y,2+hash(i+3)*3,.3)}
+  const off=(t*.0022*14)%50;for(let x=-off;x<LW+50;x+=50){const pg=g.createLinearGradient(x,0,x+6,0);pg.addColorStop(0,'#b9b4aa');pg.addColorStop(1,'#7d786f');g.fillStyle=pg;g.fillRect(x,wy-1,6,LH-wy+1);g.fillStyle='rgba(0,0,0,.15)';g.fillRect(x,wy+8,6,1)}
+  const dg=g.createLinearGradient(0,gy+3,0,wy);dg.addColorStop(0,'#c9c4ba');dg.addColorStop(1,'#8e897f');g.fillStyle=dg;g.fillRect(0,gy+3,LW,wy-gy-3);
+  g.fillStyle='#d8d8d8';g.fillRect(0,gy-3.2,LW,.6);for(let x=-off;x<LW;x+=6)g.fillRect(x,gy-3.2,.4,3.2)}
+ _lp(gy,t,era);
+};
+const _dr3=draw;draw=function(){_dr3();SC.water=/강|뱃길|해변|한강|월미도/.test(SC.loc||'')};
+
+
+/* ================= v2 화면 (골드 HUD) ================= */
+XT.idle=XT.idle.filter(x=>!/구역/.test(x[0]));XT.friends=XT.friends.filter(x=>!/구역/.test(x[0]));
+const IC={
+ coin:'<path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v4c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 11v4c0 1.7 3.6 3 8 3s8-1.3 8-3v-4"/>',
+ brain:'<path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 003 3h1V4zm6 0a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-3 3h-1V4z"/>',
+ link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+ crew:'<path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4.5a3.5 3.5 0 010 6.5M18 14.5c2.4.6 4 2.4 4 5.5"/>',
+ fist:'<path d="M7 11V7a1.5 1.5 0 013 0v3m0-1V6a1.5 1.5 0 013 0v4m0-2a1.5 1.5 0 013 0v3m0-1a1.5 1.5 0 013 0v4c0 3.5-2.5 6-6 6h-1c-3 0-5.5-2-6-5l-.8-3a1.5 1.5 0 012.8-1z"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ siren:'<path d="M6 18v-6a6 6 0 0112 0v6M4 18h16v3H4zM12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ drone:'<path d="M9 10h6v4H9zM12 14v3M9 17h6M3 6h6M15 6h6M6 6v4h3M18 6v4h-3"/>',
+ car:'<path d="M3 16v-4l2-5h14l2 5v4H3zM3 12h18M7 16v2M17 16v2"/><circle cx="7" cy="13.5" r="1"/><circle cx="17" cy="13.5" r="1"/>',
+ book:'<path d="M3 5h6a3 3 0 013 3v12a2.5 2.5 0 00-2.5-2.5H3zM21 5h-6a3 3 0 00-3 3v12a2.5 2.5 0 012.5-2.5H21z"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M7 15h10"/>',
+ mic:'<path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11a7 7 0 0014 0M12 18v3"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>'
+};
+const svg=(k,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const FXI={drone:['drone','드론 경로 배치','STREET RECONNAISSANCE'],police:['siren','검문 돌파','LAW ENFORCEMENT'],fight:['fist','현장 제압','STREET CONFLICT'],money:['coin','자금 작전','CASH OPERATION'],party:['mic','무대 장악','CROWD CONTROL'],lab:['flask','R&D 실험','BIO EXPERIMENT'],friends:['link','JYGC 작전','BROTHERHOOD'],car:['car','차량 추격','VEHICLE PURSUIT'],idle:['bolt','현장 판단','FIELD DECISION'],boss:['crown','최종 결전','FINAL TARGET'],fight2:['fist','','']};
+const TWE={day:'DAY',sunset:'SUNSET',dawn:'DAWN',night:'NIGHT'},WWE={clear:'',fog:' FOG',rain:' RAIN'};
+const KINDE={hand:'STORY',crew:'MISSION',place:'EVENT',rnd:'R&D'};
+const YRS=['2002','2015','2016','2017','2018','2025'];
+updateAll=function(fl){
+ if(!S)return;const m=S.era;
+ $('#hsub').textContent=`${m+1}장 · ${YRS[m]} · ${ERAS[m].n}`;
+ $('#loc').innerHTML=svg('pin')+`<span>${SC.loc||LOCS[m]}</span>`;
+ const it=[['m','coin','재력',fmtM(S.m),clamp(S.m/MSC[m]/1.5,0,100)],['i','brain','지능',Math.round(S.i),S.i],['l','link','유대감',Math.round(S.l)+'%',S.l],['c','crew','동료',S.crew.length+'/9',S.crew.length/9*100]];
+ $('#top').innerHTML=it.map(([k,ic,l,v,w])=>`<div class="st ${k==='h'?'hz':''} ${fl&&fl[k]?'fl':''}">${svg(ic)}<div><i>${l}</i><b>${v}</b><div class="rb"><div style="width:${clamp(w,0,100)}%"></div></div></div></div>`).join('');
+ $('#prog').innerHTML=ERAS.map((e,i)=>`<button class="pg ${i<S.un?'dn':''} ${i===m?'cu':''}" data-m="${i}" ${i>S.un?'disabled':''}>${e.n}</button>`).join('<span class="ar">→</span>');
+ $('#prog').querySelectorAll('.pg:not([disabled])').forEach(b=>b.onclick=()=>{if(!SC.cut)mapScreen(+b.dataset.m)});
+};
+function cardFx(c){return c.boss?'boss':fxOf(c)}
+let SEL=-1;
+renderCard=function(){
+ const c=CUR,fx=cardFx(c);let [ic,tag,en]=FXI[fx]||FXI.idle;if(fx==='friends')tag=S.era<1?'친구 작전':S.era<2?'JC 작전':'JYGC 작전';SEL=-1;
+ SC.tac=false;
+ $('#ptag').innerHTML=svg(ic)+`<span>[${tag}]</span>`;
+ const cf=$('#cfm');cf.textContent=({drone:'정찰 개시',fight:'돌격 개시',police:'돌파 개시',money:'작전 개시',party:'무대 개시',lab:'실험 개시',friends:'작전 개시',car:'출발',boss:'결전 개시'})[fx]||'실행';cf.disabled=true;cf.onclick=()=>{if(SEL>=0)pick(SEL)};
+ const text=typeof c.text==='function'?c.text(S):c.text;
+ const risky=c.ch.some(ch=>ch.p&&(!ch.req||ch.req(S)));
+ const lab=ch=>{if(ch.xt)return '위험 · 수배 급증';const e=ch.e||(ch.ok&&ch.ok.e)||{};let bk=null,bv=0;for(const k in e){const v=e[k];if(typeof v==='number'&&SN[k]&&(k==='h'?-v:v)>bv){bv=k==='h'?-v:v;bk=k}}
+  const neg=Object.keys(e).find(k=>typeof e[k]==='number'&&SN[k]&&(k==='h'?e[k]>0:e[k]<0));
+  if(!bk)return neg?SN[neg]+' 소모':'변화 적음';return ({s:'힘',i:'지능',f:'명성',l:'유대감',h:'은신',m:'재력'}[bk])+' 보너스'+(neg?` · ${SN[neg]} 소모`:'')};
+ $('#panel').innerHTML=`<div class="ehd"><div class="eic">${svg(ic)}</div><div><h2>${c.title}</h2><div class="esub">${c.boss?'BOSS':KINDE[c.kind]||'EVENT'} // ${en}</div></div></div>
+ <p class="txt">${text}</p>${risky?'<div class="warn">⚠️ 실패 시 대체 루트 자동 전개</div>':''}
+ <div class="chs">${c.ch.map((ch,i)=>(!ch.req||ch.req(S))?`<button class="ch ${ch.xt?'xt':''}" data-i="${i}">${ch.t}</button>`:'').join('')}</div>`;
+ $('#panel').scrollTop=0;
+ $('#panel').querySelectorAll('.ch').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(SEL===i){pick(i);return}SEL=i;$('#panel').querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b));cf.disabled=false});
+};
+const _dr4=draw;draw=function(){_dr4();renderCard()};
+pick=function(i){
+ const c=CUR.ch[i],pr=prob(c);$('#cfm').disabled=true;
+ let ok=true,out,e,banner='';
+ if(pr!=null){ok=Math.random()<pr;out=ok?c.ok:c.ng}else out={e:c.e,r:c.r};
+ e=Object.assign({},out.e,c.e2||{});let r=out.r;
+ if(pr!=null&&!ok){const alts=CUR.ch.map((x,j)=>[x,j]).filter(([x,j])=>j!==i);
+  if(alts.length){const [a]=alts[Math.floor(Math.random()*alts.length)];banner=`<div class="alt">선택한 ‘${c.t.replace('😈 ','')}’ 실패 → 돌발 변수 발생! 자동으로 ‘${a.t}’ 루트가 전개됩니다</div>`;
+   const ae=a.e||a.ok.e;for(const k in ae){const v=ae[k];e[k]=typeof v==='number'&&typeof e[k]==='number'?e[k]+v:(e[k]!=null&&typeof v==='number'?e[k]:v)}r=r+' '+fillR(a.r||a.ok.r,CUR)}}
+ const d=apply(e);const good=pr!=null?ok:netGood(e);
+ if(CUR.id==='h0c')S.fl.moved=1;
+ S.picks++;if(!SEEN.has(CUR.id)){SEEN.add(CUR.id);ls.set('kgm_seen',[...SEEN]);dexAch()}
+ if(CUR.kind!=='hand')S.used.push(CUR.id);
+ if(e.crew)SC.actor=e.crew;SC.fx=cutKind(CUR,c,out.r);
+ const raw=ALL[CUR.id];if(!(raw&&raw.kind==='place')&&!c.xt)r=xEnrich(r,e,idNum(CUR.id)+i);
+ afterPick(c,pr,ok,good,{e,r:banner+r},d,e);
+};
+/* ---------- 전술 지도 ---------- */
+const _scn=scene;scene=function(t){if(SC.tac&&SC.fx!=='title'&&SC.fx!=='map'&&!$('#app').classList.contains('full')){tac(t);return}_scn(t)};
+function tac(t){
+ g.setTransform(Q,0,0,Q,0,0);const m=S?S.era:0,sd=idNum(CUR?CUR.id:'x');SC.hx=LW/2;
+ g.fillStyle='#0a0f17';g.fillRect(0,0,LW,LH);
+ g.strokeStyle='rgba(120,140,170,.07)';g.lineWidth=.3;for(let x=0;x<LW;x+=8){g.beginPath();g.moveTo(x,0);g.lineTo(x,LH);g.stroke()}for(let y=0;y<LH;y+=8){g.beginPath();g.moveTo(0,y);g.lineTo(LW,y);g.stroke()}
+ g.fillStyle='#0f1a1a';for(let i=0;i<6;i++){g.beginPath();g.ellipse(hash(sd+i)*LW,hash(sd+i+20)*LH,8+hash(i+3)*14,5+hash(i+7)*8,hash(i)*3,0,7);g.fill()}
+ g.strokeStyle='#121c2c';g.lineWidth=5;g.beginPath();g.moveTo(-5,LH*(.2+hash(sd+3)*.6));for(let x=0;x<=LW+10;x+=20)g.lineTo(x,LH*(.3+hash(sd+3)*.4)+Math.sin(x/30+sd)*12);g.stroke();
+ g.strokeStyle='#1a2433';g.lineWidth=.6;for(let i=0;i<70;i++){const x=hash(sd*3+i)*LW,y=hash(sd*5+i)*LH,a=Math.floor(hash(i+sd)*2)*Math.PI/2+(hash(i)-.5)*.3,L=10+hash(i+9)*40;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L);g.stroke()}
+ g.strokeStyle='rgba(200,162,74,.35)';g.lineWidth=1.1;for(let i=0;i<3;i++){g.beginPath();const y0=hash(sd+i*11)*LH;g.moveTo(-5,y0);g.bezierCurveTo(LW*.3,hash(i+sd)*LH,LW*.6,hash(i+sd+4)*LH,LW+5,hash(i+sd+8)*LH);g.stroke()}
+ const names=PL.filter(p=>p[2]===m).map(p=>p[0]),A=[LW*.18,LH*.6],B=[LW*.78,LH*.3],pts=[A];for(let i=1;i<5;i++)pts.push([A[0]+(B[0]-A[0])*i/5+(hash(sd+i)-.5)*30,A[1]+(B[1]-A[1])*i/5+(hash(sd+i+5)-.5)*25]);pts.push(B);
+ g.setLineDash([2,1.6]);g.lineDashOffset=-t*.004;g.strokeStyle='#e8c766';g.lineWidth=.8;g.shadowColor='#e8c766';g.shadowBlur=4;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([]);
+ pts.forEach(([x,y],i)=>{const big=i===0||i===pts.length-1;g.fillStyle='#f3d27a';g.beginPath();g.arc(x,y,big?2:1.1,0,7);g.fill();if(big){const ph=(t/1400+i*.3)%1;g.strokeStyle=`rgba(243,210,122,${.7*(1-ph)})`;g.lineWidth=.5;g.beginPath();g.arc(x,y,3+ph*12,0,7);g.stroke();g.strokeStyle='rgba(243,210,122,.35)';g.beginPath();g.arc(x,y,9,0,7);g.stroke()}});
+ g.shadowBlur=0;
+ const k=(t/6000)%1,seg=k*(pts.length-1),si=Math.floor(seg),f=seg-si,p0=pts[si],p1=pts[si+1]||p0,dx=p0[0]+(p1[0]-p0[0])*f,dy=p0[1]+(p1[1]-p0[1])*f;
+ g.fillStyle='#fff';g.beginPath();g.arc(dx,dy,1,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=.3;g.beginPath();g.arc(dx,dy,2.6,0,7);g.stroke();
+ const DIST=[['인천 부평구','산곡동','미국 시카고','사우스사이드'],['인천 부평구','산곡동','청천동','부평공원'],['요르단','시리아 국경','인천 부평구','프랑스 니스'],['인천 남동구 논현동','인천 부평구','뉴욕 맨해튼','인도'],['인천 중구 월미도','서울 동작구 보라매','인천 서구 아라뱃길','미국 시카고'],['인천 미추홀구 문학동','인천 서구 석남동','인천 남동구 구월동','서울 영등포구','경기 안양시']][m];
+ DIST.forEach((d,i)=>LB.push([LW*(.12+.76*hash(sd+i*13)),LH*(.12+.7*hash(sd+i*17)),d,'rgba(170,185,210,.55)']));
+ const cur=(SC.loc||'').trim();pts.forEach(([x,y],i)=>{const big=i===0||i===pts.length-1;if(!big&&i%2)return;const nm=i===pts.length-1&&cur?cur:names[(i/2|0)%names.length];if(nm)LB.push([x,y+(i%4?-6:9),nm,big?'#fff':'#f3d27a'])});
+ const sy=(t*.02)%LH;const sg=g.createLinearGradient(0,sy-6,0,sy);sg.addColorStop(0,'rgba(200,162,74,0)');sg.addColorStop(1,'rgba(200,162,74,.12)');g.fillStyle=sg;g.fillRect(0,sy-6,LW,6);
+ g.strokeStyle='rgba(200,162,74,.5)';g.lineWidth=.4;[[3,3,1,1],[LW-3,3,-1,1],[3,LH-3,1,-1],[LW-3,LH-3,-1,-1]].forEach(([x,y,a,b])=>{g.beginPath();g.moveTo(x,y+6*b);g.lineTo(x,y);g.lineTo(x+6*a,y);g.stroke()});
+}
+const _mp2=mapScreen;mapScreen=function(m){SC.tac=false;_mp2(m)};
+const _tt2=titleScreen;titleScreen=function(){SC.tac=false;_tt2()};
+
+
+/* ================= v3: 폭력·이기·굴복 선택지 + 정찰 HUD ================= */
+const CH3={
+ fight:[['주먹부터 날린다','의자를 집어 들고 판을 엎는다','상대 우두머리 멱살을 잡고 끌고 나간다','패거리를 불러 골목을 봉쇄한다'],['친구를 앞세우고 나는 뒤로 빠진다','싸움판에 판돈을 걸고 판을 키운다','이긴 쪽에 붙어 몫을 챙긴다'],['무릎 꿇고 손을 든다','지갑을 통째로 내주고 비켜선다','고개를 숙이고 "제가 잘못했습니다"라고 말한다']],
+ police:[['경찰차 앞을 가로막고 도발한다','순찰차를 따돌리고 담을 넘는다','증거를 걷어차 하수구에 밀어 넣는다'],['옆 사람에게 죄를 떠넘긴다','정보를 팔아 나만 빠져나간다','변호사 비용을 친구에게 떠넘긴다'],['순순히 손목을 내민다','모든 걸 자백한다','시키는 대로 조서에 서명한다']],
+ money:[['돈 가방을 낚아채고 튄다','빚쟁이 사무실 문을 걷어찬다','테이블을 엎고 판돈을 쓸어 담는다'],['동료 몫까지 혼자 챙긴다','친구 이름으로 빚을 진다','가장 약한 놈 돈부터 뜯는다'],['가진 돈을 전부 바친다','불리한 계약서에 그냥 도장을 찍는다','이자 두 배를 약속하고 고개를 숙인다']],
+ party:[['무대를 점거하고 마이크를 빼앗는다','야유한 관객을 무대로 끌어올린다','경쟁자의 앰프 선을 끊어버린다'],['남의 공연 수익을 내 계좌로 돌린다','팬들에게 사인 값을 받는다','친구 무대를 내 무대로 바꿔치기한다'],['무대에서 내려와 박수만 친다','상대에게 공개 사과한다','시키는 대로 백댄서를 선다']],
+ car:[['차를 몰고 정면으로 들이받는다','남의 차 키를 빼앗아 질주한다','인도로 올라타 지름길로 뚫는다'],['친구 차를 몰래 팔아 치운다','사고는 운전기사 탓으로 돌린다','주차된 차의 부품을 떼어 간다'],['차 키를 넘기고 걸어서 간다','견인비를 내고 조용히 사라진다','상대 차 수리비를 전부 물어준다']],
+ drone:[['드론으로 상대 아지트를 들이받는다','감시 드론을 떨어뜨리고 장비를 부순다','드론 떼로 골목을 포위한다'],['감시 영상을 팔아넘긴다','드론으로 남의 비밀을 캐서 협박한다','친구를 미끼로 띄우고 나는 숨는다'],['드론을 전부 회수하고 손 뗀다','당국에 장비를 넘긴다','상대 조직의 감시를 그냥 받아들인다']],
+ lab:[['원액을 통째로 들이켠다','실험실 문을 부수고 샘플을 빼앗는다','부작용 따윈 무시하고 대량 주입한다'],['친구에게 몰래 시험해본다','연구 성과를 내 이름으로 가로챈다','샘플을 비싼 값에 팔아넘긴다'],['전부 맡기고 물러난다','샘플을 폐기하고 손을 뗀다','실험 중단을 서약한다']],
+ friends:[['배신자를 찾아 직접 손봐준다','친구 대신 혼자 쳐들어간다','친구를 괴롭힌 놈 집 앞에서 기다린다'],['친구를 버리고 혼자 살길을 찾는다','친구 비밀을 팔아 이득을 챙긴다','공은 내가, 책임은 친구가 지게 한다'],['친구 앞에서 무릎 꿇고 사과한다','친구가 시키는 대로 전부 따른다','관계를 끊고 조용히 물러난다']],
+ idle:[['눈에 띄는 놈부터 박살낸다','이 판을 힘으로 뒤집는다','가장 센 놈에게 먼저 시비를 건다'],['남을 밟고 내 몫부터 챙긴다','약점을 쥐고 협박한다','거짓말로 판을 내 쪽으로 돌린다'],['시키는 대로 한다','고개 숙이고 물러선다','가진 걸 내주고 평화를 산다']],
+ boss:[['모든 걸 걸고 정면으로 박살낸다'],['동료를 방패 삼아 나만 살아남는다'],['무릎 꿇고 충성을 맹세한다']]
+};
+const RS3=[
+ [['「{t}」 — 갱미는 망설이지 않았어요. {p}에 비명과 함성이 뒤섞였고, 1분 뒤 서 있는 사람은 갱미뿐이었어요. 구경꾼들이 휴대폰을 들어 올렸고, 그날 밤 영상이 동네에 쫙 퍼졌어요. 이름값은 올랐지만 경찰 수첩에도 이름이 한 줄 더 적혔어요.','{p}가 순식간에 난장판이 됐어요. 상대는 바닥을 기며 도망쳤고, 갱미는 옷깃을 털며 걸어 나왔어요. 누군가 "저 녀석 진짜 미쳤다"고 중얼거렸어요. 멀리서 사이렌 소리가 가까워지고 있었어요.','주먹이 먼저 나갔어요. 상대가 무너지는 소리가 {p}에 울렸고, 주변 가게들이 일제히 셔터를 내렸어요. 다음 날부터 그 동네 사람들은 갱미와 눈을 마주치지 않았어요.'],
+  ['{p}에서 먼저 덤볐지만 상대가 더 많았어요. 순식간에 둘러싸여 바닥에 나뒹굴었고, 입안에서 피 맛이 났어요. 도망치는 뒷모습이 그대로 영상에 찍혔어요. 경찰은 그 영상을 증거로 챙겨 갔어요.','「{t}」 — 계획은 처참하게 실패했어요. 휘두른 주먹은 허공을 갈랐고, 돌아온 건 수갑 소리였어요. 유치장 바닥은 차가웠고, 아무도 면회를 오지 않았어요.','{p}가 뒤집어졌지만 쓰러진 건 갱미였어요. 구경하던 친구들은 슬금슬금 자리를 떴어요. 그날 밤 갱미는 혼자 절뚝이며 집에 갔어요.']],
+ [['「{t}」 — 갱미는 계산이 빨랐어요. 남들이 우왕좌왕하는 사이 이득만 쏙 챙겨 {p}를 빠져나왔어요. 뒤에 남은 사람들은 무슨 일이 있었는지도 몰랐어요. 주머니는 두둑해졌지만, 친구 하나가 차갑게 등을 돌렸어요.','{p}에서 갱미는 웃으며 악수를 했고, 뒤로는 상대 몫을 전부 가져왔어요. 아무도 증거를 잡지 못했어요. 다만 그날 이후 단톡방에서 갱미 이름이 조용히 빠졌어요.','남을 밟고 올라서는 데는 3분이면 충분했어요. {p}의 판은 완전히 갱미 쪽으로 기울었어요. 이기긴 했는데, 축하해주는 사람은 없었어요.'],
+  ['「{t}」 — 잔꾀는 금방 들통났어요. {p}에서 모두가 갱미를 손가락질했고, 믿었던 친구까지 고개를 돌렸어요. 챙긴 것보다 잃은 게 훨씬 많았어요.','떠넘긴 책임이 그대로 되돌아왔어요. 상대는 갱미의 거짓말을 녹음해 두었고, 그 파일이 {p} 일대에 퍼졌어요. 돈도, 사람도 잃었어요.','{p}에서 챙기려던 몫은 이미 누군가 가로챈 뒤였어요. 빈손으로 돌아서는 갱미 뒤로 비웃음이 따라왔어요. 소문은 경찰 귀에도 들어갔어요.']],
+ [['「{t}」 — 갱미는 고개를 숙였어요. {p}의 공기가 조금 누그러졌고, 상대는 만족한 듯 돌아섰어요. 아무도 다치지 않았지만, 갱스터를 꿈꾸던 소년의 자존심은 바닥에 떨어졌어요. 그래도 오늘은 살아남았어요.','무릎을 꿇는 데는 생각보다 용기가 필요했어요. {p}에서 상대는 비웃었지만 더는 건드리지 않았어요. 경찰의 관심도 한동안 멀어졌어요.','시키는 대로 했어요. {p}의 소동은 조용히 끝났고, 갱미는 아무 말 없이 집으로 돌아왔어요. 거울 속 얼굴이 낯설었어요.'],
+  ['「{t}」 — 굴복했는데도 상대는 멈추지 않았어요. {p}에서 갱미는 웃음거리가 됐고, 그 장면은 영상으로 박제됐어요. 숙인 고개를 다시 들기까지 오래 걸릴 거예요.','{p}에서 무릎을 꿇었지만 돌아온 건 더 큰 요구였어요. 가진 것을 다 내주고도 쫓겨나듯 자리를 떴어요. 동네엔 "갱미 별거 없다"는 말이 돌았어요.','고개를 숙인 순간, 뒤에서 친구들이 실망한 눈빛으로 쳐다봤어요. {p}에서의 일은 오래도록 갱미를 따라다녔어요.']]
+];
+const EF3=[[{s:6,f:10,h:12},{h:18,s:-3,l:-4,f:-3},'s'],[{m:5,i:4,l:-8,f:3},{m:-4,l:-10,h:6},'i'],[{h:-12,l:4,f:-6},{f:-12,s:-2,l:-5},'l']];
+xform=function(c){
+ if(!c||c._x3)return c;c._x3=1;c._xf=1;
+ const fx=c.boss?'boss':fxOf(c),P=CH3[fx]||CH3.idle,sd=idNum(c.id);
+ const sp={};let canon='';
+ c.ch.forEach(ch=>{const e=ch.e||(ch.ok&&ch.ok.e)||{};let has_=false;for(const k of ['crew','car','fl']){if(e[k]&&!(k==='fl'&&e[k]==='kimfree')&&sp[k]==null){sp[k]=e[k];has_=true}}if(has_&&!canon)canon=ch.r||(ch.ok&&ch.ok.r)||''});
+ if(c.kind==='hand'&&!canon){const f=c.ch[0];canon=f.r||(f.ok&&f.ok.r)||''}
+ const raw=ALL[c.id],pn=raw&&raw.kind==='place'?PL[raw.pi][0]:null;
+ c.ch=[0,1,2].map(a=>{const tx=P[a][Math.floor(hash(sd+a*7)*P[a].length)],[ok,ng,stat]=EF3[a],j=v=>Math.round(v*(.8+hash(sd+a+Object.keys(ok).length)*.5));
+  const oe={},ne={};for(const k in ok)oe[k]=j(ok[k]);for(const k in ng)ne[k]=j(ng[k]);Object.assign(oe,sp);
+  const ro=RS3[a][0][Math.floor(hash(sd*3+a)*3)],rn=RS3[a][1][Math.floor(hash(sd*5+a)*3)];
+  return {t:tx,p:stat,xt:1,pn,ok:{e:oe,r:ro,canon},ng:{e:ne,r:rn}}});
+ return c;
+};
+function fillR(r,c){return String(r).split('{t}').join(c.title).split('{p}').join(SC.loc||LOCS[S.era])}
+const _pk3=pick;pick=function(i){const c=CUR.ch[i];
+ if(c.xt){['ok','ng'].forEach(b=>{if(!c[b]._f){c[b]._f=1;c[b].r=fillR(c[b].r,CUR)+(b==='ok'&&c.ok.canon?' '+c.ok.canon:'')}})}
+ _pk3(i)};
+function goFull(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;let ok=false;try{if(f){const p=f.call(d);ok=true;if(p&&p.catch)p.catch(()=>toast('이 화면에서는 전체화면이 막혀 있어요. 홈 화면에 추가해서 실행하세요.'))}}catch(e){}
+ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+ if(!ok)toast('아이폰은 Safari 공유 → 홈 화면에 추가로 실행하면 전체화면이에요.')}
+$('#fsb').onclick=goFull;
+const _tt3=titleScreen;titleScreen=function(){_tt3();const b=document.createElement('button');b.className='btn';b.textContent='⛶ 전체화면';b.onclick=goFull;const r=$('#mb .mbt');r&&r.appendChild(b)};
+const COORD=[['교정',41.83,-87.68],['대저택',42.05,-87.70],['시카고',41.78,-87.63],['산곡',37.50,126.70],['어린이집',37.50,126.70],['부평공원',37.49,126.71],['부원중',37.50,126.70],['이디야',37.50,126.70],['청천',37.51,126.71],['세림',37.49,126.72],['574',37.49,126.72],['요르단',31.83,35.55],['훈련장',37.50,126.70],['니스',43.70,7.26],['우주',0,0],['부평역',37.49,126.72],['미추홀',37.40,126.73],['뉴욕',40.75,-73.99],['인도',25.32,83.01],['구월',37.45,126.70],['월미',37.47,126.60],['보라매',37.49,126.92],['아라뱃길',37.56,126.66],['문학',37.43,126.69],['석남',37.50,126.68],['영등포',37.52,126.90],['안양',37.39,126.95],['부평',37.49,126.72],['인천',37.46,126.70]];
+function coordOf(n){for(const [k,a,b] of COORD)if(n.includes(k))return [a,b];return [37.46,126.70]}
+function dms(v,p,q){const a=Math.abs(v),d=Math.floor(a),m=Math.round((a-d)*60);return `${v>=0?p:q} ${d}°${String(m).padStart(2,'0')}'`}
+const HUDL={drone:'LIVE // STREET RECON',police:'LIVE // POLICE SCANNER',fight:'LIVE // CONFLICT ZONE',money:'LIVE // CASH TRACE',party:'LIVE // CROWD CAM',lab:'LIVE // LAB FEED',friends:'LIVE // CREW LINK',car:'LIVE // VEHICLE CAM',boss:'LIVE // FINAL TARGET',idle:'LIVE // STREET CAM'};
+function hudDraw(){
+ if($('#app').classList.contains('full')||!S||!CUR)return;
+ const W=cv.width,H=cv.height,k=H/320,t=performance.now(),gold='#f0d27e',m=9*k;
+ cx.save();cx.lineWidth=1.4*k;cx.strokeStyle='rgba(240,210,126,.8)';
+ const L=20*k;[[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(([x,y,a,b])=>{cx.beginPath();cx.moveTo(x,y+L*b);cx.lineTo(x,y);cx.lineTo(x+L*a,y);cx.stroke()});
+ cx.strokeStyle='rgba(240,210,126,.55)';[[.2,.28],[.86,.62],[.52,.9],[.1,.78]].forEach(([a,b])=>{const x=W*a,y=H*b;cx.beginPath();cx.moveTo(x-6*k,y);cx.lineTo(x+6*k,y);cx.moveTo(x,y-6*k);cx.lineTo(x,y+6*k);cx.stroke()});
+ cx.textAlign='left';cx.textBaseline='top';cx.font=`700 ${10*k}px -apple-system,sans-serif`;cx.fillStyle='rgba(255,255,255,.92)';cx.shadowColor='rgba(0,0,0,.8)';cx.shadowBlur=3*k;
+ cx.fillText(HUDL[cardFx(CUR)]||HUDL.idle,m+6*k,m+5*k);
+ const st=Math.min(5,Math.ceil(S.h/20));cx.font=`700 ${11*k}px sans-serif`;cx.fillStyle='#f3c75a';cx.fillText('★'.repeat(st)+'☆'.repeat(5-st),m+6*k,m+19*k);
+ cx.font=`600 ${9*k}px -apple-system,sans-serif`;cx.fillStyle='rgba(255,255,255,.85)';cx.fillText(`힘 ${Math.round(S.s)} · 명성 ${Math.round(S.f)} · 수배 ${Math.round(S.h)}`,m+6*k,m+33*k);
+ cx.shadowBlur=0;
+ const rr=26*k,rx=W-m-rr-6*k,ry=m+rr+6*k,rg=cx.createRadialGradient(rx,ry,0,rx,ry,rr);rg.addColorStop(0,'rgba(240,210,126,.22)');rg.addColorStop(1,'rgba(25,20,8,.6)');cx.fillStyle=rg;cx.beginPath();cx.arc(rx,ry,rr,0,7);cx.fill();
+ cx.strokeStyle='rgba(240,210,126,.65)';cx.lineWidth=k;[rr,rr*.66,rr*.33].forEach(q=>{cx.beginPath();cx.arc(rx,ry,q,0,7);cx.stroke()});cx.beginPath();cx.moveTo(rx-rr,ry);cx.lineTo(rx+rr,ry);cx.moveTo(rx,ry-rr);cx.lineTo(rx,ry+rr);cx.stroke();
+ const an=t/900;cx.fillStyle='rgba(240,210,126,.35)';cx.beginPath();cx.moveTo(rx,ry);cx.arc(rx,ry,rr,an,an+.6);cx.closePath();cx.fill();
+ cx.fillStyle='#fff';cx.beginPath();cx.arc(rx+rr*.4,ry-rr*.25,1.8*k,0,7);cx.fill();
+ const [la,lo2]=coordOf(SC.loc||'');cx.font=`600 ${8.5*k}px ui-monospace,monospace`;cx.textAlign='right';cx.fillStyle='rgba(255,255,255,.9)';cx.fillText(dms(la,'N','S'),W-m-4*k,ry+rr+4*k);cx.fillText(dms(lo2,'E','W'),W-m-4*k,ry+rr+15*k);
+ cx.textBaseline='bottom';cx.fillStyle='rgba(255,255,255,.5)';cx.fillText(`${48+S.era}+${800+S.stage*7+S.step}`,W-m-4*k,H-m-3*k);cx.textAlign='left';cx.fillText('SNG',m+5*k,H-m-3*k);
+ const kk=W/LW,hx_=(SC.hx||LW*.4)*kk,gy_=Math.round(LH*.72)*kk;
+ cx.setLineDash([6*k,5*k]);cx.lineDashOffset=-t/45;cx.strokeStyle=gold;cx.lineWidth=2*k;cx.beginPath();cx.moveTo(hx_-2*k,gy_+6*k);cx.quadraticCurveTo(hx_-40*k,gy_+40*k,hx_-80*k,gy_+22*k);cx.lineTo(hx_-120*k,gy_+40*k);cx.stroke();cx.setLineDash([]);
+ cx.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<3;i++){const ax=W*(.62+i*.11),ay=gy_+18*k;cx.beginPath();cx.moveTo(ax,ay);cx.lineTo(ax+8*k,ay-4*k);cx.lineTo(ax+8*k,ay+4*k);cx.fill();cx.fillRect(ax+8*k,ay-1.2*k,8*k,2.4*k)}
+ const bw=15*CS*kk,bh=25*CS*kk,bx=hx_-bw/2,by=gy_-bh+2*k,c=7*k;cx.strokeStyle=gold;cx.lineWidth=1.8*k;[[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]].forEach(([x,y,a,b])=>{cx.beginPath();cx.moveTo(x,y+c*b);cx.lineTo(x,y);cx.lineTo(x+c*a,y);cx.stroke()});
+ cx.fillStyle='rgba(20,16,8,.85)';cx.fillRect(hx_-10*k,by-24*k,20*k,16*k);cx.strokeRect(hx_-10*k,by-24*k,20*k,16*k);cx.fillStyle=gold;cx.beginPath();cx.moveTo(hx_-4*k,by-8*k);cx.lineTo(hx_,by-3*k);cx.lineTo(hx_+4*k,by-8*k);cx.fill();
+ cx.strokeStyle=gold;cx.lineWidth=1.2*k;cx.strokeRect(hx_-4*k,by-19*k,8*k,5*k);cx.beginPath();cx.moveTo(hx_-8*k,by-20*k);cx.lineTo(hx_-4*k,by-18*k);cx.moveTo(hx_+8*k,by-20*k);cx.lineTo(hx_+4*k,by-18*k);cx.stroke();
+ cx.restore();
+}
+
+
+/* ===== 카드별 선택지 [폭력, 이기적, 굴복] ===== */
+const CH4={
+n0_0:['옆 조 블록 성을 발로 차 무너뜨린다','옆 조 블록을 몰래 가져와 우리 성에 쓴다','블록을 전부 옆 조에 넘겨준다'],
+n0_1:['시금치를 안 먹는 애들 입에 억지로 넣는다','내 시금치를 짝꿍 식판에 몰래 옮긴다','선생님이 시키는 대로 울면서 다 먹는다'],
+h0a:['손잡기 싫다는 애를 밀쳐버린다','제일 약한 애한테 내 가방을 들게 한다','선생님 손을 잡고 맨 뒤에서 걷는다'],
+n0_2:['새치기한 형 다리를 걷어찬다','형들 뒤에 붙어 나도 같이 새치기한다','형들에게 차례를 양보하고 그네로 간다'],
+n0_3:['체험 첫날 사범님에게 대련을 신청한다','다른 아이 띠를 몰래 바꿔 내가 먼저 승급한다','무섭다고 울고 엄마 뒤에 숨는다'],
+h0b:['자는 애들 베개를 하나씩 빼앗는다','간식 서랍을 털어 혼자 먹는다','선생님 옆에서 얌전히 잔다'],
+n0_4:['현장 아저씨 망치를 들고 휘둘러본다','안전모와 장난감을 몰래 챙겨 온다','"위험하니까 차에 있어" 말을 듣고 차에서 기다린다'],
+n0_5:['딱지 붙인 아저씨에게 장난감 망치를 던진다','딱지 안 붙은 내 장난감부터 몰래 숨긴다','딱지가 붙는 걸 말없이 지켜본다'],
+h0c:['이사 싫다고 집 안 물건을 다 던진다','시카고 가면 새 장난감 사달라고 조건을 건다','아버지 말에 고개를 끄덕이고 짐을 싼다'],
+n0_6:['심사관 책상을 쾅 치며 "킹!"이라고 외친다','아버지 서류 뒤에 숨어 질문을 피한다','시키는 대로 고개를 숙이고 지문을 찍는다'],
+n0_7:['할머니 쿠키 접시를 엎고 문을 닫는다','쿠키만 받고 장바구니는 모른 척한다','할머니 심부름을 매일 하겠다고 약속한다'],
+h0d:['후라이팬을 들고 갱단에게 달려든다','이웃집 돈 숨긴 곳을 갱단에게 알려주고 우리 집은 빠진다','가진 돈을 전부 갱단에게 내민다'],
+n0_8:['시합 대신 라이벌 팀 공을 빼앗아 터뜨린다','심판을 사탕으로 매수한다','농구장을 내주고 다른 데서 논다'],
+n0_9:['완성 안 된 런처를 갱단 쪽으로 쏜다','런처를 동네 형들에게 비싸게 판다','엄마에게 들켜 부품을 전부 압수당한다'],
+h0e:['갱단을 이끌고 옆 동네까지 쳐들어간다','갱단에게 동네 가게 보호비를 걷게 한다','갱단 대장 자리를 원래 대장에게 돌려준다'],
+n0_10:['과자 훔친 형을 넘어뜨리고 과자를 빼앗는다','형이 훔친 과자를 반 나눠 갖는다','형이 노려보자 못 본 척 고개를 돌린다'],
+n0_11:['출발선에서 옆 선수를 밀친다','결승선 근처 선생님에게 거짓 판정을 부탁한다','일부러 천천히 달려 2등을 한다'],
+n0_12:['갱단 아지트에 쳐들어가 형을 끌고 나온다','형의 비밀을 갱단에게 팔아 내 몫을 챙긴다','"형 일은 형이 알아서 해"라며 외면한다'],
+h0f:['성인동 우두머리에게 첫날 바로 덤빈다','교도관에게 다른 아이를 고자질하고 특혜를 받는다','소년동에서 조용히 지내며 날짜만 센다'],
+n0_13:['서열 1위 자리에 앉은 사람 식판을 엎는다','남의 디저트를 몰래 가져다 먹는다','맨 끝자리에 앉아 남은 밥만 먹는다'],
+n0_14:['진 상대 체스판을 뒤엎는다','할아버지 수를 몰래 따라 해 이긴다','대회를 포기하고 할아버지에게 양보한다'],
+n0_15:['프로그램 담당자를 협박해 도서관 열쇠를 얻는다','다른 수감자 순번을 가로채 먼저 들어간다','교도관이 시키는 청소를 전부 떠맡는다'],
+h0g:['TV를 끈 사람과 주먹다짐을 한다','리모컨을 독차지하고 한국 방송만 튼다','다른 사람들이 보고 싶은 채널로 양보한다'],
+n0_16:['공항 직원을 밀치고 비행기에 몰래 탄다','친구들 비상금을 털어 비행기표를 산다','아버지 허락이 날 때까지 몇 년이고 기다린다'],
+n0_17:['파티에 끼어든 옆 동네 애들을 쫓아낸다','선물만 챙기고 파티 중간에 빠져나간다','"가지 마"라는 친구들 말에 귀국을 미룬다'],
+b0:['혼자 부대장에게 정면으로 달려든다','동네 사람들을 앞세우고 나는 뒤에서 기회를 본다','부대장 앞에 무릎 꿇고 목숨을 구걸한다'],
+h1a:['강당 위에서 부대장 머리를 눌러 무릎 꿇린다','발씻기 사진을 찍어 부대장에게 평생 협박용으로 쓴다','행사를 취소하고 평범한 신입생인 척한다'],
+n1_0:['자기소개 대신 칠판을 주먹으로 쳐서 금이 가게 한다','시카고에서 갱단 두목이었다고 허세를 부린다','이름만 작게 말하고 자리에 앉는다'],
+h1b:['레이저 쏜 부하들을 강당 뒤로 끌고 간다','옆자리 애에게 레이저가 너를 노린다고 겁준다','레이저를 맞은 채 눈을 감고 가만히 있는다'],
+n1_1:['측정 기계를 주먹으로 부숴버린다','친구 기록지를 내 것과 바꿔치기한다','일부러 10개만 하고 반 꼴찌를 한다'],
+n1_11:['상담 온 학부모 앞에서 책상을 엎는다','상담 내용을 녹음해 담임을 쥐고 흔든다','담임 대신 학부모들에게 고개 숙여 사과한다'],
+h1c:['반 배치표를 훔쳐 내 마음대로 고친다','배치 권한을 미끼로 둘에게 심부름을 시킨다','배치는 손대지 않고 운명에 맡긴다'],
+n1_2:['과외 시간에 떠드는 애들을 밖으로 끌어낸다','과외비를 중간에서 가로챈다','과외 장소를 빌려주고 내 숙제를 포기한다'],
+h1d:['꿍앤섹시 샤프를 부러뜨린다','꿍앤섹시에게 반장 표를 팔아넘긴다','꿍앤섹시가 반장 하도록 손을 든다'],
+n1_10:['꿍앤섹시를 회의실 밖으로 끌고 나간다','C 편인 척하며 양쪽에서 이득을 챙긴다','꿍앤섹시에게 사과하고 C을 말린다'],
+h1e:['우승 후보의 고무동력기를 밟아버린다','남의 설계도를 베껴 낸다','고무동력기를 일부러 바로 앞에 떨어뜨린다'],
+n1_3:['과학 선생님 앞에서 실험 도구를 내던진다','선생님 약점을 캐서 성적을 받아낸다','선생님 앞에서 모르는 척 바보 연기를 한다'],
+n1_4:['도우미 자리를 노리는 애를 겁줘서 쫓아낸다','도우미 활동은 앵미니에게 떠넘기고 봉사 점수만 챙긴다','도우미에서 빠지고 앵미니에게 양보한다'],
+n1_5:['챌린지 판을 엎고 비빔밥을 쏟는다','상대 비빔밥에 고추장을 몰래 더 넣는다','먹다가 포기하고 패배를 인정한다'],
+h1f:['PC방 사장을 위협해 거나니 자리를 빼앗는다','거나니 실력을 이용해 내 계정 레벨만 올린다','거나니에게 아무 말도 못 걸고 돌아선다'],
+n1_6:['재검하자는 의사의 서류를 찢어버린다','결과지를 몰래 친구 것과 바꿔치기한다','의사 말대로 정밀 검사를 받는다'],
+n1_7:['카페에서 엿듣는 옆 테이블 사람에게 시비를 건다','JC에게 숙제를 떠넘기고 통화하러 나간다','아버지 전화를 받고 JC 앞에서 울어버린다'],
+n1_8:['중학생 형들을 문구점 셔터에 몰아붙인다','형들이 뺏은 돈 절반을 내가 챙긴다','못 본 척 문구점에 들어가 샤프만 산다'],
+n1_9:['앞 선수 자전거를 발로 밀어 넘어뜨린다','지름길로 몰래 빠져 1등을 가로챈다','JC 속도에 맞춰 꼴찌로 들어온다'],
+n1_14:['인강 사이트 서버를 공격해 강의를 통째로 빼낸다','거나니 공부 시간을 빼앗아 내 일을 시킨다','거나니 공부를 방해하지 않게 연락을 끊는다'],
+h1g:['카페 테이블을 엎고 뛰쳐나간다','면제 판정을 이용해 친구들 군대 얘기를 비웃는다','아버지 뜻에 따르겠다고 조용히 전화를 끊는다'],
+n1_12:['교무실 문을 걷어차고 자퇴서를 던진다','자퇴 전에 학교 비품을 챙겨 나간다','담임 앞에서 고개 숙이고 자퇴서를 낸다'],
+h1h:['버스에서 시비 거는 아저씨를 끌어내린다','앵미에게 마지막 버스비까지 내게 한다','JC에게 아무 말도 못 하고 창밖만 본다'],
+n1_13:['기사님 말을 끊고 하차벨을 부서져라 누른다','기사님에게 무임승차를 부탁한다','기사님에게 고개 숙여 인사하고 내린다'],
+b1:['부대장을 밀치고 교문을 걸어 나간다','부대장에게 학교 정보를 계속 빼돌리라고 명령한다','부대장 품에 안겨 학교에 남겠다고 한다'],
+n2_0:['훈련에서 뒤처진 대원을 직접 바닥에 메친다','대원들 훈련비를 걷어 내 장비를 산다','대원들이 원하는 만큼만 쉬엄쉬엄 한다'],
+h2a:['다른 부대 대원들을 힘으로 빼앗아 온다','신입 대원 월급을 떼어 내 몫으로 챙긴다','부대 창설을 포기하고 혼자 훈련한다'],
+n2_1:['오아시스를 차지한 부대를 몰아낸다','대원들 몫의 물을 혼자 마신다','상인에게 장비를 다 주고 물을 산다'],
+n2_5:['기도법에 반대하는 신도를 쫓아낸다','기도할 때마다 헌금을 내게 한다','신도들이 정한 기도법을 그대로 따른다'],
+h2b:['적진 한가운데로 혼자 돌격한다','대원들을 앞세우고 나는 후방에서 지휘만 한다','백기를 들고 협상 테이블로 간다'],
+n2_9:['민원 넣은 주민 집 앞에서 훈련을 강행한다','민원인 이름으로 훈련장 비용을 청구한다','주민들에게 사과하고 훈련장을 비운다'],
+h2c:['곰돌이를 낚아채 갱미로이드를 강제로 주입한다','곰돌이를 기념품으로 팔 생각부터 한다','곰돌이를 강물에 그대로 놓아준다'],
+n2_2:['갈라진 코를 손으로 꽉 눌러 붙인다','토니 코 수리비를 토니 월급에서 뺀다','토니가 원하는 대로 코를 그냥 둔다'],
+n2_3:['모래성 대회 우승팀 성을 발로 무너뜨린다','다른 팀 모래성 아이디어를 베껴 낸다','휴가를 포기하고 대원들 짐을 들어준다'],
+n2_7:['토니를 놀린 학생을 교문 앞에서 기다린다','토니 입학 선물로 받은 돈을 내가 챙긴다','토니 입학식에 가지 않고 멀리서 지켜본다'],
+h2d:['사진을 해독하려는 사람들 계정을 신고해 날린다','사진으로 관심을 끌어 광고비를 챙긴다','사진을 지우고 사과문을 올린다'],
+n2_6:['토론회 스튜디오에 직접 쳐들어간다','해독 힌트를 비싼 값에 판다','방송국에 연락해 토론을 중단해 달라고 빈다'],
+h2e:['하야를 요구한 사람들 명단을 만들어 찾아간다','하야를 조건으로 거액의 보상금을 요구한다','요구대로 모든 자리에서 물러난다'],
+n2_10:['시위대 앞줄을 대원들로 밀어붙인다','시위대 대표를 매수해 해산시킨다','시위대 앞에서 무릎 꿇고 사과한다'],
+h2f:['사격장에서 형에게 총구 대신 주먹을 겨눈다','형의 부상을 핑계로 형 자리를 빼앗는다','형에게 라이벌 자리를 양보하고 물러선다'],
+n2_4:['바통을 빼앗듯 낚아챈다','바통을 받아 경매에 내놓는다','바통을 거절하고 형 뒤에 선다'],
+h2g:['우주 훈련장 부지를 힘으로 차지한다','대원들 월급을 깎아 훈련장 비용을 댄다','우주 계획을 접고 지구에 남는다'],
+n2_8:['기록 경쟁자를 무중력 공간 밖으로 밀어낸다','남의 기록을 내 이름으로 올린다','기록 도전을 포기하고 대원들을 응원한다'],
+h2h:['리처드를 찾아가 멱살을 잡는다','토니를 담보로 리처드와 거래한다','리처드에게 토니를 돌려줄 테니 용서해 달라고 한다'],
+b2:['포위망 한가운데로 정면 돌격한다','대원들을 미끼로 던지고 혼자 빠져나간다','연합군 앞에 무기를 내려놓는다'],
+n3_0:['찾아온 기자를 문밖으로 내던진다','잠적 중에도 팬들에게 후원금을 받는다','버티기를 포기하고 세상에 나와 사과한다'],
+h3a:['포마드 신사를 비웃은 사람을 골목으로 부른다','미용실 원장에게 홍보해 준다며 공짜로 받는다','친구들이 원하는 뽀글머리로 돌아간다'],
+n3_1:['인도 실험실 터를 뒤엎어 기록을 빼앗는다','리처드 정보를 팔아 연구비를 챙긴다','리처드를 찾는 일을 포기한다'],
+h3b:['게임 출시를 반대하는 회사에 직접 찾아간다','거나니 몫의 수익까지 내가 챙긴다','게임 출시를 미루고 거나니 말에 따른다'],
+n3_3:['막아선 경비원을 밀치고 지나간다','VIP인 척 거짓말해서 안으로 들어간다','경비원 지시에 따라 손을 들고 나간다'],
+n3_4:['경쟁사 광고판을 내리고 우리 광고를 건다','광고비를 거나니 회사에 떠넘긴다','광고를 포기하고 조용히 귀국한다'],
+n3_6:['출동한 경찰과 정면으로 맞선다','경찰에게 게임 베타 키를 뇌물로 준다','경찰서에 가서 게임 중단을 약속한다'],
+h3c:['조직 아지트에 혼자 쳐들어간다','조직과 뒷거래해 보호비를 나눠 갖는다','신도들 요청을 거절하고 숨는다'],
+n3_7:['제안하러 온 조직원을 그 자리에서 쓰러뜨린다','동맹을 맺고 조직 돈을 빼돌린다','조직 요구를 받아들이고 그 밑으로 들어간다'],
+h3d:['분리수거장 선생님에게 직접 찾아가 따진다','토니 무급 노동을 이용해 내 일까지 시킨다','토니에게 참으라고 하고 모른 척한다'],
+n3_2:['토니 룸메이트를 겁줘서 방을 비우게 한다','토니 기숙사 방을 내 창고로 쓴다','토니 일에 간섭하지 않고 물러난다'],
+h3e:['옆방 유튜버 카메라를 빼앗아 부순다','노래 영상을 팔아 수익을 챙긴다','마이크를 내려놓고 탬버린만 친다'],
+n3_5:['교장실 문을 부수고 공사를 시작한다','리모델링 예산을 부풀려 차액을 챙긴다','학교 측 반대에 공사를 포기한다'],
+h3f:['게임을 반대하는 투자자를 회의실에서 쫓아낸다','JC 게임을 내 이름으로 출시한다','JC 부탁을 거절하고 사과한다'],
+h3g:['부작용 따윈 무시하고 원액을 직접 주입한다','2세대 기술을 몰래 팔아넘긴다','연구를 리처드에게 전부 넘기고 손을 뗀다'],
+n3_8:['리처드 연구실 금고를 부숴 샘플을 빼앗는다','수면 세럼으로 경쟁자를 재울 계획을 세운다','리처드에게 세럼을 맡기고 의심을 접는다'],
+h3h:['토니를 "가브리엘"이라 부른 사람을 혼내준다','토니 먹방 수익을 내 계좌로 돌린다','토니가 싫어하는 이름을 그대로 쓰게 둔다'],
+h3i:['발매를 막는 사람들을 힘으로 밀어낸다','토니 채널 수익을 전부 내가 가져간다','발매를 포기하고 곡을 서랍에 넣는다'],
+b3:['명성을 걸고 경쟁자를 정면으로 쓰러뜨린다','동료들 몫까지 투자금으로 끌어다 쓴다','모든 자리를 내려놓고 은퇴를 선언한다'],
+n4_0:['소문 퍼뜨린 사람을 찾아가 혼내준다','소문을 이용해 동정 후원금을 모은다','소문을 인정하고 조용히 지낸다'],
+h4a:['퇴물이라 쓴 사람을 찾아 사무실로 쳐들어간다','악플을 이용해 노이즈 마케팅으로 돈을 번다','"맞는 말입니다" 댓글을 달고 물러난다'],
+n4_1:['복싱 기계 앞 청년에게 먼저 주먹을 날린다','쿠키값은 청년에게 내게 한다','청년이 거절하자 그냥 돌아선다'],
+h4b:['언팔한 사람들을 찾아다니며 따진다','팔로워를 돈 주고 산다','계정을 닫고 조용히 사라진다'],
+h4c:['김갱미 사무실에 직접 쳐들어간다','김갱미 이름으로 나도 대출을 받는다','김갱미를 그냥 두고 내 이름을 포기한다'],
+n4_2:['아라뱃길에서 김갱미 자전거를 걷어찬다','김갱미 위치 정보를 다른 피해자들에게 판다','추격을 포기하고 보라매역에서 돌아선다'],
+h4d:['커피를 빼앗아 내가 마셔버린다','친구를 내 전용 변호사로 묶어 둔다','친구에게 사과하고 해독제를 찾아준다'],
+h4e:['토니를 앞세우지 않고 내가 직접 김갱미를 끌고 온다','김갱미를 잡아 대역으로 부려먹는다','김갱미와 합의하고 사칭을 눈감아준다'],
+n4_3:['김갱미를 냉동 캡슐에 바로 넣는다','김갱미에게 보험 수당을 전부 내게 넘기게 한다','김갱미를 풀어주고 사과를 받아들인다'],
+h4f:['앵미인샵 경쟁 쇼핑몰을 문 닫게 만든다','매출은 전부 내 계좌로 돌린다','쇼핑몰을 앵미에게 넘기고 손 뗀다'],
+h4g:['JYGC를 위협한 놈들 위로 드론을 떨어뜨린다','드론 개발비를 JYGC에게 청구한다','드론을 포기하고 JYGC에게 직접 사과한다'],
+n4_4:['찾아내려는 기자들 카메라를 부순다','잠적 중에도 광고 수익은 챙긴다','모든 연락을 끊고 혼자 숨는다'],
+h4h:['실종설을 퍼뜨린 사람을 찾아간다','실종설을 이용해 복귀 이벤트로 돈을 번다','실종설에 해명도 못 하고 숨는다'],
+h4i:['테러 조직 아지트로 혼자 돌격한다','토니 몸값 협상에서 내 몫부터 챙긴다','조직의 요구를 전부 들어준다'],
+n4_5:['매매단지 직원과 시세로 멱살잡이를 한다','고스트를 비싼 값에 몰래 팔고 토니에겐 반납했다고 한다','토니 대신 할부를 전부 갚아준다'],
+n4_6:['매물 올린 사람 집 앞으로 찾아간다','매물 문의자들에게 계약금만 받고 잠적한다','매물이 팔려도 그냥 둔다'],
+h4j:['악플러를 월미도 복싱 기계 앞으로 부른다','영상 조회수로 광고 수익을 챙긴다','앵미에게 영상을 내리라고 한다'],
+n4_7:['콘서트를 비웃은 래퍼 무대를 점거한다','콘서트 수익을 JYGC와 나누지 않는다','콘서트를 취소하고 사과문을 올린다'],
+b4:['배신한 사람들을 한 명씩 찾아간다','남은 동료들 재산을 담보로 재기 자금을 만든다','동료들에게 무릎 꿇고 돌아와 달라고 빈다'],
+n5_0:['실험실 선배 비커를 깨뜨리고 자리를 차지한다','조원 실험 결과를 내 이름으로 낸다','교수님 지시만 따르며 조용히 배운다'],
+h5a:['아직 김갱미라 부르는 사람들을 찾아간다','개명 기념 굿즈를 팔아 돈을 번다','김갱미라는 이름을 그냥 받아들인다'],
+h5b:['뱃지 없는 사칭범들을 직접 잡아들인다','뱃지를 비싸게 팔아 넘긴다','뱃지 계획을 접고 사칭범을 그냥 둔다'],
+n5_1:['부작용 경고를 무시하고 프로 모델을 강행한다','미니 모델을 비싸게 팔아 이익을 챙긴다','연구진 결정에 모든 걸 맡긴다'],
+h5c:['임명에 반대하는 이사들을 회의실에서 쫓아낸다','지사장 월급을 깎고 내 몫을 늘린다','리처드가 원하는 대로 임명을 미룬다'],
+n5_2:['위치를 캐는 사람들 계정을 해킹한다','위치 표시로 협찬 광고를 받는다','위치 표시를 지우고 숨는다'],
+h5d:['사진을 지우라는 과학자들 연구실로 찾아간다','사진을 독점 판매한다','사진을 내리고 사과문을 올린다'],
+h5e:['입학을 막는 교수 연구실 문을 걷어찬다','교수진 연구 성과를 내 것으로 만든다','입학을 포기하고 리처드에게 맡긴다'],
+n5_3:['미수금 채무자 집 문을 걷어찬다','채무자 빚을 이자 세 배로 다시 판다','빚을 전부 탕감하고 돌아선다'],
+h5f:['갱미법에 반대하는 의원들을 쫓아낸다','갱미법 1조를 "모든 수익은 킹갱미에게"로 정한다','의회가 정한 대로 따르겠다고 한다'],
+n5_6:['예약을 안 받아준 가게 앞에서 행패를 부린다','회식비를 친구들에게 전부 떠넘긴다','친구들이 고른 곳으로 군말 없이 간다'],
+h5g:['돈 안 갚는 조직 사무실로 회식 중에 쳐들어간다','회식 자리에서 친구들 빚 문서를 사들인다','조직에 사과하고 회식을 접는다'],
+h5h:['리처드 금고를 부숴 리처드로이드를 빼앗는다','리처드로이드를 경쟁 조직에 판다','리처드로이드를 리처드에게 맡기고 믿는다'],
+n5_4:['작업실을 노리는 해커 서버를 박살낸다','작업실 사진으로 유료 구독을 연다','거나니 뜻대로 사진을 비공개로 둔다'],
+h5i:['드론으로 경쟁 조직 구역을 봉쇄한다','드론 보호 서비스를 유료로 판다','드론을 철수하고 경찰에 맡긴다'],
+n5_5:['사각지대에 숨은 놈들을 직접 찾아간다','사각지대를 경쟁 조직에 정보로 판다','사각지대를 그대로 두고 손 뗀다'],
+n5_7:['왕관 장인을 협박해 하루 만에 완성시킨다','동료들 이름은 빼고 내 이름만 새긴다','동료들이 고른 디자인을 그대로 쓴다'],
+b5:['반대하는 자들을 모두 꺾고 왕관을 쓴다','동료들을 밟고 혼자 왕좌에 오른다','왕관을 내려놓고 동료에게 무릎 꿇는다']
+};
+const PLC4=[
+['집회를 방해하는 사람들을 끌어낸다','헌금함을 몰래 챙긴다','신도들 요구에 따라 해산을 선언한다'],
+['사칭범을 바닥에 메친다','사칭범을 협박해 번 돈을 나눠 받는다','사칭범에게 이름을 그냥 쓰게 둔다'],
+['촬영자 휴대폰을 빼앗아 부순다','영상을 내가 팔아 수익을 챙긴다','촬영자에게 지워 달라고 사정한다'],
+['검문하는 경찰을 밀치고 달린다','동행한 사람에게 혐의를 떠넘긴다','순순히 손을 들고 검문에 응한다'],
+['고양이를 괴롭히는 애들을 쫓아낸다','고양이를 데려다 비싸게 분양한다','고양이를 두고 그냥 지나친다'],
+['수상한 비둘기를 맨손으로 낚아챈다','비둘기 드론을 경쟁 조직에 판다','비둘기 감시를 그냥 받아들인다'],
+['JC 주변 수상한 놈들을 먼저 손봐준다','JC에게 밥값을 떠넘긴다','JC에게 아는 척도 못 하고 숨는다'],
+['시비 건 놈들을 바닥에 눕힌다','시비를 이용해 합의금을 뜯어낸다','무릎 꿇고 지갑을 내준다'],
+['기자 카메라를 빼앗아 던진다','인터뷰 대가로 돈을 요구한다','기자가 시키는 대로 사과 인터뷰를 한다'],
+['폭주족 우두머리를 자전거에서 끌어내린다','레이스에 돈을 걸고 일부러 진다','폭주족에게 자전거를 빼앗긴다'],
+['단속반 차량을 막아선다','노점상에게 보호비를 받는다','단속반 편에 서서 노점을 치운다'],
+['소포를 보낸 놈을 찾아 직접 처리한다','소포 내용물을 팔아 치운다','소포를 경찰에 넘기고 손 뗀다'],
+['투자 사기꾼 사무실을 뒤엎는다','친구 돈까지 끌어다 투자한다','투자금을 전부 날리고 포기한다'],
+['줄을 무시하는 팬을 끌어낸다','사인 한 장에 돈을 받는다','팬들 요구에 밤새 붙잡혀 있는다'],
+['디스한 래퍼 작업실로 쳐들어간다','디스를 이용해 앨범을 팔아 치운다','디스에 사과 영상으로 답한다'],
+['멈춘 차를 길 한가운데 버리고 간다','지나가는 차를 세워 빼앗아 탄다','견인비를 내고 하루를 날린다'],
+['폭우 속 대피소 자리를 힘으로 차지한다','대피하는 사람들 우산을 비싸게 판다','비 맞으며 처마 밖에서 기다린다'],
+['해커 서버를 역으로 박살낸다','해킹으로 얻은 정보를 되판다','해커가 요구한 돈을 보낸다'],
+['꼬마 팬을 노리는 불량배를 쫓아낸다','꼬마에게 사인 값을 받는다','꼬마 팬을 외면하고 지나간다'],
+['장부를 숨긴 지부장을 끌어낸다','헌금 일부를 내 몫으로 돌린다','신도들 앞에서 무릎 꿇고 사과한다']
+];
+const _xf4=xform;
+xform=function(c){
+ if(!c||c._x4)return c;
+ const raw=ALL[c.id];let L=CH4[c.id];
+ if(!L&&raw&&raw.kind==='place')L=PLC4[raw.xi];
+ if(!L&&raw&&raw.kind==='crew'){const n=CREW[raw.crewk].n;L=[`방해하는 놈들은 전부 쓸어버리고 밀어붙인다`,`공은 내가 챙기고 뒷일은 ${n}에게 떠넘긴다`,`${n}에게 사과하고 임무를 포기한다`]}
+ _xf4(c);c._x4=1;
+ if(L)c.ch.forEach((ch,i)=>ch.t=L[i]);
+ return c;
+};
+
+
+/* ===== 선택지별 성공 결과 (카드 맥락에 맞춤) ===== */
+const R5={
+n0_0:['와르르 무너진 성 앞에서 옆 조 아이들이 울음을 터뜨렸어요. 선생님은 민석이를 생각하는 의자에 앉혔지만, 그날부터 아무도 민석이 조를 건드리지 않았어요.','훔친 블록으로 쌓은 성이 1등을 했어요. 옆 조는 블록이 왜 모자랐는지 끝내 몰랐어요.','블록을 받은 옆 조가 성을 완성했어요. 민석이 조는 꼴찌였지만, 옆 조 아이들이 민석이를 졸졸 따라다니기 시작했어요.'],
+n0_1:['억지로 시금치를 먹은 아이들이 엉엉 울었어요. 선생님께 크게 혼났지만, 반 아이들은 민석이 말을 거스르지 못하게 됐어요.','짝꿍 식판에 시금치가 두 배가 됐어요. 짝꿍은 영문도 모른 채 다 먹었고, 민석이는 칭찬 스티커를 받았어요.','눈물 콧물 범벅으로 시금치를 다 먹었어요. 선생님은 칭찬했지만 반 아이들은 그 모습을 보고 킥킥 웃었어요.'],
+h0a:['밀쳐진 아이가 넘어져 무릎이 까졌어요. 산책은 중단됐고, 엄마가 어린이집에 불려 왔어요. 아이들은 민석이 옆을 슬금슬금 피했어요.','가장 작은 아이가 민석이 가방까지 메고 낑낑대며 걸었어요. 민석이는 빈손으로 콧노래를 불렀어요.','선생님 손을 잡고 맨 뒤에서 걸었어요. 앞에서 친구들이 "민석이 아기래" 하고 놀렸어요.'],
+n0_2:['다리를 걷어차인 형이 미끄럼틀에서 굴러떨어졌어요. 형들은 그날 이후 민석이가 오면 줄을 비켜줬어요.','형들 틈에 끼어 새치기에 성공했어요. 뒤에 서 있던 동생들이 울상이 됐지만 신경 쓰지 않았어요.','그네는 조용하고 바람이 시원했어요. 미끄럼틀에선 형들의 웃음소리가 계속 들려왔어요.'],
+n0_3:['다섯 살이 사범님에게 대련을 신청하자 도장이 웃음바다가 됐어요. 그런데 첫 발차기가 진짜로 들어가자 아무도 웃지 않았어요.','바꿔치기한 띠 덕분에 한 단계 먼저 승급했어요. 띠를 잃은 아이는 영문도 모르고 울었어요.','엄마 뒤에 숨어 울다가 체험이 끝났어요. 엄마는 "다음에 다시 오자"며 손을 잡아줬어요.'],
+h0b:['낮잠에서 깬 아이들이 베개를 찾아 울기 시작했어요. 베개 일곱 개는 민석이 이불 속에 있었어요.','간식 서랍이 텅 비었어요. 선생님은 범인을 찾지 못했고, 민석이 입가엔 초콜릿이 묻어 있었어요.','얌전히 잔 덕분에 선생님이 칭찬 스티커를 줬어요. 몸은 푹 쉬었는데 왠지 심심했어요.'],
+n0_4:['망치를 휘두르다 현장 아저씨들이 깜짝 놀라 달려왔어요. 아버지는 고개를 숙여 사과했지만, 아저씨들은 "저 꼬마 힘 좋네" 하고 웃었어요.','안전모와 작은 공구를 몰래 가방에 넣어 왔어요. 그날 밤 이불 속에서 혼자 안전모를 써 봤어요.','차 안에서 크레인이 움직이는 걸 몇 시간이고 바라봤어요. 아버지가 돌아와 "기다려줘서 고맙다"고 했어요.'],
+n0_5:['장난감 망치가 아저씨 이마를 맞혔어요. 아저씨는 화를 냈고, 아버지는 더 깊이 고개를 숙여야 했어요.','제일 아끼는 장난감들을 옷장 깊숙이 숨겼어요. 다음 날 집 안 물건은 대부분 실려 나갔지만, 민석이 장난감은 무사했어요.','빨간 딱지가 하나씩 붙는 걸 말없이 지켜봤어요. 그날 밤 아버지 방에서 오래 불이 켜져 있었어요.'],
+h0c:['던진 물건에 거실 창문이 깨졌어요. 아버지는 아무 말 없이 유리를 치웠고, 이사는 예정대로 진행됐어요.','"시카고 가면 로봇 사줄게." 아버지가 약속했어요. 민석이는 그제야 짐을 싸기 시작했어요.','짐을 싸며 어린이집 친구들 얼굴을 하나씩 떠올렸어요. 아버지가 민석이 머리를 쓰다듬었어요.'],
+n0_6:['"킹!" 소리에 공항 경찰이 달려왔어요. 아버지가 진땀을 흘리며 설명했고, 심사관은 어이없다는 듯 도장을 찍었어요.','질문은 전부 아버지가 받았어요. 민석이는 뒤에서 하품만 하다 미국 땅을 밟았어요.','작은 손가락으로 지문을 찍고 고개를 숙였어요. 심사관이 "Good boy"라며 사탕을 줬어요.'],
+n0_7:['쿠키 접시가 바닥에 깨졌어요. 할머니는 아무 말 없이 돌아갔고, 그날 이후 동네 사람들은 민석이네를 차갑게 대했어요.','쿠키는 맛있었어요. 할머니가 장바구니를 들고 힘겹게 계단을 오르는 동안 민석이는 문을 닫았어요.','매일 심부름을 하며 할머니에게 동네 이야기를 들었어요. 어느 골목이 위험한지, 누가 갱단인지 다 알게 됐어요.'],
+h0d:['후라이팬 한 방에 갱단 하나가 쓰러졌어요. 나머지는 꼬마의 기세에 놀라 물러났고, 그날 이후 갱단이 민석이를 "리틀 보스"라고 불렀어요.','갱단은 옆집 비상금을 털어 갔고, 민석이네 문은 그냥 지나쳤어요. 옆집 아이가 다음 날 민석이를 이상한 눈으로 봤어요.','작은 손으로 저금통까지 내밀었어요. 갱단은 웃으며 돈을 챙겼고, 다음 달에도 오겠다고 했어요.'],
+n0_8:['터진 공 앞에서 라이벌 팀이 할 말을 잃었어요. 농구장은 그날부터 민석이 팀 차지가 됐어요.','사탕 두 개에 매수된 심판 덕분에 이겼어요. 라이벌 팀은 억울해하며 다시는 상대하지 않겠다고 했어요.','농구장을 내주고 골목에서 공을 찼어요. 라이벌 팀 웃음소리가 담 너머로 들렸어요.'],
+n0_9:['펑! 런처에서 튀어나간 콩알탄에 갱단이 혼비백산 도망쳤어요. 대신 이웃집 창문에도 그을음이 생겼어요.','설계도만 보고도 동네 형들이 돈을 냈어요. 처음으로 번 돈은 꽤 두둑했어요.','엄마가 후라이팬과 부품을 전부 압수했어요. 설계도만은 베개 속에 숨겨 지켰어요.'],
+h0e:['옆 동네 갱단이 민석이 무리에게 밀려났어요. 시카고 빈민가에 열세 살짜리 두목이 생겼다는 소문이 퍼졌어요.','가게마다 보호비를 받기 시작했어요. 돈은 쌓였지만, 동네 사람들 눈빛이 달라졌어요.','원래 대장에게 자리를 돌려주자 갱단이 오히려 민석이를 존경하게 됐어요. 하지만 다시 우두머리가 될 기회는 사라졌어요.'],
+n0_10:['넘어진 형에게서 과자를 빼앗아 주인 아저씨께 돌려줬어요. 아저씨는 고맙다고 했지만, 형은 복수를 다짐했어요.','형과 나눠 먹은 과자는 달콤했어요. 그날부터 형은 민석이를 "파트너"라고 불렀어요.','못 본 척하는 사이 형은 유유히 가게를 나갔어요. 민석이도 아무 일 없다는 듯 우유만 사서 나왔어요.'],
+n0_11:['밀쳐진 선수가 넘어지는 사이 1등으로 들어왔어요. 메달은 받았지만 관중석에서 야유가 쏟아졌어요.','심판 선생님의 애매한 판정으로 1등이 됐어요. 진짜 1등은 끝까지 억울해했어요.','2등으로 들어오자 아무도 민석이를 주목하지 않았어요. 진짜 실력은 아무도 몰랐어요.'],
+n0_12:['아지트 문을 박차고 들어가 형을 끌고 나왔어요. 갱단은 열세 살 꼬마에게 당했다는 사실에 이를 갈았어요.','형의 비밀을 넘긴 대가로 갱단에게 돈을 받았어요. 형은 다음 날부터 동네에서 보이지 않았어요.','형은 결국 갱단에 남았어요. 가끔 골목에서 마주치면 형은 시선을 피했어요.'],
+h0f:['첫날 성인동 우두머리와 붙었어요. 130kg 거구가 바닥에 쓰러지자 운동장이 조용해졌어요. 그날부터 아무도 민석이를 꼬마라고 부르지 않았어요.','고자질한 대가로 독방 대신 도서관 청소를 맡았어요. 다른 아이들은 민석이를 쥐새끼라고 불렀어요.','달력에 X 표시만 하며 하루하루를 버텼어요. 아무 문제도 일으키지 않았지만, 아무도 민석이를 기억하지 못했어요.'],
+n0_13:['엎어진 식판에 식당이 얼어붙었어요. 서열 1위가 일어났지만 민석이 눈빛에 다시 앉았어요. 그 자리는 이제 민석이 자리예요.','남의 푸딩을 하나씩 가져다 먹었어요. 아무도 범인을 몰랐지만, 식당 분위기는 점점 험악해졌어요.','맨 끝자리 남은 밥은 차갑게 식어 있었어요. 그래도 거기서 체스 할아버지를 처음 만났어요.'],
+n0_14:['뒤엎어진 체스판에 상대가 주먹을 쥐었지만 교도관이 말렸어요. 우승은 취소됐고, 체스 클럽에서 쫓겨났어요.','할아버지의 수를 따라 해 우승했어요. 할아버지는 다 알고 있다는 듯 조용히 웃었어요.','할아버지가 우승 메달을 받았어요. 메달을 민석이 목에 걸어주며 "다음엔 네 차례다"라고 했어요.'],
+n0_15:['협박에 겁먹은 담당자가 도서관 열쇠를 넘겼어요. 밤마다 혼자 한국 지도를 펼쳐 봤어요.','다른 수감자 순번을 가로채 먼저 도서관에 들어갔어요. 순번을 뺏긴 사람은 민석이를 노려봤어요.','교도관이 시키는 청소를 도맡자 모범수 점수가 올랐어요. 손은 거칠어졌지만 도서관 출입이 허락됐어요.'],
+h0g:['채널을 바꾼 사람과 주먹다짐을 했어요. TV는 다시 한국 시골 풍경으로 돌아왔고, 화면 속 논밭을 보며 귀국을 결심했어요.','리모컨을 독차지하고 한국 방송만 틀었어요. 휴게실 사람들은 하나둘 자리를 떴지만, 민석이는 끝까지 화면을 봤어요.','다른 사람들이 고른 농구 중계를 함께 봤어요. 한국 풍경이 계속 아른거렸어요.'],
+n0_16:['직원을 밀치고 탑승구를 통과했지만 곧 공항 경찰에게 붙잡혔어요. 그래도 그 소동이 아버지에게 귀국 결심을 전하는 계기가 됐어요.','친구들 비상금으로 비행기표를 샀어요. 친구들은 그 돈이 어디로 갔는지 몰랐어요.','아버지 허락을 기다리며 신문 배달을 했어요. 비행기표 값이 조금씩 모였어요.'],
+n0_17:['파티에 끼어든 옆 동네 아이들을 쫓아내자 친구들이 환호했어요. 마지막까지 민석이는 이 동네 대장이었어요.','선물 꾸러미만 챙겨 파티 중간에 빠져나왔어요. 남은 친구들은 케이크 앞에서 한참 민석이를 기다렸어요.','"한 달만 더 있어 줘." 친구들 부탁에 귀국을 미뤘어요. 그 한 달은 짧고도 따뜻했어요.'],
+b0:['열세 살 꼬마가 부대장에게 달려들었어요. 한 방, 두 방. 부하들이 지켜보는 앞에서 부대장이 무릎을 꿇었어요. 민석이는 그를 데리고 전투기로 한국에 돌아왔어요.','동네 사람들이 부대장 부하들을 막는 사이, 민석이는 뒤로 돌아가 부대장을 덮쳤어요. 부대장은 꼬마의 계산에 감탄하며 부하가 되겠다고 했고, 둘은 전투기로 한국에 왔어요.','무릎을 꿇자 부대장이 오히려 당황했어요. "이 배짱은 뭐지?" 부대장은 민석이를 해치지 않고 부하로 삼겠다고 했지만, 결국 민석이를 따라 전투기로 한국에 오게 됐어요.'],
+h1a:['강당 위에서 부대장이 무릎 꿇는 장면이 사진에 남았어요. 학생들은 술렁였고, 이 사진은 훗날 전설이 됐어요.','발씻기 사진은 민석이 휴대폰 속 비밀 폴더에 저장됐어요. 부대장은 평생 민석이 말을 거스를 수 없게 됐어요.','행사가 취소되고 부대장이 안도의 한숨을 쉬었어요. 민석이는 평범한 신입생 사이에 섞여 박수를 쳤어요.'],
+n1_0:['칠판에 금이 가자 교실이 조용해졌어요. 첫날부터 "시카고에서 온 미친 애"라는 별명이 붙었어요.','시카고 갱단 두목이었다는 허세에 반 아이들 눈이 휘둥그레졌어요. 반은 믿고 반은 비웃었어요.','이름만 작게 말하자 아무도 관심을 두지 않았어요. 평범한 학생 연기는 완벽했어요.'],
+h1b:['레이저를 쏜 부하들을 강당 뒤로 끌고 갔어요. 돌아왔을 때 그들은 민석이에게 경례를 했어요. 그날부터 이름은 "흑민"이 됐어요.','옆자리 애가 겁에 질려 강당을 뛰쳐나갔어요. 소동 속에서 레이저는 사라졌고, 이 일로 "흑민"이라는 별명이 붙었어요.','이마에 빨간 점을 단 채 눈을 감고 버텼어요. 레이저가 꺼질 때까지 꼼짝도 하지 않았어요. 사람들은 그를 "흑민"이라 부르기 시작했어요.'],
+n1_1:['측정 기계가 주먹 한 방에 박살 났어요. 체육 선생님이 할 말을 잃었고, 소문은 전교에 퍼졌어요.','친구와 기록지를 바꿔치기해 평범한 기록으로 남았어요. 대신 친구가 체육 특기생 제안을 받고 당황했어요.','10개만 하고 반 꼴찌를 했어요. 아이들이 "시카고 출신 맞냐"며 비웃었어요.'],
+n1_11:['엎어진 책상에 학부모들이 비명을 질렀어요. 담임은 사색이 됐고, 상담은 그대로 끝났어요.','녹음 파일을 들려주자 부대장이 얼굴이 하얘졌어요. 이제 담임도 민석이 손안에 있어요.','민석이가 대신 고개를 숙이자 학부모들이 의아해했어요. 부대장은 고마운 눈빛으로 민석이를 봤어요.'],
+h1c:['배치표를 훔쳐 J와 C을 짝으로 붙였어요. 둘은 첫날부터 단짝이 됐고, JC가 탄생했어요.','배치를 미끼로 둘에게 심부름을 시켰어요. 투덜대면서도 짝이 된 둘은 금세 친해졌고, JC가 탄생했어요.','손대지 않았는데도 둘은 우연히 짝이 됐어요. 운명처럼 JC가 탄생했어요.'],
+n1_2:['떠드는 애들을 복도로 끌어내자 과외가 조용해졌어요. C는 고마워했지만 꿍앤섹시는 겁에 질렸어요.','과외비 절반이 민석이 주머니로 들어갔어요. C는 돈이 왜 모자란지 끝내 몰랐어요.','과외 장소를 내주느라 숙제를 못 했어요. 다음 날 선생님께 혼났지만 C의 과외는 대성공이었어요.'],
+h1d:['부러진 샤프를 본 꿍앤섹시가 얼어붙었어요. 다시는 뒤에서 찌르지 않았어요.','반장 표를 판 대가로 매점 빵을 일주일 얻어먹었어요. 꿍앤섹시가 임시반장이 됐어요.','꿍앤섹시가 임시반장이 됐어요. 첫 명령은 "흑민, 칠판 지워"였어요.'],
+n1_10:['꿍앤섹시를 회의실 밖으로 끌어내자 회의가 그대로 끝났어요. C은 고마워했지만 반 분위기는 싸늘해졌어요.','양쪽에 다 좋은 말을 해주고 빵을 두 번 얻어먹었어요. 둘 다 민석이를 자기 편이라 믿었어요.','꿍앤섹시에게 사과하자 C이 서운한 표정을 지었어요. 회의는 조용히 끝났어요.'],
+h1e:['밟힌 고무동력기를 보고 우승 후보가 울음을 터뜨렸어요. 민석이는 실격됐지만 아무도 대들지 못했어요.','베낀 설계도로 3등을 했어요. 원래 주인은 자기 설계가 왜 상을 받았는지 의아해했어요.','고무동력기가 바로 앞에 툭 떨어졌어요. 과학 선생님은 비웃었지만, 민석이는 "발각 시 즉시 추락" 기술을 완성했다고 확신했어요.'],
+n1_3:['날아간 비커가 벽에 부딪혀 깨졌어요. 과학 선생님은 그날 이후 민석이에게 질문하지 않았어요.','선생님 약점을 쥐자 과학 점수가 쑥 올랐어요. 선생님 눈빛은 점점 차가워졌어요.','바보 연기에 선생님 의심이 풀렸어요. 대신 "공부 좀 해라"는 잔소리를 매일 들었어요.'],
+n1_4:['도우미 자리를 노리던 애가 겁에 질려 신청을 취소했어요. 앵미니와 함께 도우미가 됐고, 앵미니는 민석이를 졸졸 따랐어요.','도우미 일은 앵미니가 다 하고 봉사 점수는 민석이가 챙겼어요. 앵미니는 그래도 민석이 곁이 좋다며 따라다녔어요.','앵미니가 혼자 도우미를 맡았어요. 그런데 앵미니는 매일 쉬는 시간마다 민석이를 찾아와 하루 일을 보고했어요.'],
+n1_5:['쏟아진 비빔밥에 급식실이 아수라장이 됐어요. 챌린지는 무효, 둘 다 급식실 청소 당번이 됐어요.','고추장 폭탄을 맞은 상대가 물을 찾아 뛰어갔어요. 민석이는 여유롭게 1등을 했어요.','먹다 말고 숟가락을 내려놨어요. 상대가 환호했고, 민석이는 박수를 쳐줬어요.'],
+h1f:['PC방 사장이 겁에 질려 거나니 자리를 비워줬어요. 거나니는 민석이를 무서워하면서도 따르기 시작했어요. 거나니머스의 시작이었어요.','거나니가 민석이 계정 레벨을 하룻밤에 만렙으로 올렸어요. 그 실력에 반해 결국 거나니를 영입했어요.','말도 못 걸고 돌아섰는데, 다음 날 거나니가 먼저 민석이를 찾아왔어요. "형, 저 형 컴퓨터 고쳐드릴게요." 거나니머스의 시작이었어요.'],
+n1_6:['찢긴 서류에 의사가 경비원을 불렀어요. 병원에서 쫓겨났지만 검사 기록은 남지 않았어요.','친구와 결과지를 바꿔치기했어요. 이상한 에너지 성분이 나온 친구는 재검을 받으러 끌려갔어요.','정밀 검사 결과지가 아버지 손에 들어갔어요. 아버지는 아무 말 없이 결과지를 접었어요.'],
+n1_7:['엿듣던 옆 테이블 아저씨에게 시비를 걸었어요. 아저씨가 도망치듯 나갔고, 카페 직원들이 민석이를 경계했어요.','JC에게 숙제를 떠넘기고 밖에서 통화했어요. 돌아와 보니 숙제가 다 끝나 있었어요.','통화를 마치고 JC 앞에서 눈물이 터졌어요. JC는 아무것도 묻지 않고 휴지를 건넸어요.'],
+n1_8:['중학생 형들이 문구점 셔터에 몰렸어요. 초등학생들 돈은 돌아왔고, 형들은 다시는 그 골목에 오지 않았어요.','형들이 뺏은 돈 절반을 받아 챙겼어요. 초등학생들은 울면서 집에 갔어요.','샤프를 사서 나오는 동안 뒤에서 울음소리가 들렸어요. 돌아보지 않았어요.'],
+n1_9:['앞 선수가 넘어지는 사이 1등으로 들어왔어요. 넘어진 선수 팔에 깁스가 감겼고, 레이스 모임은 민석이를 출입 금지시켰어요.','지름길로 몰래 빠져 1등을 했어요. 아무도 눈치채지 못했지만, JC만은 의심스러운 눈빛이었어요.','JC와 나란히 꼴찌로 들어왔어요. 해 질 녘 부평공원이 예뻤어요.'],
+n1_14:['인강 사이트 서버가 다운됐어요. 강의는 통째로 손에 들어왔지만, 사이트 측이 해킹 신고를 했어요.','거나니 공부 시간을 빼앗아 내 일을 시켰어요. 거나니는 밤을 새웠고, 강의는 하나도 못 들었어요.','연락을 끊자 거나니는 인강에 집중했어요. 한 달 뒤, 거나니는 무서울 만큼 실력이 늘어 있었어요.'],
+h1g:['카페 테이블이 엎어지고 커피가 쏟아졌어요. 친구들이 놀라 뒤따라 나왔지만 민석이는 이미 거리 끝에 있었어요. 그날 자퇴를 결심했어요.','"군대? 너네나 가라." 면제를 자랑하자 친구들이 불쾌해했어요. 그 자리에서 자퇴 얘기를 처음 꺼냈어요.','"알겠어요." 전화를 끊고 한참 창밖을 봤어요. 군대를 장악하려던 계획은 그렇게 끝났어요.'],
+n1_12:['교무실 문이 부서질 듯 열리고 자퇴서가 책상에 꽂혔어요. 선생님들이 얼어붙은 사이 민석이는 걸어 나갔어요.','자퇴 마지막 날, 사물함에 학교 비품을 잔뜩 챙겨 나왔어요. 아무도 몰랐어요.','고개 숙여 자퇴서를 내자 부대장 담임이 눈시울을 붉혔어요. 학교에서의 마지막 인사였어요.'],
+h1h:['시비 거는 아저씨를 버스에서 끌어내렸어요. 기사님이 버스를 세웠고, 앵미가 박수를 쳤어요. 그날 앵미에게 "YM-5574"라는 코드네임을 줬어요.','마지막 버스비까지 앵미가 냈어요. 앵미는 그것도 영광이라며 웃었고, 민석이는 그에게 코드네임 "YM-5574"를 붙여줬어요.','창밖만 보는 사이 JC가 조용히 어깨에 기댔어요. 내리기 직전, 몰래 따라온 앵미에게 "YM-5574"라는 코드네임을 줬어요.'],
+n1_13:['하차벨을 부서져라 눌렀어요. 기사님이 놀라 급정거했고, 승객들이 민석이를 노려봤어요.','기사님이 웃으며 무임승차를 눈감아줬어요. 민석이는 고맙다는 말 대신 하차벨만 눌렀어요.','고개 숙여 인사하자 기사님이 사탕을 쥐여줬어요. "어디서든 잘 될 거다."'],
+b1:['부대장을 밀치고 교문을 나섰어요. 부대장은 뒷모습을 향해 경례했어요. 이제 이름은 "민써크"예요.','"학교 정보는 계속 보내." 부대장이 고개를 끄덕였어요. 학교엔 스파이를 남기고, 민써크의 시대가 열렸어요.','부대장 품에 안겨 잠시 흔들렸지만, 결국 교문을 나섰어요. 그날 밤 거울 앞에서 스스로를 "민써크"라 불렀어요.'],
+n2_0:['뒤처진 대원이 바닥에 메쳐졌어요. 남은 대원들 눈빛이 달라졌어요. 공포로 묶인 부대였어요.','대원들 훈련비로 새 장비를 샀어요. 대원들은 낡은 신발로 훈련을 계속했어요.','쉬엄쉬엄 하자 대원들이 좋아했어요. 하지만 부대의 실력은 제자리였어요.'],
+h2a:['다른 부대 대원 열 명을 힘으로 데려왔어요. 원래 부대장은 복수를 맹세했어요.','신입 대원 월급을 떼어 내 장비를 샀어요. 대원들 사이에 불만이 쌓이기 시작했어요.','혼자 사막을 달리며 훈련했어요. 부대는 없었지만 다리는 단단해졌어요.'],
+n2_1:['오아시스를 차지하던 부대가 민써크 일행에게 밀려났어요. 물은 얻었지만 적이 하나 늘었어요.','대원들 몫의 물을 혼자 마셨어요. 대원들은 목이 타들어 가며 민써크를 원망했어요.','장비를 다 주고 물을 샀어요. 목은 축였지만 다음 작전 장비가 없었어요.'],
+n2_5:['반대하던 신도들이 쫓겨났어요. 남은 신도들은 더 열광적으로 기도했어요.','기도 한 번에 헌금 한 번. 금고는 차올랐지만 "갱미교는 돈교"라는 말이 돌았어요.','신도들이 정한 기도법을 따르자 교주의 권위가 흔들렸어요.'],
+h2b:['적진 한가운데로 돌격해 깃발을 꺾었어요. 이 전투는 요르단의 전설이 됐어요.','대원들이 앞에서 싸우는 동안 후방에서 지휘만 했어요. 승리했지만 대원들 상처가 깊었어요.','백기를 들고 협상장에 들어갔어요. 전쟁은 멈췄지만 "민써크가 겁먹었다"는 소문이 돌았어요.'],
+n2_9:['민원인 집 앞에서 밤새 훈련을 했어요. 동네가 벌벌 떨었고, 민원은 더 이상 들어오지 않았어요.','민원인 이름으로 청구서를 보냈어요. 민원인은 황당해했고, 일은 법정까지 갔어요.','훈련장을 비우고 사과했어요. 대원들은 갈 곳을 잃고 흩어졌어요.'],
+h2c:['곰돌이를 낚아채 갱미로이드를 주입했어요. 꿈틀대던 곰돌이가 사람만 하게 커졌고, 자비 없는 눈빛의 조수가 탄생했어요. 이름은 아직 "아기곰돌이".','기념품으로 팔려고 주머니에 넣었는데, 갱미로이드 병이 새면서 곰돌이가 사람이 됐어요. 팔 수 없는 조수가 생겼어요.','강물에 놓아준 곰돌이가 물살을 거슬러 다시 돌아왔어요. 결국 갱미로이드를 주입했고, 아기곰돌이는 최강의 조수가 됐어요.'],
+n2_2:['갈라진 코를 꽉 눌러 붙였어요. 토니는 아파서 눈물을 찔끔 흘렸지만 코는 붙었어요.','코 수리비를 월급에서 떼자 토니가 시무룩해졌어요.','토니가 원하는 대로 코를 그냥 뒀어요. 토니는 갈라진 코를 개성이라 여기기로 했어요.'],
+n2_3:['우승팀 모래성이 발에 차여 무너졌어요. 해변 사람들이 야유했고, 휴가는 그날로 끝났어요.','베낀 아이디어로 우승했어요. 원래 팀이 항의했지만 증거는 파도에 쓸려갔어요.','대원들 짐을 들어주며 휴가를 보냈어요. 대원들이 처음으로 민써크에게 고맙다고 했어요.'],
+n2_7:['토니를 놀린 학생이 교문 앞에서 민써크를 보고 얼어붙었어요. 다음 날부터 아무도 토니를 놀리지 않았어요.','토니 입학 축하금을 민써크가 챙겼어요. 토니는 선물이 없다며 조금 서운해했어요.','멀리서 지켜본 토니 입학식. 토니는 혼자서도 의젓하게 교문을 들어갔어요.'],
+h2d:['해독하려던 사람들 계정이 줄줄이 정지됐어요. 사진은 더 신비로워졌어요.','사진에 몰린 관심으로 광고 제안이 쏟아졌어요. 돈은 벌었지만 "관종"이라는 말이 붙었어요.','사진을 지우고 사과문을 올렸어요. 사람들은 "뭐였는데?"라며 더 궁금해했어요.'],
+n2_6:['방송국에 쳐들어가자 토론회가 생방송 중에 중단됐어요. 그 장면이 더 화제가 됐어요.','가짜 힌트를 팔아 돈을 벌었어요. 전문가들은 그 힌트로 더 헷갈렸어요.','방송국에 사정해 토론이 중단됐어요. "민써크도 별거 없네"라는 반응이 나왔어요.'],
+h2e:['명단 속 사람들을 하나씩 찾아갔어요. 하야 요구는 사라졌지만, 사람들 마음속 공포는 커졌어요.','하야 조건으로 거액의 보상금을 받아냈어요. 자리는 지켰고 돈도 챙겼지만 신뢰는 잃었어요.','모든 자리에서 물러났어요. 민써크는 조용히 사라졌고, 버티기 작전이 시작됐어요.'],
+n2_10:['대원들이 시위대 앞줄을 밀어붙였어요. 시위는 해산됐지만 부상자 소식에 여론이 나빠졌어요.','시위대 대표가 돈봉투를 받고 해산을 선언했어요. 남은 시위대는 배신감에 치를 떨었어요.','무릎 꿇은 민써크를 본 시위대가 당황했어요. 시위는 끝났지만 대원들은 실망했어요.'],
+h2f:['형에게 주먹을 날리자 형이 다친 어깨를 붙잡고 쓰러졌어요. 형은 이를 악물며 일어나 "운전대라도 잡겠다"며 동생 밑으로 들어왔어요. 포르쉐 911 키를 넘겨주면서요.','형의 부상을 핑계로 형 자리를 차지했어요. 갈 곳 없어진 형은 결국 동생의 운전기사가 됐고, 포르쉐 911 키도 넘어왔어요.','형에게 라이벌 자리를 양보하자 형이 오히려 감동했어요. "동생아, 운전은 내가 할게." 포르쉐 911과 함께 형이 합류했어요.'],
+n2_4:['바통을 낚아채자 형이 쓴웃음을 지었어요. "그래, 이제 네 거다."','바통 경매가 시작됐어요. 형은 그 소식을 듣고 연락을 끊었어요.','바통을 거절하자 형이 바통을 꽉 쥐었어요. 형의 그림자 뒤에 서게 됐어요.'],
+h2g:['우주 훈련장 부지를 힘으로 차지했어요. 무중력 훈련이 시작됐지만 국제 사회가 주목하기 시작했어요.','대원들 월급을 깎아 훈련장을 지었어요. 훈련장은 완성됐지만 대원들 사기는 바닥이었어요.','우주 계획을 접었어요. 지구에서 훈련을 계속하며 기회를 기다렸어요.'],
+n2_8:['경쟁자가 무중력 공간 밖으로 둥둥 떠내려갔어요. 기록은 민써크 것이 됐어요.','남의 기록을 내 이름으로 올렸어요. 기록 보유자가 됐지만 진짜 주인은 이를 갈았어요.','대원들을 응원하는 사이, 대원 하나가 신기록을 세웠어요. 박수는 대원에게 쏟아졌어요.'],
+h2h:['리처드의 멱살을 잡았지만 리처드는 눈 하나 깜짝하지 않았어요. "토니를 잘 돌봐주시오." 그 배짱에 반해 협업을 맺었어요.','토니를 담보로 거래하자 리처드가 차갑게 웃었어요. 협업은 시작됐지만 리처드는 경계를 풀지 않았어요.','토니를 돌려주겠다고 하자 리처드가 고개를 저었어요. "토니는 당신 곁이 좋답니다." 리처드가 동료가 됐어요.'],
+b2:['포위망 한가운데로 돌격했어요. 아무도 민써크를 막지 못했고, 전설만 남기고 사라졌어요. 이제 힘을 숨길 때예요.','대원들이 포위망에 붙잡히는 사이 혼자 빠져나왔어요. 살아남았지만 부대는 흩어졌어요.','무기를 내려놓자 연합군이 당황했어요. 그 틈에 민써크는 조용히 사라졌어요.'],
+n3_0:['찾아온 기자가 문밖으로 날아갔어요. 잠적은 계속됐고, 소문은 더 무서워졌어요.','잠적 중에도 후원금이 들어왔어요. 팬들은 돈을 보내면서도 얼굴 한번 못 봤어요.','세상에 나와 사과했어요. 버티기 작전은 그렇게 끝났어요.'],
+h3a:['포마드 신사를 비웃은 사람이 골목에서 사라졌어요. 다음 날부터 아무도 머리 얘기를 하지 않았어요.','공짜 포마드 스타일로 미용실 홍보 모델이 됐어요. 원장은 손해였지만 갱미인썩은 신사가 됐어요.','뽀글머리로 돌아가자 친구들이 반겼어요. 하지만 힘을 숨기는 데는 실패했어요.'],
+n3_1:['인도 실험실 터를 뒤엎어 리처드의 기록을 찾아냈어요. 현지 경찰이 수상히 여기기 시작했어요.','리처드 정보를 팔아 연구비를 챙겼어요. 리처드는 누가 정보를 흘렸는지 알게 될 거예요.','리처드를 찾는 일을 포기했어요. 토니의 출생 비밀은 그대로 묻혔어요.'],
+h3b:['게임 출시를 반대하던 회사 회의실에 들어가자 반대 의견이 사라졌어요. GMIS GAMES 1 「인천」이 출시됐어요.','거나니 몫까지 수익을 챙겼어요. 게임은 대박이 났지만 거나니가 말없이 짐을 쌌어요.','출시를 미루자 거나니가 더 완벽하게 다듬었어요. 늦었지만 게임은 명작이 됐어요.'],
+n3_3:['경비원을 밀치고 들어갔다가 보안팀에 둘러싸였어요. 뉴욕 경찰서에서 하룻밤을 보냈어요.','VIP인 척하자 경비원이 문을 열어줬어요. 들어가 보니 그냥 직원 식당이었어요.','손을 들고 나오자 경비원이 길을 알려줬어요. 두 블록 차이였어요.'],
+n3_4:['경쟁사 광고판이 내려가고 GMIS 광고가 걸렸어요. 타임스퀘어가 술렁였지만 소송장이 날아왔어요.','광고비를 거나니 회사에 떠넘겼어요. 광고는 대박이었지만 거나니 회사는 휘청였어요.','광고를 포기하고 귀국했어요. 비행기 창밖으로 뉴욕 불빛이 멀어졌어요.'],
+n3_6:['출동한 경찰과 맞섰다가 진짜 수갑을 찼어요. 게임보다 현실이 더 어려웠어요.','경찰관들이 베타 키를 받고 돌아갔어요. 다음 날 경찰서 전체가 게임에 빠졌어요.','게임 중단을 약속하자 출시가 미뤄졌어요. 팬들이 항의 메일을 보내기 시작했어요.'],
+h3c:['혼자 조직 아지트에 들어가 우두머리를 끌고 나왔어요. 신도들이 열광했고, 갱미교가 폭발적으로 커졌어요.','조직과 보호비를 나눠 갖기로 했어요. 신도들은 아무것도 몰랐어요.','신도들 요청을 거절하고 숨었어요. 신도들이 하나둘 떠나기 시작했어요.'],
+n3_7:['제안하러 온 조직원이 바닥에 쓰러졌어요. 조직과의 전쟁이 시작됐어요.','동맹을 맺는 척하며 조직 돈을 빼돌렸어요. 들키는 건 시간문제예요.','조직 밑으로 들어갔어요. 신사의 자존심은 바닥에 떨어졌어요.'],
+h3d:['분리수거장 선생님에게 따지자 선생님이 얼어붙었어요. 토니의 무급 노동은 끝났어요.','토니가 분리수거장 일에 내 심부름까지 했어요. 토니의 지각은 더 심해졌어요.','토니에게 참으라고 했어요. 토니는 졸업할 때까지 분리수거장을 지켰어요.'],
+n3_2:['룸메이트가 겁에 질려 방을 옮겼어요. 토니는 혼자 넓은 방을 썼지만 친구가 없었어요.','토니 방 절반이 갱미인썩 짐으로 찼어요. 토니는 침대 끝에 웅크려 잤어요.','토니는 혼자 힘으로 기숙사 생활에 적응했어요. 룸메이트와 금세 친해졌어요.'],
+h3e:['옆방 유튜버 카메라가 바닥에 박살 났어요. 영상은 안 퍼졌지만 경찰이 왔어요.','노래 영상을 몰래 팔아 수익을 챙겼어요. JC는 자기 목소리가 왜 인터넷에 있는지 몰랐어요.','탬버린만 치자 JC가 신나게 노래했어요. 오랜만에 JC가 크게 웃었어요.'],
+n3_5:['교장실 문을 부수고 공사를 시작했어요. 여름방학 내내 부원중이 갈아엎어졌어요.','리모델링 예산을 부풀려 차액을 챙겼어요. 공사는 반쯤 하다 멈췄어요.','학교 측 반대에 공사를 포기했어요. 토니는 괜찮다고 했지만 아쉬워 보였어요.'],
+h3f:['투자자를 회의실에서 쫓아내고 게임 제작을 밀어붙였어요. GMIS GAMES 2 「ALLA & JC WORLD」가 완성됐어요.','JC 게임을 내 이름으로 출시했어요. 게임은 팔렸지만 JC는 크레딧에서 자기 이름을 찾지 못했어요.','JC에게 사과하고 게임 제작을 거절했어요. JC는 웃었지만 눈은 웃지 않았어요.'],
+h3g:['원액을 직접 주입하자 온몸이 불타는 듯했어요. 근육이 터질 듯 부풀었지만 리처드가 고개를 저었어요.','2세대 기술을 몰래 팔았어요. 돈은 들어왔지만 리처드가 이상한 낌새를 챘어요.','연구를 리처드에게 넘기자 2세대가 안전하게 완성됐어요. 공은 리처드에게 돌아갔어요.'],
+n3_8:['리처드 금고가 부서지고 세럼이 손에 들어왔어요. 리처드는 말없이 새 금고를 주문했어요.','수면 세럼으로 경쟁자를 재울 계획을 세웠어요. 리처드가 그 계획서를 우연히 봤어요.','리처드에게 맡기자 리처드가 "고맙소"라고만 했어요. 의심은 접었지만 불안은 남았어요.'],
+h3h:['토니를 "가브리엘"이라 부른 사람을 혼냈어요. 토니는 고마워하면서도 조금 무서워했어요. 결국 "토니 가브리엘"로 정리됐어요.','토니 먹방 수익이 갱미인썩 계좌로 들어갔어요. 토니는 피자만 먹고 돈은 구경도 못 했어요.','토니가 싫어하는 이름이 그대로 굳었어요. 토니는 "가브리엘"이 불릴 때마다 움찔했어요.'],
+h3i:['발매를 막는 사람들을 밀어내고 「PAIN AGAIN」을 공개했어요. 조회수가 폭발했어요.','토니 채널 수익을 전부 가져갔어요. 곡은 대박이 났지만 토니는 한 푼도 못 받았어요.','곡을 서랍에 넣었어요. 세상은 그 노래를 듣지 못했어요.'],
+b3:['경쟁자를 정면으로 쓰러뜨리자 갱미인썩의 명성이 정점에 올랐어요. 사람들은 이제 그를 "갱미"라 불러요.','동료들 돈까지 투자해 자금이 두 배가 됐어요. 갱미의 시대가 열렸지만 동료들 표정은 어두웠어요.','은퇴를 선언하자 세상이 놀랐어요. 하지만 사람들은 여전히 그를 "갱미"라 불렀어요.'],
+n4_0:['소문을 퍼뜨린 사람 사무실에 찾아가자 소문이 하루 만에 사라졌어요.','소문을 이용해 동정 후원금을 모았어요. 통장은 채워졌지만 "앵벌이"라는 말이 돌았어요.','소문을 인정하자 오히려 조용해졌어요. 저작권료는 정말로 줄고 있었어요.'],
+h4a:['악플러 사무실에 쳐들어가자 악플러가 공개 사과문을 올렸어요. 하지만 그 장면이 더 큰 논란이 됐어요.','악플을 이용한 노이즈 마케팅이 성공했어요. 음원 순위는 올랐지만 이미지는 바닥이었어요.','"맞는 말입니다." 댓글을 달자 악플러도 당황했어요. 퇴물이라는 말은 그대로 남았어요.'],
+n4_1:['먼저 주먹을 날렸는데 청년이 가볍게 피했어요. 한참 주먹을 주고받은 뒤 청년이 웃으며 합류했어요. 앵미인썩이 돌아왔어요.','쿠키값을 청년에게 내게 했는데, 청년은 그것도 기쁘다며 따라왔어요. 앵미인썩이 합류했어요.','청년이 거절하자 돌아섰어요. 그런데 청년이 쿠키 박스를 들고 뒤따라왔어요. 앵미인썩이 합류했어요.'],
+h4b:['언팔한 사람들을 찾아다니며 따지자 팔로워가 더 줄었어요. 하지만 남은 68명은 진짜 팬이었어요.','팔로워 10만을 돈으로 샀어요. 숫자는 늘었지만 댓글은 하나도 없었어요. 빨간 페라리 사진 하나로 겨우 체면을 세웠어요.','계정을 닫았어요. 갱미는 인터넷에서 조용히 사라졌어요.'],
+h4c:['김갱미 사무실에 쳐들어갔지만 김갱미는 이미 도망친 뒤였어요. 거나니가 남은 흔적으로 위치를 추적했어요.','김갱미 이름으로 대출을 받았어요. 빚은 김갱미에게 갔지만, 그 덕에 김갱미 추적 단서가 생겼어요.','이름을 포기하자 사람들이 진짜 갱미를 김갱미로 부르기 시작했어요.'],
+n4_2:['아라뱃길에서 김갱미 자전거를 걷어찼어요. 넘어진 김갱미의 위치가 확보됐어요.','김갱미 위치를 피해자들에게 팔았어요. 돈도 벌고 위치도 확보했어요.','보라매역에서 돌아섰어요. 김갱미는 유유히 아라뱃길을 달려 사라졌어요.'],
+h4d:['커피를 빼앗아 마시려는 순간 친구가 먼저 마셔버렸어요. 갑자기 28개 국어로 말하기 시작한 친구, 금융변호사의 탄생이에요. 재판용 마이바흐 S600도 준비했어요.','친구를 전용 변호사로 묶었어요. 갱미로이드 커피를 마신 친구는 28개 국어와 모든 법을 외웠어요. 마이바흐 S600을 내줬어요.','사과하며 해독제를 찾았지만 없었어요. 친구는 천재가 된 김에 금융변호사가 되기로 했어요. 마이바흐 S600이 생겼어요.'],
+h4e:['직접 김갱미를 끌고 왔어요. 김갱미는 진짜 갱미를 보자마자 무릎을 꿇었어요.','김갱미를 잡아 대역으로 부려먹었어요. 위험한 자리엔 늘 김갱미가 나갔어요.','합의하고 눈감아주자 김갱미가 감동해 스스로 갱미 밑으로 들어왔어요.'],
+n4_3:['냉동 캡슐 문이 닫혔어요. "춥습니다…" 김갱미의 반성은 1년간 얼어붙었어요.','김갱미가 번 보험 수당이 전부 갱미 계좌로 들어왔어요. 김갱미는 저택 집사가 됐어요.','풀어주자 김갱미가 고개 숙여 인사했어요. 그리고 다시는 갱미 행세를 하지 않았어요.'],
+h4f:['경쟁 쇼핑몰이 문을 닫았어요. 앵미인샵이 업계 1위가 됐고, 앵미에게 스팅어를 선물했어요.','매출이 갱미 계좌로 들어갔어요. 앵미는 시무룩했지만, 갱미가 스팅어 키를 던져주자 다시 웃었어요.','쇼핑몰을 앵미에게 넘겼어요. 앵미는 감동했고, 고맙다며 스팅어를 함께 타자고 했어요.'],
+h4g:['JYGC를 위협한 놈들 머리 위로 드론이 떨어졌어요. 비둘기 드론 보호망이 완성됐어요.','드론 개발비를 JYGC에게 청구했어요. 드론은 날았지만 JYGC는 씁쓸해했어요.','드론 계획을 접고 JYGC에게 사과했어요. JYGC는 괜찮다고 했지만, 보호망은 없었어요.'],
+n4_4:['찾아낸 기자들 카메라를 부쉈어요. 잠적은 지켜졌지만 기사는 더 험해졌어요.','잠적 중에도 광고 수익은 꼬박꼬박 들어왔어요. 사람들은 "숨어서 돈만 번다"고 비난했어요.','모든 연락을 끊었어요. 휴대폰 전원이 꺼진 채 한 해가 갔어요.'],
+h4h:['실종설을 퍼뜨린 유튜버를 찾아가자 영상이 바로 삭제됐어요.','실종설을 이용한 복귀 이벤트로 돈을 벌었어요. 팬들은 속았다며 분노했어요.','해명 없이 숨었어요. 실종설은 사실이 되어버렸어요.'],
+h4i:['테러 조직 아지트로 혼자 돌격해 토니를 구했어요. 토니는 갱미 품에서 펑펑 울었어요.','몸값 협상에서 내 몫부터 챙겼어요. 토니는 풀려났지만, 그 사실을 알고 마음을 닫았어요.','조직 요구를 전부 들어줬어요. 토니는 무사했지만 갱미의 재산 절반이 사라졌어요.'],
+n4_5:['매매단지 직원과 멱살잡이 끝에 시세를 올려 받았어요. 하지만 경찰이 출동했어요.','고스트를 비싸게 팔고 토니에겐 반납했다고 했어요. 토니는 끝까지 몰랐어요.','토니 대신 할부를 전부 갚았어요. 토니가 펑펑 울며 고마워했어요.'],
+n4_6:['매물 올린 사람 집 앞으로 찾아가자 매물이 바로 내려갔어요.','계약금만 받고 잠적했어요. 돈은 벌었지만 "사기꾼 갱미"라는 글이 올라왔어요.','매물을 그냥 두자 진짜로 팔려 버렸어요. 부가티가 사라졌어요.'],
+h4j:['악플러를 복싱 기계 앞으로 불렀어요. 악플러는 기계 점수를 보고 조용히 사라졌어요.','영상 조회수로 광고 수익을 챙겼어요. 앵미는 초보라는 놀림을 계속 받았어요.','앵미에게 영상을 내리게 했어요. 앵미는 아쉬워했지만 정체는 지켰어요.'],
+n4_7:['콘서트를 비웃은 래퍼 무대를 점거했어요. 관객들은 열광했고 그 래퍼는 사과했어요.','콘서트 수익을 혼자 챙겼어요. JYGC는 무대 뒤에서 말없이 짐을 쌌어요.','콘서트를 취소하자 팬들이 실망했어요. 재기는 다음으로 미뤄졌어요.'],
+b4:['배신자들을 한 명씩 찾아가자 다시는 아무도 등을 돌리지 않았어요. 남은 동료들이 갱미 곁으로 모였어요.','동료들 재산을 담보로 재기 자금을 만들었어요. 갱미는 다시 일어섰지만 동료들은 빚을 졌어요.','무릎 꿇고 빌자 동료들이 하나둘 돌아왔어요. 진짜 동료가 누구인지 알게 됐어요.'],
+n5_0:['선배 비커가 깨지자 실험실이 조용해졌어요. 맨 앞자리는 이제 킹갱미 자리예요.','조원 실험 결과를 내 이름으로 냈어요. A+를 받았지만 조원들은 등을 돌렸어요.','교수님 지시대로 조용히 배웠어요. 기초가 탄탄해졌지만 아무도 킹갱미를 알아보지 못했어요.'],
+h5a:['아직 김갱미라 부르는 사람들을 찾아다녔어요. 일주일 만에 모두가 "킹갱미"라 부르기 시작했어요.','개명 기념 굿즈가 불티나게 팔렸어요. 이름은 바뀌었고 통장도 불었어요.','김갱미라는 이름을 받아들였어요. 사칭범은 여전히 거리를 활보했어요.'],
+h5b:['뱃지 없는 사칭범들이 줄줄이 붙잡혔어요. 진짜 킹갱미가 누군지 모두가 알게 됐어요.','뱃지를 비싸게 팔았어요. 그런데 돈만 내면 누구나 킹갱미가 될 수 있게 됐어요.','뱃지 계획을 접자 사칭범이 더 늘었어요.'],
+n5_1:['부작용 경고를 무시하고 프로 모델을 출시했어요. 강해진 사람들과 함께 부작용 신고도 쏟아졌어요.','미니 모델을 비싸게 팔아 큰돈을 벌었어요. 효과는 비타민 수준이었어요.','연구진이 결정한 대로 안전한 모델이 나왔어요. 조용하지만 확실한 성공이었어요.'],
+h5c:['반대하던 이사들이 회의실에서 쫓겨났어요. 리처드가 지사장이 됐고, 킹갱미는 벤틀리를 선물했어요.','지사장 월급을 깎았지만 리처드는 개의치 않았어요. 벤틀리 한 대로 서운함을 달랬어요.','임명을 미루자 리처드가 먼저 찾아왔어요. "제가 하겠소." 벤틀리와 함께 지사장이 됐어요.'],
+n5_2:['위치를 캐던 사람들 계정이 해킹당했어요. 보안은 지켰지만 사이버수사대가 주목했어요.','위치 표시 협찬으로 광고비가 들어왔어요. 대신 드론 보안에 구멍이 생겼어요.','위치 표시를 지웠어요. 팬들은 킹갱미가 어디 있는지 다시 몰라졌어요.'],
+h5d:['사진 삭제를 요구한 과학자 연구실에 찾아갔어요. 과학자들은 더 이상 위치를 추적하지 않았어요.','사진을 독점 판매해 큰돈을 벌었어요. 사진이 퍼질수록 추적도 거세졌어요.','사진을 내리고 사과문을 올렸어요. 사람들은 "진짜 있던 거냐"며 더 궁금해했어요.'],
+h5e:['입학을 막던 교수 연구실 문이 부서졌어요. 입학은 했지만 학과 분위기가 얼어붙었어요.','교수진 연구 성과를 내 것으로 만들었어요. 논문은 나왔지만 교수들이 등을 돌렸어요.','입학을 포기하고 리처드에게 맡겼어요. 연구는 리처드 이름으로 나왔어요.'],
+n5_3:['채무자 집 문이 부서졌어요. 돈은 돌려받았지만 경찰이 찾아왔어요.','채무자 빚을 이자 세 배로 다시 팔았어요. 돈은 불었지만 안양에 원수가 생겼어요.','빚을 탕감하자 채무자가 펑펑 울었어요. 돈은 잃었지만 원수는 하나 줄었어요.'],
+h5f:['반대하던 의원들이 쫓겨났어요. 갱미법은 킹갱미 뜻대로 정해졌어요.','갱미법 1조는 "모든 수익은 킹갱미에게"가 됐어요. 왕국은 부유해졌지만 백성들은 불만이 쌓였어요.','의회가 정한 대로 "JYGC를 항상 안전하게 지킬 것"이 1조가 됐어요.'],
+n5_6:['예약을 안 받던 가게 앞에서 행패를 부리자 가게가 문을 열었어요. 회식은 했지만 분위기는 싸늘했어요.','회식비를 친구들에게 떠넘겼어요. 친구들은 웃으며 계산했지만 다음 회식엔 안 왔어요.','친구들이 고른 태국음식점으로 갔어요. 팟타이를 먹으며 오랜만에 실컷 웃었어요.'],
+h5g:['회식 중에 조직 사무실로 쳐들어가 빌린 돈을 받아냈어요. 회식은 축하 파티가 됐어요.','친구들 빚 문서를 사들였어요. 이제 친구들이 킹갱미에게 빚을 지게 됐어요.','조직에 사과하고 회식을 접었어요. JC는 실망한 표정으로 먼저 일어났어요.'],
+h5h:['리처드 금고를 부수고 리처드로이드를 빼앗았어요. 리처드와의 사이에 금이 갔어요.','리처드로이드를 경쟁 조직에 팔았어요. 큰돈을 벌었지만, 언제 자신에게 쓰일지 몰라요.','리처드에게 맡기고 믿었어요. 리처드가 "쓸 일 없게 하겠소"라며 금고를 잠갔어요.'],
+n5_4:['작업실을 노리던 해커 서버가 박살 났어요. 거나니가 엄지를 들었어요.','작업실 사진 유료 구독이 대박 났어요. 거나니는 수익이 어디 갔는지 물었어요.','사진을 비공개로 두자 거나니가 안도했어요. 작업실은 비밀로 남았어요.'],
+h5i:['드론이 경쟁 조직 구역을 봉쇄했어요. 인천 밤하늘이 킹갱미 드론으로 뒤덮였어요.','드론 보호 서비스를 유료로 팔았어요. 돈 낸 동네만 안전해졌어요.','드론을 철수하자 경찰이 인천을 맡았어요. 킹갱미의 영향력은 줄었어요.'],
+n5_5:['사각지대에 숨어 있던 놈들을 직접 찾아냈어요. 문학경기장 일대가 조용해졌어요.','사각지대 정보를 경쟁 조직에 팔았어요. 돈은 벌었지만 그 틈으로 적이 들어올 수 있게 됐어요.','사각지대를 그대로 두고 손을 뗐어요.'],
+n5_7:['협박받은 장인이 밤새 왕관을 만들었어요. 하루 만에 흑요석 왕관이 완성됐어요.','왕관에는 킹갱미 이름만 새겨졌어요. 동료들은 왕관을 보고 말이 없었어요.','동료들이 고른 JYGC 이니셜 왕관이 완성됐어요. 모두가 만족했어요.'],
+b5:['반대하는 자들을 모두 꺾고 흑요석 왕관을 썼어요. 지구의 왕, 킹갱미가 탄생했어요.','동료들을 밟고 혼자 왕좌에 올랐어요. 왕관은 무거웠고 곁에는 아무도 없었어요.','왕관을 내려놓고 동료들에게 무릎 꿇자, 동료들이 왕관을 다시 씌워줬어요. "JYGC - WE ARE FOREVER."']
+};
+const PLR5=[
+['방해하던 사람들이 끌려 나가자 집회장이 함성으로 가득 찼어요. 하지만 누군가 그 장면을 신고했어요.','헌금함이 슬쩍 가방으로 들어갔어요. 신도들은 아무것도 몰랐어요.','해산을 선언하자 신도들이 실망하며 흩어졌어요.'],
+['바닥에 메쳐진 사칭범이 정체를 털어놨어요. 구경꾼들이 영상을 찍었어요.','사칭범이 번 돈을 절반씩 나누기로 했어요. 사칭은 계속됐어요.','사칭범은 오늘도 갱미 이름으로 외상을 달았어요.'],
+['부서진 휴대폰 조각이 바닥에 흩어졌어요. 영상은 사라졌지만 기물 파손 신고가 들어왔어요.','영상을 팔아 꽤 벌었어요. 다만 영상 속 갱미 얼굴은 온 동네에 퍼졌어요.','사정하자 촬영자가 영상을 지웠어요. 대신 "갱미가 빌었다"는 소문이 돌았어요.'],
+['경찰을 밀치고 골목으로 사라졌어요. 수배 전단에 얼굴이 실렸어요.','동행에게 혐의를 떠넘기고 혼자 통과했어요. 동행은 경찰서로 끌려갔어요.','손을 들고 검문에 응했어요. 별일 없이 끝났지만 기록은 남았어요.'],
+['고양이를 괴롭히던 애들이 도망쳤어요. 고양이가 갱미 발치에 몸을 비볐어요.','고양이를 비싸게 분양했어요. 새 주인이 좋은 사람이길 바랄 뿐이에요.','지나친 뒤로 고양이 울음소리가 오래 따라왔어요.'],
+['맨손으로 비둘기를 낚아챘어요. 날개 안쪽에 작은 카메라가 달려 있었어요.','비둘기 드론을 경쟁 조직에 팔았어요. 그 조직이 이제 갱미를 감시해요.','감시를 받아들였어요. 어디를 가든 비둘기가 따라왔어요.'],
+['JC 주변을 서성이던 놈들이 혼쭐나서 도망쳤어요. JC는 아무것도 몰랐어요.','밥값은 JC가 냈어요. JC는 웃었지만 지갑을 보며 한숨을 쉬었어요.','숨어서 JC를 지켜만 봤어요. JC는 갱미가 있는 줄도 몰랐어요.'],
+['시비 건 놈들이 바닥에 눕자 구경꾼들이 흩어졌어요. 멀리서 사이렌이 울렸어요.','합의금을 두둑이 받아냈어요. 상대는 이를 갈았어요.','지갑을 내주자 놈들이 낄낄대며 떠났어요.'],
+['기자 카메라가 길바닥에 내동댕이쳐졌어요. 다음 날 그 장면이 1면에 실렸어요.','인터뷰 대가로 돈을 받았어요. 기사 제목은 "돈 받고 입 연 갱미"였어요.','시키는 대로 사과 인터뷰를 했어요. 기사는 갱미를 초라하게 그렸어요.'],
+['폭주족 우두머리가 자전거에서 끌려 내려왔어요. 폭주족이 갱미를 새 대장으로 불렀어요.','일부러 진 레이스에서 판돈을 챙겼어요. 폭주족은 갱미를 우습게 봤어요.','자전거를 빼앗기고 걸어서 집에 갔어요.'],
+['단속반 차량을 막아서자 단속이 멈췄어요. 노점상들이 고마워했지만 구청이 주목했어요.','노점상에게 보호비를 받기 시작했어요. 장사가 끝나면 갱미 몫부터 챙겼어요.','단속반을 도와 노점을 치웠어요. 노점 아주머니가 갱미를 원망스럽게 봤어요.'],
+['소포를 보낸 놈을 찾아가 직접 처리했어요. 다시는 소포가 오지 않았어요.','소포 안 물건을 팔아 치웠어요. 그런데 그게 경쟁 조직의 추적기였어요.','소포를 경찰에 넘겼어요. 경찰이 갱미를 참고인으로 불렀어요.'],
+['사기꾼 사무실이 뒤엎어졌어요. 돈은 돌려받았지만 사기꾼 패거리가 앙심을 품었어요.','친구 돈까지 넣은 투자가 대박 났어요. 친구에겐 원금만 돌려줬어요.','투자금을 날리고 손을 털었어요.'],
+['새치기한 팬이 끌려 나갔어요. 남은 팬들은 겁먹은 채 사인을 받았어요.','사인 한 장에 만 원. 줄은 짧아졌지만 지갑은 두둑해졌어요.','팬들에게 붙잡혀 새벽까지 사인을 했어요. 손목이 시큰거렸어요.'],
+['디스한 래퍼 작업실이 엉망이 됐어요. 래퍼는 사과 영상을 올렸어요.','디스 덕분에 앨범이 팔렸어요. 갱미는 디스한 래퍼에게 고맙다고 문자를 보냈어요.','사과 영상을 올리자 "갱미가 졌다"는 반응이 쏟아졌어요.'],
+['차를 길 한가운데 버리고 떠났어요. 뒤에서 경적이 끝없이 울렸어요.','지나가는 차를 세워 빼앗아 탔어요. 차 주인이 경찰에 신고했어요.','견인비를 내고 하루를 날렸어요.'],
+['대피소 자리를 힘으로 차지했어요. 비는 피했지만 사람들 눈총을 받았어요.','우산을 다섯 배 값에 팔았어요. 비가 그칠 때까지 장사가 잘됐어요.','처마 밖에서 비를 맞으며 기다렸어요. 온몸이 젖었어요.'],
+['해커 서버가 역으로 박살 났어요. 화면에 "GMIS WAS HERE"가 떴어요.','해킹으로 얻은 정보를 되팔았어요. 정보를 산 쪽이 더 위험한 조직이었어요.','해커가 요구한 돈을 보냈어요. 해커는 더 큰 돈을 요구하기 시작했어요.'],
+['꼬마를 노리던 불량배들이 쫓겨났어요. 꼬마가 갱미 다리를 꼭 안았어요.','꼬마에게 사인 값을 받았어요. 꼬마는 울면서 엄마에게 돌아갔어요.','꼬마 팬을 외면하고 지나갔어요. 꼬마는 끝까지 갱미 뒷모습을 바라봤어요.'],
+['장부를 숨긴 지부장이 끌려 나왔어요. 빈 돈이 다 드러났어요.','헌금 일부가 갱미 몫으로 빠졌어요. 장부는 더 엉망이 됐어요.','신도들 앞에서 무릎 꿇고 사과했어요. 끝까지 남은 신도들은 더 단단해졌어요.']
+];
+const NG5=[['상대가 생각보다 셌어요. 오히려 크게 당했고, 나쁜 소문만 퍼졌어요.','힘으로 밀어붙였지만 판이 뒤집혔어요. 다친 건 갱미 쪽이었어요.','덤빈 순간 후회했어요. 일은 더 커졌고, 주변 시선이 싸늘해졌어요.'],
+ ['잔꾀는 금방 들통났어요. 다들 차갑게 등을 돌렸어요.','챙기려던 이득은 날아가고 거짓말만 남았어요. 믿던 사람들까지 멀어졌어요.','계산이 틀렸어요. 얻은 것보다 잃은 게 훨씬 많았어요.'],
+ ['고개를 숙였지만 돌아온 건 비웃음뿐이었어요.','물러섰는데도 상황은 더 나빠졌어요. 자존심만 바닥에 떨어졌어요.','시키는 대로 했지만 아무도 고마워하지 않았어요. 오히려 만만하게 보기 시작했어요.']];
+const _xf5=xform;
+xform=function(c){
+ if(!c||c._x5)return c;_xf5(c);c._x5=1;
+ const raw=ALL[c.id],sd=idNum(c.id);
+ let RR=R5[c.id];if(!RR&&raw&&raw.kind==='place')RR=PLR5[raw.xi];
+ if(!RR&&raw&&raw.kind==='crew'){const n=CREW[raw.crewk].n;RR=[`방해하던 놈들을 쓸어버리고 임무를 끝냈어요. ${n}이(가) 놀란 눈으로 지켜봤어요.`,`임무는 끝났고 공은 갱미가 챙겼어요. ${n}은(는) 뒷수습을 하며 한숨을 쉬었어요.`,`임무를 포기하고 ${n}에게 사과했어요. ${n}은(는) 괜찮다고 했지만 실망한 눈치였어요.`]}
+ if(!RR&&raw&&raw.kind==='rnd'){RR=['실험이 강행됐어요. 결과는 놀라웠지만 연구실은 반쯤 날아갔어요.','실험 성과를 갱미 이름으로 올렸어요. 연구원들이 수군거렸어요.','실험을 멈췄어요. 연구실은 무사했지만 아무것도 얻지 못했어요.']}
+ c.ch.forEach((ch,i)=>{if(!ch.ok)return;if(RR)ch.ok.r=RR[i];ch.ok.canon='';ch.ng.r=NG5[i][Math.floor(hash(sd+i*3)*3)]});
+ return c;
+};
+
+
+const CS=1.75;const _chB=chibi;chibi=function(x,y,o,bob,dir){if(g.canvas!==lo)return _chB(x,y,o,bob,dir);g.save();g.translate(x,y);g.scale(CS,CS);g.translate(-x,-y);_chB(x,y,o,bob,dir);g.restore()};
+const _lbP=LB.push.bind(LB);
+function npl(){if(!S)return;const lv=Math.floor((S.s+S.i+S.f+S.l)/40)+1;$('#npl').innerHTML=`[Lv.${lv}] ${ERAS[S.era].n}<i><b style="width:${clamp(S.s,0,100)}%"></b></i>`}
+const _ua5=updateAll;updateAll=function(fl){_ua5(fl);npl()};
+
+resize();requestAnimationFrame(loop);
+titleScreen();
+window.__kgm={HC,tw(a,b,bg){TW={time:a,weather:b};SC.bg=bg},TOTAL,CNT,get S(){return S},get CUR(){return CUR},prob};
+
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
