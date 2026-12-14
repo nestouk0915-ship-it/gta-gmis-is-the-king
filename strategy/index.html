@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>GMIS is the King — 전략 에디션</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#090d16">
+<style>
+:root {
+  --navy: #122452;
+  --panel: rgba(13, 19, 34, 0.92);
+  --border: #2a3a63;
+  --gold: #f2c94c;
+  --gold-d: #b88b22;
+  --emerald: #38c172;
+  --danger: #e53935;
+  --amber: #f59e0b;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  overflow: hidden; background: #090d16; color: #fff;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+.hidden { display: none !important; }
+
+.viewport { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+#worldCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Landscape Strategy HUD (iPhone 15 Pro optimized) */
+.hud-top {
+  position: absolute; top: env(safe-area-inset-top, 6px);
+  left: max(10px, env(safe-area-inset-left, 10px));
+  right: max(10px, env(safe-area-inset-right, 10px));
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 8px; z-index: 20; pointer-events: none;
+}
+.hud-card {
+  background: var(--panel); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 6px 10px; pointer-events: auto;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.sector-strip {
+  display: flex; gap: 4px; margin-bottom: 4px;
+}
+.sec-pill {
+  font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+  background: #1b2744; color: #94a3b8; border: 1px solid #2e406e;
+}
+.sec-pill.done { background: rgba(56,193,114,0.2); color: #86efac; border-color: var(--emerald); }
+.sec-pill.active { background: rgba(242,201,76,0.22); color: var(--gold); border-color: var(--gold); }
+
+.hud-title { font-size: 14px; font-weight: 900; color: var(--gold); }
+.hud-sub { font-size: 11px; color: #cbd5e1; }
+
+.res-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.res-chip {
+  background: #18233d; border: 1px solid #2b3c66; border-radius: 6px;
+  padding: 3px 7px; font-size: 11px; display: flex; gap: 4px; align-items: center;
+}
+.res-chip b { color: var(--gold); }
+.res-chip.warn b { color: var(--danger); }
+
+/* Right Strategy Command Panel */
+.cmd-panel {
+  position: absolute; top: 86px; bottom: max(10px, env(safe-area-inset-bottom, 10px));
+  right: max(10px, env(safe-area-inset-right, 10px));
+  width: min(390px, 46vw);
+  background: var(--panel); border: 1.5px solid var(--gold-d);
+  border-radius: 12px; z-index: 20; display: flex; flex-direction: column;
+  overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+.cmd-head {
+  padding: 8px 12px; background: rgba(0,0,0,0.35); border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; font-weight: 800; color: var(--gold);
+}
+.cmd-body {
+  padding: 10px 12px; overflow-y: auto; flex: 1;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.mission-title { font-size: 15px; font-weight: 900; color: #fff; margin: 0; }
+.mission-desc { font-size: 12px; line-height: 1.55; color: #dbeafe; margin: 0; }
+.phase-badge {
+  display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px;
+  border-radius: 999px; background: rgba(242,201,76,0.18); color: var(--gold);
+  border: 1px solid var(--gold-d);
+}
+.tactic-btn {
+  text-align: left; background: #192440; border: 1.5px solid #304473;
+  color: #fff; padding: 8px 10px; border-radius: 8px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.tactic-btn:hover { border-color: var(--gold); background: #213054; }
+.tactic-btn b { font-size: 12px; color: var(--gold); }
+.tactic-btn span { font-size: 11px; color: #cbd5e1; }
+
+.alert-box {
+  padding: 8px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; line-height: 1.45;
+}
+.alert-box.fail { background: rgba(245,158,11,0.18); border: 1px solid var(--amber); color: #fde68a; }
+.alert-box.ok { background: rgba(56,193,114,0.16); border: 1px solid var(--emerald); color: #bbf7d0; }
+
+/* Left Bottom Tactical Dock */
+.left-dock {
+  position: absolute; bottom: max(10px, env(safe-area-inset-bottom, 10px));
+  left: max(10px, env(safe-area-inset-left, 10px));
+  display: flex; flex-direction: column; gap: 6px; z-index: 20;
+}
+.dock-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-sm {
+  background: var(--panel); border: 1px solid var(--border); color: #fff;
+  padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700;
+}
+.btn-sm:hover { border-color: var(--gold); color: var(--gold); }
+.btn-gold {
+  background: linear-gradient(180deg, #f9d86c, #dca72b);
+  color: #111; font-weight: 900; padding: 8px 14px; border-radius: 8px; font-size: 12px;
+}
+
+/* Minigame Mini-Widget inside Command Panel */
+.mg-box {
+  background: #0d1322; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.bar-track {
+  width: 100%; height: 18px; background: #1c253d; border-radius: 999px;
+  position: relative; overflow: hidden; border: 1px solid #32436e;
+}
+.bar-zone { position: absolute; top: 0; bottom: 0; background: rgba(56,193,114,0.38); border-left: 2px solid var(--emerald); border-right: 2px solid var(--emerald); }
+.bar-cur { position: absolute; top: 0; bottom: 0; width: 5px; background: var(--gold); }
+
+/* Title & Modals */
+.title-overlay {
+  position: absolute; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(8,12,24,0.36);
+}
+.gta-sign {
+  background: linear-gradient(180deg, #1b3679, #10214e);
+  border: 5px solid #fff; border-radius: 22px;
+  box-shadow: 0 0 0 3px #14285c, 0 18px 40px rgba(0,0,0,0.65);
+  padding: 12px 38px 14px; text-align: center;
+  outline: 3px solid var(--gold); outline-offset: -10px; margin-bottom: 14px;
+}
+.gta-sign h1 { margin: 0; font-size: clamp(28px, 5vw, 48px); font-weight: 900; font-family: Impact, sans-serif; }
+.gta-sign .sub { font-size: clamp(16px, 2.8vw, 24px); font-weight: 900; color: var(--gold); font-family: Georgia, serif; }
+.pill-gold {
+  background: linear-gradient(180deg, #f9d86c, #dca72b); color: #111;
+  font-weight: 900; font-size: 14px; padding: 10px 24px; border-radius: 999px; border: 2.5px solid #111;
+}
+.pill-dark {
+  background: rgba(15,23,42,0.92); color: #fff; font-weight: 800; font-size: 13px;
+  padding: 10px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.7);
+}
+.pill-dark:disabled { opacity: 0.45; cursor: not-allowed; }
+.title-footer {
+  position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.75);
+  padding: 6px 12px; text-align: center; font-size: 11px; color: #cbd5e1;
+}
+
+.modal-bg {
+  position: absolute; inset: 0; z-index: 80; background: rgba(5,8,16,0.86);
+  display: flex; align-items: center; justify-content: center; padding: 12px;
+}
+.modal-box {
+  background: #131c31; border: 2px solid var(--gold); border-radius: 14px;
+  width: 100%; max-width: 720px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-head {
+  padding: 10px 16px; background: #0d1424; border-bottom: 1px solid #263354;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-head h2 { margin: 0; font-size: 16px; color: var(--gold); }
+.modal-body { padding: 14px 16px; overflow-y: auto; font-size: 12.5px; line-height: 1.55; }
+.modal-foot { padding: 8px 16px; background: #0d1424; border-top: 1px solid #263354; display: flex; justify-content: flex-end; gap: 8px; }
+.map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.map-card { background: #1a2642; border: 2px solid #2f416d; border-radius: 10px; padding: 9px; text-align: left; color: #fff; }
+.map-card.unlocked { border-color: var(--gold); cursor: pointer; }
+.map-card.locked { opacity: 0.45; cursor: not-allowed; }
+.map-card h4 { margin: 0 0 3px; font-size: 13px; color: var(--gold); }
+.map-card p { margin: 0; font-size: 10.5px; color: #cbd5e1; }
+.rotate { display: none; margin-top: 14px; font-size: 13px; color: var(--gold); }
+@media (orientation: portrait) {
+  .rotate { display: block; }
+  .cmd-panel { left: 10px; width: auto; top: 46%; }
+  .hud-top { flex-direction: column; }
+  .left-dock { bottom: 55%; }
+  .map-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="viewport">
+  <canvas id="worldCanvas"></canvas>
+
+  <!-- Top Strategy HUD -->
+  <div class="hud-top hidden" id="hudTop">
+    <div class="hud-card">
+      <div class="sector-strip" id="sectorStrip"></div>
+      <div class="hud-title" id="hudMapName">CH.1 흑인민석이 · 제1구역</div>
+      <div class="hud-sub" id="hudMissionMeta">미션 1/30 · 예상 잔여 ~60분 · 점령률 0%</div>
+    </div>
+
+    <div class="hud-card">
+      <div class="res-row">
+        <div class="res-chip"><span>자금</span><b id="stMoney">₩200,000</b></div>
+        <div class="res-chip"><span>전투력</span><b id="stPower">15</b></div>
+        <div class="res-chip"><span>지능</span><b id="stIntel">12</b></div>
+        <div class="res-chip"><span>세력</span><b id="stInf">10</b></div>
+        <div class="res-chip" id="chipWanted"><span>수배</span><b id="stWanted">0★</b></div>
+        <button class="btn-sm" id="btnPause">||</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Bottom Tactical Dock -->
+  <div class="left-dock hidden" id="leftDock">
+    <div class="hud-card" style="padding:7px 10px;">
+      <div style="font-size:11px; color:var(--gold); font-weight:800; margin-bottom:4px;">거점 인프라 &amp; 부대 현황</div>
+      <div style="font-size:11px; color:#cbd5e1;" id="dockStatus">아지트 Lv.1 · 드론 0대 · 변호사 미선임</div>
+    </div>
+    <div class="dock-row">
+      <button class="btn-sm" id="btnBaseBuild">🏗️ 거점 투자</button>
+      <button class="btn-sm" id="btnAgents">👥 동료</button>
+      <button class="btn-sm" id="btnGarage">🚗 차량</button>
+      <button class="btn-sm" id="btnAutoSkip">스킵: OFF</button>
+    </div>
+  </div>
+
+  <!-- Right Strategy Command Panel -->
+  <aside class="cmd-panel hidden" id="cmdPanel">
+    <div class="cmd-head">
+      <span id="cmdHeader">작전 지휘실 · 1/30</span>
+      <span id="cmdPhaseLabel" class="phase-badge">PHASE 1: 전술 편성</span>
+    </div>
+    <div class="cmd-body" id="cmdBody"></div>
+  </aside>
+
+  <!-- Title Overlay -->
+  <div class="title-overlay" id="titleOverlay">
+    <div class="gta-sign">
+      <h1>GMIS</h1>
+      <div class="sub">is the King · STRATEGY</div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+      <button class="pill-gold" id="btnNewGame">▶ 새 전략 캠페인</button>
+      <button class="pill-dark" id="btnContinue" disabled>이어하기</button>
+      <button class="pill-dark" id="btnMaps">맵 선택 (6장 × 30미션)</button>
+      <button class="pill-dark" id="btnDev">개발자 정보</button>
+    </div>
+    <div class="rotate">📱 폰을 가로로 돌려주세요</div>
+    <div class="title-footer">아이폰 15 프로 가로 모드 전략 게임 · 맵당 30미션(1시간+ 캠페인) · 현재 맵 클리어 시 다음 맵 해금</div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-bg hidden" id="modalBg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modalTitle">안내</h2>
+        <button class="pill-dark" style="padding:4px 10px; font-size:11px;" id="modalCloseX">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot">
+        <button class="pill-gold" style="padding:6px 16px; font-size:12px;" id="modalCloseBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const SAVE_KEY = 'gmis_strategy_web_v1';
+
+  const ASSET_URLS = { building: 'assets/building.webp', water: 'assets/water.webp', car: 'assets/car.webp', tree: 'assets/tree.webp' };
+
+  const sprites = {};
+  Object.entries(ASSET_URLS).forEach(([k, url]) => {
+    const img = new Image();
+    img.onload = () => { sprites[k] = img; };
+    img.src = url;
+  });
+
+  // 6 Maps (갱미 이름별 맵) × 30 Strategic Missions (5 Sectors × 6 Missions)
+  const MAPS = [
+ {
+  "id": 1,
+  "name": "꼬마 갱미",
+  "sub": "햇살 어린이집 → 바다 건너 뒷골목 → 달빛중 입학식",
+  "skyTop": "#264b8c",
+  "skyBot": "#f5b971",
+  "waterX": 1100,
+  "sectors": [
+   "햇살 어린이집",
+   "낯선 뒷골목",
+   "훈련 캠프",
+   "대군 방어전",
+   "달빛중 입학식"
+  ],
+  "missions": [
+   "낮잠 시간 몰래 정찰",
+   "간식 창고 동선 파악",
+   "베개 방패 제작",
+   "왕게임 규칙 선포",
+   "놀이터 점령",
+   "이사 트럭 타고 바다 건너기",
+   "뒷골목 아지트 확보",
+   "동네 라이벌 팀 탐색",
+   "후라이팬·콩알탄 수집",
+   "장난감 바주카 시제품",
+   "우리 골목 수호선",
+   "동네 영향력 확장",
+   "특별 훈련 캠프 입소",
+   "캠프 대장과 팔씨름",
+   "교관 순찰 피하기",
+   "운동장 집결령",
+   "야간 탈출 루트 설계",
+   "고향 방송 보고 귀국 결심",
+   "귀국 정보 조사",
+   "용병단 침공 첩보",
+   "10만 대군 보급로 차단",
+   "최전선 돌파",
+   "용병 부대장 영입",
+   "전세기 귀국 작전",
+   "새 교복 맞추기",
+   "JC 첫 접선",
+   "삐삐 스카우트 관찰",
+   "입학식 환영 행사",
+   "레이저 포인터 차단",
+   "해커 너구리 연동·입학 완료"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "전학생 갱미",
+  "sub": "달빛중 · 언덕동 · 냇가동 · 새봄병원 · 7번 버스",
+  "skyTop": "#1e3a8a",
+  "skyBot": "#93c5fd",
+  "waterX": 1400,
+  "sectors": [
+   "달빛중 교실",
+   "방과후 작전",
+   "과학실 역설계",
+   "동네 MTB 순찰",
+   "자퇴와 각성"
+  ],
+  "missions": [
+   "새 활동명 선포",
+   "뒷자리 까마귀 견제",
+   "임시반장 여론전",
+   "창환 반장선거 지원",
+   "압도적 당선·JC 결속",
+   "중국어 과외 개설",
+   "동아리 도우미 배치",
+   "삐삐 의상 소동 수습",
+   "비빔밥 챌린지",
+   "방과후 포스터 제작",
+   "교내 정보망 구축",
+   "파벌 화해 중재",
+   "고무동력기 재료 확보",
+   "추락 각도 시뮬레이션",
+   "과학대회 실전 비행",
+   "과학대회 판정 뒤집기",
+   "과학 선생님 부임 환영",
+   "과학실 연구 거점화",
+   "MTB 정비·개조",
+   "공원 야간 순찰",
+   "언덕동~냇가동 보급선",
+   "우진·너구리 합류",
+   "새봄병원 건강검진",
+   "비밀 간식 레시피 은폐",
+   "편의점 앞 긴급 통화",
+   "집안 사정 해결",
+   "자퇴 선언·세력 결집",
+   "교문 앞 작별 포옹",
+   "마지막 7번 버스",
+   "해커의 두뇌 음료와 아아"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "군단장 갱미",
+  "sub": "사막 전선 ↔ 동네 훈련장 ↔ 해변 도시",
+  "skyTop": "#451a03",
+  "skyBot": "#d97706",
+  "waterX": 850,
+  "sectors": [
+   "갱미단 창설",
+   "사막 전선",
+   "호랑 사범 훈련",
+   "SNS 심리전",
+   "학교 잠복"
+  ],
+  "missions": [
+   "군단장 개명 선포",
+   "갱미단 조직화",
+   "특수 대원 모집",
+   "사막 보급로 확보",
+   "전선 교두보 구축",
+   "사막 거점 일제 제압",
+   "강가 정찰 휴식",
+   "강에 빠진 두두 구조",
+   "갱미로이드 1호 충전",
+   "두두 전투력 테스트",
+   "두두 지점토 코 수리",
+   "조수 임명·작전 편성",
+   "호랑 사범 조우",
+   "지휘권 협상",
+   "국제 훈련장 건립",
+   "탈골 대원 응급 대응",
+   "창고 유산 회수",
+   "보라색 바통 보관",
+   "암호 사진 업로드",
+   "9시 56분 정보 교란",
+   "분석가들의 추적 차단",
+   "해변 도시 여론전",
+   "하야 요구 진압",
+   "버티기 잠수 작전",
+   "브이 셀카 심리전",
+   "두두 기초교육 배치",
+   "삐삐 동아리 스파이 투입",
+   "두두 지각 추적",
+   "분리수거장 비리 적발",
+   "학교 대개편 계획"
+  ]
+ },
+ {
+  "id": 4,
+  "name": "갱미인썩",
+  "sub": "부평 · 외국어고 · 뉴욕 · 비밀 연구실",
+  "skyTop": "#1e1b4b",
+  "skyBot": "#6366f1",
+  "waterX": 1650,
+  "sectors": [
+   "포마드 복귀",
+   "올빼미 영입",
+   "GMIS GAMES",
+   "JYGC 완전체",
+   "학교 대개편"
+  ],
+  "missions": [
+   "포마드 신사 복귀 선언",
+   "거리 대청소 작전",
+   "단원 10만 달성",
+   "첫 스틸컷 공개",
+   "창조주 추적 최면술",
+   "비밀 연구실 좌표 확보",
+   "두두로이드 기록 열람",
+   "아기곰 해독제 분석",
+   "올빼미 박사 협업 제안",
+   "너구리 서버 비공개 처리",
+   "올빼미 지부장 임명",
+   "수상한 세럼 감지",
+   "JC와 노래방",
+   "흑소울 100점 리듬 제압",
+   "GMIS GAMES 1 개발",
+   "테스트 장비 압수 소동",
+   "VIP 초청장 배포",
+   "GMIS GAMES 2 (JC WORLD) 출시",
+   "두두 피자 먹방",
+   "JYGC 4인 완전체 결성",
+   "망한 뮤비 재촬영",
+   "두두 기숙사 입주",
+   "공항 출입 소동 수습",
+   "갱미법 공부의 공포",
+   "전학 간 동료 배웅",
+   "여름방학 학교 진입",
+   "교장실 리모델링",
+   "분리수거장 보존",
+   "급식실 훈련장 개조",
+   "위키 문서 새 단장"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "갱미",
+  "sub": "놀이공원 섬 · 한강 · 대저택 · 해외 구출",
+  "skyTop": "#0f172a",
+  "skyBot": "#334155",
+  "waterX": 1200,
+  "sectors": [
+   "저작권 방어",
+   "섬 놀이공원",
+   "가짜 갱미 사칭",
+   "강변 라이딩",
+   "두두 구출"
+  ],
+  "missions": [
+   "Pain Again 저작권 방어",
+   "커뮤니티 여론 반전",
+   "헛소문 일축",
+   "복싱 기계 점수 영상",
+   "쿠키 유인 스카우트",
+   "삐삐 편집숍 런칭",
+   "2세대 대원 계획",
+   "말(馬) 선발대 파견",
+   "자산관리 첩보 입수",
+   "광고 정보 조작 적발",
+   "사칭 피해 파악",
+   "사칭범 유인 라이딩",
+   "강변 집합 지휘",
+   "자전거 도로 페이스 조절",
+   "뱃길 체력 연기 간파",
+   "사칭 증거 확보",
+   "신용 하락 긴급 방어",
+   "사칭 계정 역추적",
+   "생포팀 투입",
+   "사칭범 신고·인계",
+   "편집숍 장부 정리",
+   "전략적 잠적",
+   "중고 장터 매물 등록",
+   "옥상 캠핑·두두 개명",
+   "럭셔리 세단 정리",
+   "두두 연락 두절 첩보",
+   "암호명 전환",
+   "삐삐 잠입 작전",
+   "두두 무사 구출",
+   "차고지 스포츠카 정비"
+  ]
+ },
+ {
+  "id": 6,
+  "name": "킹갱미",
+  "sub": "바이오 학과 · 경기장 · 번화가 · 태양열 발전소",
+  "skyTop": "#090d16",
+  "skyBot": "#78350f",
+  "waterX": 1500,
+  "sectors": [
+   "킹갱미 선포",
+   "바이오 3세대",
+   "드론 제국",
+   "태양열 위기",
+   "지구의 왕"
+  ],
+  "missions": [
+   "혼란 종식 선언",
+   "킹갱미 활동명 선포",
+   "검색어 일괄 교체",
+   "전자칩 뱃지 설계",
+   "올빼미에게 뱃지 지급",
+   "전 세계 프리패스 확보",
+   "바이오학과 등록",
+   "갱미로이드 3세대 완성",
+   "에어·미니 테스트",
+   "사범과의 다툼·화해",
+   "비둘기 드론 배치",
+   "고양이 드론 양산",
+   "경기장 거점 드론 설치",
+   "전철역 레이더망 연결",
+   "투톤 드론 출격",
+   "삐삐와 위치 공유 점검",
+   "보안 방화벽 유지",
+   "식당가 미스터리 추적",
+   "동네 정모 지원",
+   "너구리 해킹 직강",
+   "반삭 스타일 복귀",
+   "발전소 사진 유출 대응",
+   "놀란 여론 진정",
+   "발전소 좌표 은폐",
+   "미수금 사건 정리",
+   "변론 준비",
+   "마이바흐 타고 법정 출두",
+   "갱미법 1조 5항 무죄",
+   "10주년 회식",
+   "지하 작업실 공개·지구의 왕"
+  ]
+ }
+];
+
+  let state = {
+    unlockedMap: 1, currentMap: 1, missionIdx: 0, phase: 1, // phase 1: 전술 편성, 2: 현장 실행(미니게임), 3: 결과/후속
+    money: 200000, power: 15, intel: 12, inf: 10, wanted: 0,
+    baseLv: 1, drones: 0, lawyer: false, autoSkip: false,
+    lastOutcome: 'start', selectedTactic: null,
+    clearedMaps: {}, vehicles: ['mtb'], logs: []
+  };
+
+  let activeTimer = null, animId = null;
+  const EXTRA = () => ({ stats: { win: 0, fail: 0, defWin: 0, defFail: 0 }, progress: {}, defend: 0, car: 'mtb' });
+  Object.assign(state, EXTRA());
+  function switchMap(id) {
+    if (id === state.currentMap) return;
+    state.progress[state.currentMap] = { missionIdx: state.missionIdx, phase: state.phase, selectedTactic: state.selectedTactic, defend: state.defend };
+    Object.assign(state, { missionIdx: 0, phase: 1, selectedTactic: null, defend: 0 }, state.progress[id]);
+    state.currentMap = id;
+  }
+
+  function saveState() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function loadState() { try { const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+
+  function clearMg() {
+    if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+  }
+
+  function updateHUD() {
+    const m = MAPS[state.currentMap - 1];
+    const secIdx = Math.floor(state.missionIdx / 6);
+    const remMin = Math.max(2, (30 - state.missionIdx) * 2);
+    const pct = Math.round((state.missionIdx / 30) * 100);
+
+    document.getElementById('sectorStrip').innerHTML = m.sectors.map((s, i) => {
+      const cls = i < secIdx ? 'done' : (i === secIdx ? 'active' : '');
+      return `<span class="sec-pill ${cls}">${i + 1}구역: ${s}</span>`;
+    }).join('');
+
+    document.getElementById('hudMapName').textContent = `CH.${m.id} ${m.name} · ${m.sectors[secIdx]}`;
+    document.getElementById('hudMissionMeta').textContent = `미션 ${state.missionIdx + 1}/30 · 예상 잔여 ~${remMin}분 · 점령률 ${pct}%`;
+    document.getElementById('stMoney').textContent = `₩${state.money.toLocaleString()}`;
+    document.getElementById('stPower').textContent = state.power;
+    document.getElementById('stIntel').textContent = state.intel;
+    document.getElementById('stInf').textContent = state.inf;
+    document.getElementById('stWanted').textContent = `${state.wanted}★`;
+    document.getElementById('chipWanted').classList.toggle('warn', state.wanted >= 3);
+    document.getElementById('dockStatus').textContent = `아지트 Lv.${state.baseLv} · 드론 ${state.drones}대 · ${state.lawyer ? '부엉 변호사 선임됨' : '변호사 미선임'}`;
+    document.getElementById('btnAutoSkip').textContent = `스킵: ${state.autoSkip ? 'ON' : 'OFF'}`;
+  }
+
+  function renderCommandPanel(bannerHtml = '') {
+    clearMg();
+    const m = MAPS[state.currentMap - 1];
+    const title = m.missions[state.missionIdx];
+    const secIdx = Math.floor(state.missionIdx / 6);
+    const body = document.getElementById('cmdBody');
+    if (state.defend) { document.getElementById('cmdHeader').textContent = `작전 지휘실 · ${state.defend}구역`; renderDefense(bannerHtml); return; }
+
+    document.getElementById('cmdHeader').textContent = `작전 지휘실 · 미션 ${state.missionIdx + 1}/30`;
+
+    if (state.phase === 1) {
+      document.getElementById('cmdPhaseLabel').textContent = 'PHASE 1: 전략 편성';
+      const tactics = state.lastOutcome === 'fail' ? [
+        { id: 'recover', name: '우회 수습 전술 (안정형)', desc: '이전 실패 리스크를 줄이고 너구리 정보망으로 우회 돌파', mg: 'bar', cost: 20000, rew: 120000, dp: 3, di: 6, dw: -1 },
+        { id: 'force', name: '전면 압박 전술 (강공형)', desc: '보유 전투력과 차량 화력을 집중해 강제 점령', mg: 'seq', cost: 40000, rew: 180000, dp: 7, di: 2, dw: 1 },
+        { id: 'legal', name: '협상·규합 (지략형)', desc: '자금을 투입해 구역 내 세력 규합 및 합법적 장악', mg: 'slider', cost: 50000, rew: 150000, dp: 2, di: 8, dw: -1 }
+      ] : [
+        { id: 'blitz', name: '신속 기동 타격 (공격형)', desc: '선제 기동으로 적 거점을 단숨에 제압', mg: 'seq', cost: 30000, rew: 160000, dp: 6, di: 2, dw: 1 },
+        { id: 'intel', name: '너구리 해킹 · 드론 정찰 (지능형)', desc: '은밀하게 시스템과 보급선을 장악', mg: 'bar', cost: 25000, rew: 140000, dp: 2, di: 7, dw: 0 },
+        { id: 'alliance', name: 'JYGC 합동 작전 (세력형)', desc: '동료들과 연계해 구역 영향력을 극대화', mg: 'slider', cost: 35000, rew: 150000, dp: 4, di: 4, dw: 0 }
+      ];
+
+      body.innerHTML = `
+        ${bannerHtml}
+        <h3 class="mission-title">[${m.sectors[secIdx]}] ${title}</h3>
+        <p class="mission-desc">구역 전략 목표를 달성하기 위해 이번 턴의 부대 전술을 편성하세요. (실패 시 자동으로 대체 전술로 전환되어 전개됩니다.)</p>
+        ${tactics.map((t, i) => `
+          <button class="tactic-btn" data-idx="${i}">
+            <b>${i + 1}. ${t.name}</b>
+            <span>${t.desc} (작전비 ₩${t.cost.toLocaleString()})</span>
+          </button>
+        `).join('')}
+      `;
+
+      body.querySelectorAll('.tactic-btn').forEach(btn => {
+        btn.onclick = () => {
+          const t = tactics[+btn.dataset.idx];
+          state.selectedTactic = { t, alts: tactics };
+          state.money = Math.max(0, state.money - t.cost);
+          state.phase = 2;
+          saveState();
+          renderCommandPanel();
+        };
+      });
+    } else if (state.phase === 2) {
+      document.getElementById('cmdPhaseLabel').textContent = 'PHASE 2: 현장 지휘';
+      const { t } = state.selectedTactic;
+      if (state.autoSkip) {
+        const ok = Math.random() < Math.min(0.88, 0.48 + (state.power + state.intel) * 0.004);
+        finishMissionPhase(ok, true);
+        return;
+      }
+
+      body.innerHTML = `
+        <h3 class="mission-title">${t.name} 실행 중</h3>
+        <div class="mg-box" id="mgBox"></div>
+        <button class="btn-sm" id="btnSkipThis">건너뛰기 (자동 판정)</button>
+      `;
+      document.getElementById('btnSkipThis').onclick = () => {
+        clearMg();
+        const ok = Math.random() < Math.min(0.88, 0.48 + (state.power + state.intel) * 0.004);
+        finishMissionPhase(ok, true);
+      };
+
+      const box = document.getElementById('mgBox');
+      if (t.mg === 'bar') {
+        box.innerHTML = `
+          <div style="font-size:11px; color:#cbd5e1;">커서가 녹색 작전 구간에 들어올 때 [작전 개시]를 누르세요!</div>
+          <div class="bar-track"><div class="bar-zone" style="left:36%;width:28%;"></div><div class="bar-cur" id="bCur" style="left:0%;"></div></div>
+          <button class="btn-gold" id="bStop">작전 개시!</button>
+        `;
+        let pos = 0, dir = 1, last = performance.now();
+        function step(now) {
+          const dt = (now - last) / 1000; last = now;
+          pos += dir * 2.1 * dt;
+          if (pos >= 1) { pos = 1; dir = -1; }
+          if (pos <= 0) { pos = 0; dir = 1; }
+          const el = document.getElementById('bCur');
+          if (el) el.style.left = (pos * 97) + '%';
+          animId = requestAnimationFrame(step);
+        }
+        animId = requestAnimationFrame(step);
+        document.getElementById('bStop').onclick = () => { clearMg(); finishMissionPhase(pos >= 0.36 && pos <= 0.64, false); };
+      } else if (t.mg === 'seq') {
+        const labels = ['1. 정찰 차단', '2. 거점 타격', '3. 점령 완료'];
+        let stepIdx = 0;
+        box.innerHTML = `<div style="font-size:11px; color:#cbd5e1;">순서대로 1 → 2 → 3 버튼을 눌러 작전을 완수하세요!</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">${labels.map((l, i) => `<button class="btn-sm sbtn" data-i="${i}">${l}</button>`).join('')}</div>`;
+        box.querySelectorAll('.sbtn').forEach(b => {
+          b.onclick = () => {
+            if (+b.dataset.i === stepIdx) {
+              b.style.borderColor = '#38c172'; b.style.color = '#86efac';
+              stepIdx++;
+              if (stepIdx >= 3) finishMissionPhase(true, false);
+            } else {
+              finishMissionPhase(false, false);
+            }
+          };
+        });
+      } else {
+        box.innerHTML = `
+          <div style="font-size:11px; color:#cbd5e1;">투입 병력 비율(55~75%)을 조절해 최적 균형을 맞추세요!</div>
+          <input type="range" id="sRng" min="0" max="100" value="25" style="width:100%; accent-color:var(--gold);">
+          <div style="font-size:12px;">현재 투입률: <b id="sVal" style="color:var(--gold);">25</b>%</div>
+          <button class="btn-gold" id="sOk">전술 확정</button>
+        `;
+        document.getElementById('sRng').oninput = e => document.getElementById('sVal').textContent = e.target.value;
+        document.getElementById('sOk').onclick = () => {
+          const v = +document.getElementById('sRng').value;
+          finishMissionPhase(v >= 55 && v <= 75, false);
+        };
+      }
+    }
+  }
+
+  function finishMissionPhase(success, skipped) {
+    clearMg();
+    const { t, alts } = state.selectedTactic;
+    let bannerHtml = '';
+    if (success) {
+      state.money += t.rew;
+      state.power += t.dp;
+      state.intel += t.di;
+      state.inf += 4;
+      state.wanted = Math.max(0, Math.min(5, state.wanted + t.dw));
+      state.lastOutcome = 'success';
+      const car = equipped(); state.power += car.p; state.intel += car.i; state.inf += car.f;
+      state.stats.win++;
+      bannerHtml = `<div class="alert-box ok">✅ <b>[${t.name}] ${skipped ? '자동 판정 성공!' : '작전 성공!'}</b> 보상 +₩${t.rew.toLocaleString()}</div>`;
+    } else {
+      const alt = alts.find(x => x.id !== t.id) || t;
+      state.money += Math.round(alt.rew * 0.65);
+      state.power += Math.max(1, Math.floor(alt.dp / 2));
+      state.intel += Math.max(1, Math.floor(alt.di / 2));
+      state.wanted = Math.min(5, state.wanted + 1);
+      state.lastOutcome = 'fail';
+      state.stats.fail++;
+      bannerHtml = `<div class="alert-box fail">⚠️ <b>[${t.name}] 실패!</b> → 자동으로 대체 전술 <b>[${alt.name}]</b>이(가) 선택되어 전개되었습니다.</div>`;
+    }
+
+    state.missionIdx++;
+    state.phase = 1;
+    if (state.missionIdx % 6 === 0 && state.missionIdx < 30) state.defend = state.missionIdx / 6;
+
+    if (state.missionIdx >= 30) {
+      state.clearedMaps[state.currentMap] = true;
+      if (state.currentMap < 6 && state.unlockedMap <= state.currentMap) {
+        state.unlockedMap = state.currentMap + 1;
+      }
+      state.missionIdx = 0;
+      saveState();
+      updateHUD();
+      const clearedName = MAPS[state.currentMap - 1].name;
+      if (state.currentMap < 6) {
+        showModal(`🏆 ${clearedName} 맵(30미션) 정복 완료!`, `
+          <p><b>CH.${state.currentMap} ${clearedName}</b> 캠페인을 클리어했습니다!</p>${reportHtml()}
+          <p style="color:var(--gold); font-weight:800;">다음 맵 [CH.${state.currentMap + 1} ${MAPS[state.currentMap].name}]이 잠금 해제되었습니다!</p>
+        `, '<button class="pill-gold" id="btnGoNext">다음 맵 캠페인 시작</button>');
+        document.getElementById('btnGoNext').onclick = () => {
+          switchMap(state.currentMap + 1);
+          saveState();
+          closeModal();
+          updateHUD();
+          renderCommandPanel();
+        };
+      } else {
+        showModal('👑 전 6개 맵(180미션) 완전 정복!', '<p>지구의 왕 <b>킹갱미</b> 엔딩!</p>' + reportHtml());
+      }
+      return;
+    }
+
+    saveState();
+    updateHUD();
+    renderCommandPanel(bannerHtml);
+  }
+
+  // --- Vehicles: the equipped one adds its bonus to every successful mission ---
+  const CARS = [
+    ['mtb','MTB 자전거',0,0,0,0],['sting','스포츠 쿠페',150000,1,0,0],['sedan','준중형 세단',200000,0,1,0],['grand','대형 세단',300000,0,0,2],
+    ['gsedan','고급 세단',450000,1,1,1],['turbo','터보 스포츠카',600000,3,0,0],['red','빨간 슈퍼카',800000,4,0,1],['fly','럭셔리 쿠페',900000,0,2,4],
+    ['bach','최고급 리무진',1100000,1,3,4],['ghost','영국식 대형차',1300000,2,3,5],['phantom','의전용 대형차',1600000,2,4,6],['hyper','하이퍼카',2200000,8,1,3],
+    ['horse','선발대 말',250000,2,2,0],['jet','전투기',3500000,10,5,5]
+  ].map(([id,name,price,p,i,f]) => ({id,name,price,p,i,f}));
+  const equipped = () => CARS.find(c => c.id === state.car) || CARS[0];
+  function openGarage() {
+    showModal('🚗 차고 (장착 차량 보너스는 작전 성공 때마다 적용)', `<p>자금 <b>₩${state.money.toLocaleString()}</b></p><div class="map-grid">${CARS.map(c => {
+      const own = state.vehicles.includes(c.id);
+      return `<button class="map-card ${own || state.money >= c.price ? 'unlocked' : 'locked'}" data-car="${c.id}"><h4>${equipped().id === c.id ? '✅ ' : ''}${c.name}</h4>
+        <p>전투 +${c.p} · 지능 +${c.i} · 세력 +${c.f}</p><p style="color:var(--gold)">${own ? '보유 · 눌러서 장착' : '₩' + c.price.toLocaleString()}</p></button>`;
+    }).join('')}</div>`);
+    document.querySelectorAll('[data-car]').forEach(b => b.onclick = () => {
+      const c = CARS.find(x => x.id === b.dataset.car);
+      if (!state.vehicles.includes(c.id)) { if (state.money < c.price) return; state.money -= c.price; state.vehicles.push(c.id); }
+      state.car = c.id; saveState(); updateHUD(); openGarage();
+    });
+  }
+
+  // --- Report ---
+  function reportHtml() {
+    const s = state.stats, total = s.win + s.fail, rate = total ? Math.round(s.win / total * 100) : 0;
+    const rank = rate >= 85 ? 'S' : rate >= 70 ? 'A' : rate >= 55 ? 'B' : 'C';
+    return `<p style="font-size:30px;font-weight:900;color:var(--gold);margin:4px 0">등급 ${rank}</p>
+      <p>작전 성공 ${s.win} · 실패 ${s.fail} · 성공률 ${rate}%<br>역습 방어 ${s.defWin}승 ${s.defFail}패<br>
+      전투력 ${state.power} · 지능 ${state.intel} · 세력 ${state.inf} · 보유 차량 ${state.vehicles.length}/14</p>`;
+  }
+
+  // --- Counterattack: after each cleared sector the rivals strike back ---
+  function renderDefense(banner) {
+    document.getElementById('cmdPhaseLabel').textContent = '⚔ 역습 방어';
+    const enemy = 18 + state.defend * 7 + state.currentMap * 6;
+    const opts = [
+      { name: '정면 방어', stat: state.power + state.drones * 3, cost: 0, desc: '전투력으로 막기' },
+      { name: '정보 함정', stat: state.intel + state.drones * 3, cost: 0, desc: '지능으로 막기' },
+      { name: '용병 고용', stat: state.power + state.intel, cost: 90000, desc: '₩90,000 · 두 능력 합산' }
+    ];
+    const chance = o => Math.max(0.2, Math.min(0.95, 0.5 + (o.stat - enemy) * 0.012 + state.baseLv * 0.02));
+    const body = document.getElementById('cmdBody');
+    body.innerHTML = `${banner}<h3 class="mission-title">라이벌 세력의 역습!</h3><p class="mission-desc">적 전력 ${enemy}. 점령한 ${state.defend}구역을 지켜내세요.</p>` +
+      opts.map((o, i) => `<button class="tactic-btn" data-i="${i}" ${state.money < o.cost ? 'disabled style="opacity:.45"' : ''}><b>${o.name} · 성공 ${Math.round(chance(o) * 100)}%</b><span>${o.desc}</span></button>`).join('');
+    body.querySelectorAll('.tactic-btn').forEach(b => b.onclick = () => {
+      const o = opts[+b.dataset.i]; state.money -= o.cost;
+      let msg;
+      if (Math.random() < chance(o)) { state.money += 100000; state.inf += 6; state.stats.defWin++; msg = '<div class="alert-box ok">🛡 방어 성공! +₩100,000 · 세력 +6</div>'; }
+      else { const lost = Math.round(state.money * 0.2); state.money -= lost; state.inf = Math.max(0, state.inf - 5); state.stats.defFail++; msg = `<div class="alert-box fail">방어 실패. ₩${lost.toLocaleString()} 약탈 · 세력 -5</div>`; }
+      state.defend = 0; saveState(); updateHUD(); renderCommandPanel(msg);
+    });
+  }
+
+  // --- Modals ---
+  function showModal(title, html, footHtml = null) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('modalFoot').innerHTML = footHtml !== null
+      ? footHtml
+      : '<button class="pill-gold" style="padding:6px 16px;font-size:12px;" id="mAutoClose">닫기</button>';
+    const ac = document.getElementById('mAutoClose');
+    if (ac) ac.onclick = closeModal;
+    document.getElementById('modalBg').classList.remove('hidden');
+  }
+  function closeModal() { document.getElementById('modalBg').classList.add('hidden'); }
+  document.getElementById('modalCloseX').onclick = closeModal;
+
+  function openMapSelect() {
+    const html = `<div class="map-grid">${MAPS.map(m => {
+      const unlocked = m.id <= state.unlockedMap;
+      const cleared = !!state.clearedMaps[m.id];
+      return `
+        <button class="map-card ${unlocked ? 'unlocked' : 'locked'}" data-mid="${m.id}" ${unlocked ? '' : 'disabled'}>
+          <h4>${unlocked ? (cleared ? '✅ ' : '▶ ') : '🔒 '}CH.${m.id} ${m.name}</h4>
+          <p>${m.sub}</p>
+          <p style="color:var(--gold); margin-top:4px;">${unlocked ? (cleared ? '30/30 클리어' : (m.id === state.currentMap || state.progress[m.id] ? `진행 중 (${m.id === state.currentMap ? state.missionIdx : state.progress[m.id].missionIdx}/30)` : '도전 가능 · ~1시간')) : `CH.${m.id - 1} 클리어 필요`}</p>
+        </button>
+      `;
+    }).join('')}</div>`;
+    showModal('🗺️ 갱미 이름별 전략 맵 (현재 맵 클리어 시 다음 맵 해금)', html);
+    document.querySelectorAll('.map-card.unlocked').forEach(b => {
+      b.onclick = () => {
+        const id = +b.dataset.mid;
+        switchMap(id);
+        saveState(); closeModal(); startGame();
+      };
+    });
+  }
+
+  function openDevInfo() {
+    showModal('개발자 정보', `
+      <div style="text-align:center; padding:14px;">
+        <div style="font-size:24px; font-weight:900; color:var(--gold);">JYGC</div>
+        <div style="font-size:16px; font-weight:700; margin-top:6px;">JC Entertainment</div>
+        <div style="font-size:13px; color:#94a3b8; margin-top:4px;">Since 2015</div>
+        <div style="font-size:15px; font-weight:900; color:var(--gold); margin-top:10px;">PAIN AGAIN</div>
+      </div>
+    `);
+  }
+
+  let playing = false;
+  function startGame() {
+    playing = true;
+    document.getElementById('titleOverlay').classList.add('hidden');
+    document.getElementById('hudTop').classList.remove('hidden');
+    document.getElementById('leftDock').classList.remove('hidden');
+    document.getElementById('cmdPanel').classList.remove('hidden');
+    updateHUD();
+    renderCommandPanel();
+  }
+
+  function refreshTitle() {
+    const s = loadState();
+    const btn = document.getElementById('btnContinue');
+    if (s) { btn.disabled = false; btn.textContent = `이어하기 (CH.${s.currentMap} · ${s.missionIdx + 1}/30)`; }
+    else { btn.disabled = true; btn.textContent = '이어하기'; }
+  }
+
+  document.getElementById('btnNewGame').onclick = () => {
+    if (loadState() && !confirm('저장된 캠페인을 지우고 새로 시작할까요?')) return;
+    state = {
+      unlockedMap: Math.max(1, state.unlockedMap), currentMap: 1, missionIdx: 0, phase: 1,
+      money: 200000, power: 15, intel: 12, inf: 10, wanted: 0,
+      baseLv: 1, drones: 0, lawyer: false, autoSkip: false,
+      lastOutcome: 'start', selectedTactic: null,
+      clearedMaps: state.clearedMaps || {}, vehicles: ['mtb'], logs: [], ...EXTRA()
+    };
+    saveState(); startGame();
+  };
+  document.getElementById('btnContinue').onclick = () => { const s = loadState(); if (s) { state = { ...state, ...s }; startGame(); } };
+  document.getElementById('btnMaps').onclick = openMapSelect;
+  document.getElementById('btnDev').onclick = openDevInfo;
+
+  document.getElementById('btnPause').onclick = () => {
+    showModal('⏸ 캠페인 메뉴', `
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="pill-gold" id="pRes">계속 지휘</button>
+        <button class="pill-dark" id="pMaps">월드맵 보기</button>
+        <button class="pill-dark" id="pTitle">타이틀로 (자동 저장됨)</button>
+      </div>
+    `, '');
+    document.getElementById('pRes').onclick = closeModal;
+    document.getElementById('pMaps').onclick = openMapSelect;
+    document.getElementById('pTitle').onclick = () => {
+      saveState(); closeModal(); playing = false;
+      document.getElementById('hudTop').classList.add('hidden');
+      document.getElementById('leftDock').classList.add('hidden');
+      document.getElementById('cmdPanel').classList.add('hidden');
+      document.getElementById('titleOverlay').classList.remove('hidden');
+      refreshTitle();
+    };
+  };
+
+  document.getElementById('btnBaseBuild').onclick = () => {
+    showModal('🏗️ 거점 인프라 투자', `
+      <p>현재 자금: <b>₩${state.money.toLocaleString()}</b></p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="tactic-btn" id="invBase"><b>아지트 증축 (₩100,000)</b><span>전투력 +5 · 지능 +5</span></button>
+        <button class="tactic-btn" id="invDrone"><b>고양이/비둘기 드론 배치 (₩80,000)</b><span>드론 +1대 · 지능 +6</span></button>
+        <button class="tactic-btn" id="invLaw"><b>부엉 자문 변호사 선임 (₩150,000)</b><span>수배 즉시 0★ 초기화</span></button>
+      </div>
+    `);
+    document.getElementById('invBase').onclick = () => {
+      if (state.money >= 100000) { state.money -= 100000; state.baseLv++; state.power += 5; state.intel += 5; saveState(); updateHUD(); closeModal(); }
+    };
+    document.getElementById('invDrone').onclick = () => {
+      if (state.money >= 80000) { state.money -= 80000; state.drones++; state.intel += 6; saveState(); updateHUD(); closeModal(); }
+    };
+    document.getElementById('invLaw').onclick = () => {
+      if (state.money >= 150000) { state.money -= 150000; state.lawyer = true; state.wanted = 0; saveState(); updateHUD(); closeModal(); }
+    };
+  };
+
+  document.getElementById('btnAutoSkip').onclick = () => {
+    state.autoSkip = !state.autoSkip;
+    saveState(); updateHUD();
+  };
+
+  document.getElementById('btnAgents').onclick = () => {
+    showModal('👥 동료', `
+      <p><b>JYGC</b>: 지원 · 영준 · 기진 · 창환</p>
+      <p><b>두두</b>: 말썽꾸러기 조수 &nbsp; <b>삐삐</b>: 잠입 담당</p>
+      <p><b>해커 너구리</b>: 정보망 &nbsp; <b>올빼미 박사</b>: 연구 &nbsp; <b>호랑 사범</b>: 훈련 &nbsp; <b>부엉 변호사</b>: 법률</p>
+    `);
+  };
+
+  document.getElementById('btnGarage').onclick = openGarage;
+
+  // --- 2.5D Background World Render ---
+  const canvas = document.getElementById('worldCanvas');
+  const ctx = canvas.getContext('2d');
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize);
+
+  let tick = 0;
+  function drawHero(x, y, t) {
+    const sw = Math.sin(t * 5) * 9;
+    ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round';
+    const limb = (a, b, c, d, col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); };
+    limb(0, -30, sw, -4, '#1f2937', 9); limb(0, -30, -sw, -4, '#374151', 9);
+    limb(0, -55, -sw * 0.8, -34, '#a16207', 7);
+    limb(0, -54, 0, -32, '#d97706', 22);
+    limb(2, -54, sw * 0.8, -34, '#f59e0b', 7);
+    ctx.fillStyle = '#f0c49a'; ctx.beginPath(); ctx.arc(1, -74, 12, 0, 7); ctx.fill();
+    ctx.fillStyle = '#f2c94c'; ctx.beginPath(); ctx.moveTo(-11, -83); ctx.lineTo(-13, -98); ctx.lineTo(-5, -91); ctx.lineTo(1, -101); ctx.lineTo(7, -91); ctx.lineTo(15, -98); ctx.lineTo(13, -83); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.fillRect(4, -77, 10, 4);
+    ctx.restore();
+  }
+  function loop() {
+    tick += 0.016;
+    const w = canvas.width, h = canvas.height;
+    const m = MAPS[state.currentMap - 1];
+    const camX = 240 + Math.sin(tick * 0.25) * 140;
+
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.65);
+    sky.addColorStop(0, m.skyTop);
+    sky.addColorStop(1, m.skyBot);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = 'rgba(254, 240, 138, 0.9)';
+    ctx.beginPath(); ctx.arc(w * 0.36, h * 0.28, 28, 0, Math.PI * 2); ctx.fill();
+
+    const roadY = h * 0.64;
+    if (sprites.water) ctx.drawImage(sprites.water, m.waterX - camX - 300, roadY + 12, 760, h - roadY);
+
+    for (let x = 80; x < 2200; x += 360) {
+      const sx = x - camX;
+      if (sprites.building) ctx.drawImage(sprites.building, sx, roadY - 210, 210, 215);
+      if (sprites.tree) ctx.drawImage(sprites.tree, sx + 205, roadY - 165, 135, 170);
+    }
+
+    ctx.fillStyle = '#3f4552';
+    ctx.fillRect(0, roadY, w, 56);
+    ctx.fillStyle = '#facc15';
+    for (let dx = -((tick * 50) % 64); dx < w; dx += 64) ctx.fillRect(dx, roadY + 25, 34, 4);
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(0, roadY + 56, w, h - (roadY + 56));
+
+    if (sprites.car) {
+      const cx = ((tick * 90) % (w + 200)) - 150;
+      ctx.drawImage(sprites.car, cx, roadY - 12, 130, 56);
+    }
+    drawHero(w * 0.24, roadY + 40, tick);
+
+    requestAnimationFrame(loop);
+  }
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  window.onload = () => {
+    resize();
+    refreshTitle();
+    requestAnimationFrame(loop);
+  };
+})();
+</script>
+</body>
+</html>
